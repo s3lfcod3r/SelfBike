@@ -572,7 +572,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     let g='<div class="gh">'+esc(t('tile.battery'))+'</div><div class="group">'+drow('🔋','#22a35a',tb('akkuDetail'),tb('akkuDetailSub'),'akku')+'</div>';
     g+='<div class="gh">'+esc(t('nav.ride'))+'</div><div class="group">'+drow('📊','#3b82f6',tb('statsTitle'),tb('statsSub'),'stats')+'</div>';
     g+='<div class="gh">'+esc(t('ui.groupBike'))+'</div><div class="group">'+drow('⚙️','#64748b',t('grp.Antrieb'),tb('antriebSub'),'antrieb')+(svcHist.length?drow('🔧','#33a78c','Service-Historie','Vergangene Wartungen','servicehist'):'')+drow('⚠️','#e5534b',t('ui.faults'),tb('faultsSub'),'fehler')+(M().C?drow('⚡','#f0a500','Fast Charger',str('C','5b7c')||'','charger'):'')+'</div>';
-    g+='<div class="gh">'+esc(t('ui.groupSafe'))+'</div><div class="group">'+drow(svgIco('backup'),'#0ea5e9','Backup jetzt speichern','Alle Werte als Datei sichern','backup')+drow(svgIco('protocol'),'#0ea5e9','Protokoll','Auslese-Protokoll speichern','save')+drow(svgIco('export'),'#33a78c',(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'title'):'Zur Liste beitragen'),(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'consent'):''),'contribute')+drow(svgIco('pdf'),'#0ea5e9','PDF-Bericht erstellen','Übersicht zum Ausdrucken / Speichern','pdf')+drow(svgIco('refresh'),'#0ea5e9','Aus Backup wiederherstellen','Einstellungen vom selben Rad zurückschreiben','restore')+drow(svgIco('protocol'),'#0ea5e9','Änderungs-Protokoll','Alle Änderungen – speichern & schicken','changelog')+drow(svgIco('export'),'#e5534b','Support-Paket (.zip)','Bei Problemen: alles gebündelt zum Schicken','support')+drow(svgIco('refresh'),'#0ea5e9',t('ui.refresh'),'','rescan')+'</div>';
+    g+='<div class="gh">'+esc(t('ui.groupSafe'))+'</div><div class="group">'+drow(svgIco('backup'),'#0ea5e9','Backup jetzt speichern','Alle Werte als Datei sichern','backup')+drow(svgIco('protocol'),'#0ea5e9','Protokoll','Auslese-Protokoll speichern','save')+drow(svgIco('export'),'#33a78c',(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'title'):'Zur Liste beitragen'),(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'consent'):''),'contribute')+drow(svgIco('pdf'),'#0ea5e9','PDF-Bericht erstellen','Übersicht zum Ausdrucken / Speichern','pdf')+drow(svgIco('protocol'),'#0ea5e9','Backup ansehen','Eine Backup-Datei laden und anzeigen','viewbackup')+drow(svgIco('refresh'),'#0ea5e9','Aus Backup wiederherstellen','Einstellungen vom selben Rad zurückschreiben','restore')+drow(svgIco('protocol'),'#0ea5e9','Änderungs-Protokoll','Alle Änderungen – speichern & schicken','changelog')+drow(svgIco('export'),'#e5534b','Support-Paket (.zip)','Bei Problemen: alles gebündelt zum Schicken','support')+drow(svgIco('refresh'),'#0ea5e9',t('ui.refresh'),'','rescan')+'</div>';
     el('moreList').innerHTML=g;
     el('moreList').querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>onInfo(b.dataset.info));
     el('connectCard').classList.add('hidden'); el('home').classList.remove('hidden');
@@ -590,6 +590,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     if(key==='save') return saveProto();
     if(key==='contribute') return window.contributeBES2?window.contributeBES2():null;
     if(key==='backup') return saveBackup();
+    if(key==='viewbackup') return viewBackup();
     if(key==='restore') return restoreFromBackup();
     if(key==='rescan'){ (async()=>{ try{ await window.__scan(); }catch(e){} if(readDone())buildHome(); })(); return; }
     if(key==='fehler'){ if(M().__demo) return openInfo(t('ui.faults'),'<p class="foot" style="text-align:center">'+esc(tb('demoFehler'))+'</p>'); openInfo(t('ui.faults'),''); renderFehler(el('sheetBody')); }
@@ -626,6 +627,35 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     a.download='selfbike-bes2-backup-'+bike+'-'+new Date().toISOString().slice(0,10)+'.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
     toast(tb('backupDone'),'ok');
+  }
+  // ---------- Backup ansehen: eine Backup-Datei laden und NUR anzeigen (schreibt nichts ans Rad) ----------
+  function viewBackup(){
+    let inp=el('viewBackupInp');
+    if(!inp){ inp=document.createElement('input'); inp.type='file'; inp.accept='.json,application/json'; inp.id='viewBackupInp'; inp.style.display='none'; document.body.appendChild(inp);
+      inp.onchange=async()=>{ const f=inp.files&&inp.files[0]; inp.value=''; if(f) await showBackup(f); }; }
+    inp.click();
+  }
+  async function showBackup(file){
+    let bk; try{ bk=JSON.parse(await file.text()); }catch(e){ toast('Backup-Datei nicht lesbar.','err'); return; }
+    if(!bk || typeof bk!=='object' || !bk.systeme){ toast('Das ist keine gültige SelfBike-Backup-Datei.','warn'); return; }
+    let h=''; const meta=[];
+    if(bk.fahrrad) meta.push(kv('Fahrrad', esc(bk.fahrrad)));
+    if(bk.erstellt){ const d=new Date(bk.erstellt); meta.push(kv('Erstellt', isNaN(d.getTime())?esc(String(bk.erstellt)):esc(d.toLocaleString('de-DE')))); }
+    if(bk.version) meta.push(kv('SelfBike-Version', esc(String(bk.version))));
+    if(bk.demo) meta.push(kv('Hinweis', 'Demo-Backup (keine echten Raddaten)'));
+    if(meta.length) h+='<div class="group noico">'+meta.join('')+'</div>';
+    for(const sys in (bk.systeme||{})){ const s=bk.systeme[sys]||{}; const rows=[];
+      for(const did in (s.werte||{})){ const e=s.werte[did]||{}; const label=esc(e.name||did);
+        let val='';
+        if(e.parts&&e.parts.length) val=e.parts.map(p=>esc(((p.name?p.name+': ':'')+(p.wert!=null?p.wert:(p.zahl!=null?p.zahl:''))).trim())).filter(Boolean).join(' · ');
+        if(!val&&e.hex) val='hex '+esc(String(e.hex));
+        rows.push(kv(label, val||'—'));
+      }
+      if(rows.length) h+='<div class="gh">'+esc(sys)+'</div><div class="group noico">'+rows.join('')+'</div>';
+    }
+    const nEin=(bk.einstellungen&&typeof bk.einstellungen==='object')?Object.keys(bk.einstellungen).length:0;
+    h+='<p class="foot">Nur-Ansicht – es wird nichts ans Rad geschrieben.'+(nEin?(' Enthält '+nEin+' wiederherstellbare Einstell-Werte (über „Aus Backup wiederherstellen").'):'')+'</p>';
+    openInfo('Backup ansehen', h);
   }
   // ---------- Wiederherstellen: nur schreibbare Einstell-Werte, nur gleiches Rad, mit Bestätigung + Protokoll ----------
   function restoreFromBackup(){
