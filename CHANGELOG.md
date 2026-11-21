@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.72 · November 2026
+- 🇬🇧 Compatibility list corrected (thanks to community feedback): BUI350 is the Nyon, not a Kiox — fixed to "Nyon (BUI350)" (BUI330 = Kiox, BUI255 = Intuvia, BUI215 = Purion). The data is read the same way on every display; only the name differs.
+- 🇩🇪 Kompatibilitätsliste korrigiert (danke für den Community-Hinweis): BUI350 ist das Nyon, nicht ein Kiox — zu „Nyon (BUI350)" berichtigt (BUI330 = Kiox, BUI255 = Intuvia, BUI215 = Purion). Ausgelesen wird bei allen Displays gleich, nur der Name unterscheidet sich.
+
+---
+
 ## 1.9.71 · November 2026
 - 🇬🇧 Fault memory is now read during the scan (while the bike is still connected) instead of afterwards — this fixes the "fault memory not readable / timeout" on bikes whose USB drops right after the scan. "Read again" now re-requests the device if the USB was unplugged in between (no more need to reload with F5). New hint when two batteries and a fast charger are connected at once (one battery can then read incomplete — unplug the fast charger for full data).
 - 🇩🇪 Der Fehlerspeicher wird jetzt während des Scans gelesen (solange das Rad verbunden ist) statt danach – das behebt die „Fehlerspeicher nicht lesbar / Timeout"-Fälle bei Rädern, deren USB direkt nach dem Scan abgeht. „Erneut auslesen" fordert das Gerät neu an, falls das USB zwischendurch abgezogen wurde (kein F5 mehr nötig). Neuer Hinweis, wenn zwei Akkus und ein Fast Charger gleichzeitig dranhängen (dann kann ein Akku unvollständig sein – für volle Werte den Fast Charger abziehen).

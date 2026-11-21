@@ -29,9 +29,8 @@
 **Displays / Bedieneinheiten / Displays & control units**
 - Intuvia (BUI255)
 - Kiox (BUI330)
-- Kiox (BUI350)
+- Nyon (BUI350)
 - Purion (BUI215)
-- Nyon
 - COBI (Fremd-Display / third-party): Motor + Akku lesbar, Display selbst nicht / motor + battery readable, display itself not
 
 **Was gelesen wird / What is read**
