@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.81 · November 2026
+- 🇬🇧 Removed the experimental "Search for a second battery" button from the settings — the second battery (dual battery) is now read automatically during the normal readout, so the manual search is no longer needed.
+- 🇩🇪 Den experimentellen Knopf „Zweiten Akku suchen" aus den Einstellungen entfernt — der zweite Akku (Doppelakku) wird jetzt beim normalen Auslesen automatisch mitgelesen, die manuelle Suche ist nicht mehr nötig.
+
+---
+
 ## 1.9.80 · November 2026
 - 🇬🇧 Fixed the "USB disconnected" sound and the "Display: not readable (timeout)" line on bikes with a Kiox/Nyon display: the display's fault memory is no longer queried. The display never returns a fault memory, and the repeated attempt (with a reconnect) was dropping the USB connection on some Kiox units. Motor and battery fault memory are unaffected — those are the ones that matter.
 - 🇩🇪 Behoben: das „USB getrennt"-Geräusch und die Zeile „Display: nicht lesbar (Timeout)" bei Rädern mit Kiox-/Nyon-Display — der Display-Fehlerspeicher wird nicht mehr abgefragt. Das Display liefert ohnehin keinen Fehlerspeicher, und der wiederholte Versuch (mit Neu-Verbinden) hat bei manchen Kiox die USB-Verbindung abreißen lassen. Motor- und Akku-Fehlerspeicher bleiben unberührt — die sind die wichtigen.
