@@ -5,7 +5,11 @@
    bekommt den Key bzw. die fertigen Klartext-Werte zurück. Kein Schlüssel, keine Tabelle im Code. */
 
 const VID = 0x108c, PID = 0x193;
-const SF_MAX = 13, FF_MAX = 6, CF_MAX = 7, KSTORE = 'bes2.slots';
+// SF_MAX = max. Nutzbytes in einem ISO-TP-Einzelrahmen. MUSS 7 sein: ein CAN-Einzelrahmen fasst
+// 1 PCI-Byte + 7 Datenbytes. Längere PDUs (8+ B, z. B. Service-Writes 2e 02 4d… = 10 B oder die
+// Service-Routine 31 01 03 61… = 11 B) MÜSSEN über FirstFrame+ConsecutiveFrame laufen (siehe sendPdu),
+// sonst sendet der Browser einen ungültigen Überlang-Einzelrahmen, den kein Motor quittiert → Timeout.
+const SF_MAX = 7, FF_MAX = 6, CF_MAX = 7, KSTORE = 'bes2.slots';
 const T = { SESSION_GAP:25, CONTEXT_GAP:20, KEY_GAP:15, DID_GAP:28, RESPONSE_TIMEOUT:1500,
             PENDING_EXTEND:40000, KEEPALIVE_BUSY:1800, FC_TIMEOUT:1500, LOCKOUT:12000, DTC_TIMEOUT:3000 };
 const SID_REPLY = {0x10:0x50,0x11:0x51,0x14:0x54,0x19:0x59,0x22:0x62,0x27:0x67,0x28:0x68,0x2e:0x6e,0x31:0x71,0x3e:0x7e};
