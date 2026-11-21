@@ -522,7 +522,7 @@ function buildReport(dtc){
     L.push('');
   }
   L.push('=== Fehlerspeicher ===');
-  for(const tk of ['M','A','D','C']){ if(tk==='C' && !model.C) continue; const list=dtc[tk];
+  for(const tk of ['M','A','C']){ if(tk==='C' && !model.C) continue; const list=dtc[tk];
     if(list==null){ L.push('  '+names[tk]+': nicht gelesen'); continue; }
     if(list.error){ L.push('  '+names[tk]+': nicht lesbar ('+list.error+')'); continue; }
     if(!list.length){ L.push('  '+names[tk]+': keine Fehler gespeichert'); continue; }
@@ -671,6 +671,10 @@ async function readDTC(){
   const out={};
   for(const t of TARGETS){
     if(t.optional && !model[t.key]) continue; // Charger nur, wenn er beim Auslesen da war
+    // Display (Kiox/Nyon, soft) hat keinen nutzbaren Fehlerspeicher: 19 02 wird nie beantwortet,
+    // läuft in 2×3 s Timeout und das reopenIfClosed/Retry reißt bei manchen Kiox die USB-Verbindung
+    // ab ("USB getrennt"-Geräusch). Motor- und Akku-Fehler reichen → Display-Fehlerspeicher überspringen.
+    if(t.soft) continue;
     busy++;
     try{
       // USB kann zwischen dem langen Auslesen und hier zumachen ("device closed"/Timeout):
