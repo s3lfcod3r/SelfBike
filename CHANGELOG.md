@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.75 · November 2026
+- 🇬🇧 Saving a protocol no longer re-reads the fault memory from the bike — it reuses the result from the scan, so creating a protocol no longer runs into a timeout after the USB connection has dropped. Also, a timed-out multi-frame read is now cleaned up properly, so it can no longer block the background "keep in diagnostic mode" signal after a scan.
+- 🇩🇪 Beim Speichern eines Protokolls wird der Fehlerspeicher nicht mehr neu vom Rad gelesen – es wird das Ergebnis aus dem Scan genutzt, damit das Protokoll-Erstellen nicht mehr in einen Timeout läuft, wenn die USB-Verbindung schon weg ist. Außerdem wird ein in den Timeout gelaufener Mehrfach-Lesevorgang jetzt sauber aufgeräumt, damit er das „im Diagnosemodus halten"-Signal nach dem Scan nicht mehr blockieren kann.
+
+---
+
 ## 1.9.74 · November 2026
 - 🇬🇧 Browser tab titles tidied up: BES2 page now just "Mein E-Bike · BES2" (dropped "(Gen2–4)"), and the Smart System page now shows "Mein E-Bike · BES3" instead of nothing specific.
 - 🇩🇪 Browser-Tab-Titel aufgeräumt: BES2-Seite heißt jetzt nur „Mein E-Bike · BES2" (ohne „(Gen2–4)"), und die Smart-System-Seite zeigt jetzt „Mein E-Bike · BES3" statt nichts Eindeutigem.
