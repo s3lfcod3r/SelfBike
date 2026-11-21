@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.74 · November 2026
+- 🇬🇧 Browser tab titles tidied up: BES2 page now just "Mein E-Bike · BES2" (dropped "(Gen2–4)"), and the Smart System page now shows "Mein E-Bike · BES3" instead of nothing specific.
+- 🇩🇪 Browser-Tab-Titel aufgeräumt: BES2-Seite heißt jetzt nur „Mein E-Bike · BES2" (ohne „(Gen2–4)"), und die Smart-System-Seite zeigt jetzt „Mein E-Bike · BES3" statt nichts Eindeutigem.
+
+---
+
 ## 1.9.73 · November 2026
 - 🇬🇧 Battery detail: the first battery now also shows its build date ("Baujahr"), same as the second battery — it was only missing from the display, not from the data.
 - 🇩🇪 Akku-Detail: Der erste Akku zeigt jetzt ebenfalls sein Baujahr an, genau wie der zweite – es hat nur in der Anzeige gefehlt, nicht in den Daten.
