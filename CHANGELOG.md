@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.78 · November 2026
+- 🇬🇧 Smart System support package: the saved read-out protocol now contains the actual values read when connecting, instead of the (usually empty) developer-scan buffer. Until now a normal Smart System support package came with an empty protocol unless you had run the hidden diagnostics scan first; now every session automatically saves the real data (serial numbers / IDs / frame number stay redacted).
+- 🇩🇪 Smart-System-Support-Paket: Das gespeicherte Auslese-Protokoll enthält jetzt die beim Verbinden tatsächlich gelesenen Werte statt des (meist leeren) Entwickler-Scan-Speichers. Bisher kam ein normales Smart-System-Support-Paket mit leerem Protokoll, außer man hatte vorher den versteckten Diagnose-Scan laufen lassen; jetzt speichert jede Sitzung automatisch die echten Daten (Seriennummern / IDs / Rahmennummer bleiben geschwärzt).
+
+---
+
 ## 1.9.77 · November 2026
 - 🇬🇧 The whole settings area (BES2) is now translated into all 12 languages — the service reminder dialog, the settings cards, the "Save" section buttons, the fault-memory dialog and the second-battery search. Previously this part was German only, so non-German users saw German there.
 - 🇩🇪 Der komplette Einstellungen-Bereich (BES2) ist jetzt in allen 12 Sprachen übersetzt — der Service-Dialog, die Einstellungs-Karten, die „Sichern"-Knöpfe, der Fehlerspeicher-Dialog und die Zweit-Akku-Suche. Bisher war dieser Teil nur auf Deutsch, daher sahen anderssprachige Nutzer dort Deutsch.

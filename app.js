@@ -1420,9 +1420,19 @@ async function diagRunFull() {
     log(`Kompletter Scan unterbrochen bei Adresse ${a}: ${hits} mit Daten – gespeichert, Weitermachen beim nächsten Verbinden möglich`);
   }
 }
+// Quelle fürs gespeicherte Protokoll: der Diagnose-Scan (diag.map), falls er lief –
+// sonst die beim Verbinden gelesenen Kernwerte (rows), damit das Support-Paket nach
+// jeder Sitzung die echten Werte enthält und nicht leer bleibt. Private bzw. nicht
+// freigegebene Adressen (Seriennummern, IDs, Rahmennummer) werden geschwärzt.
+function protoList() {
+  if (diag.map.size) return [...diag.map.values()];
+  return rows.map((r) => SAFE_TEXT_ADDR.has(r.address)
+    ? { address: r.address, status: r.status, code: null, fields: r.fields || '', error: r.error || '' }
+    : { address: r.address, status: 'private', fields: t('diag.hidden') });
+}
 function diagText() {
   const name = [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim();
-  const list = [...diag.map.values()].sort((a, b) => a.address - b.address);
+  const list = protoList().sort((a, b) => a.address - b.address);
   const header = [
     'SelfBike Diagnose-Export',
     `Version ${VERSION}`,
