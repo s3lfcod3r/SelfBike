@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.70 · November 2026
+- 🇬🇧 New "View backup" button: load one of your saved backup files and see its contents right inside the app (read-only – nothing is written to the bike).
+- 🇩🇪 Neuer Knopf „Backup ansehen": Eine deiner gespeicherten Backup-Dateien laden und den Inhalt direkt im Programm ansehen (nur lesend – es wird nichts ans Rad geschrieben).
+
+---
+
 ## 1.9.69 · November 2026
 - 🇬🇧 "Reset service reminder" is out of beta — confirmed working on a real bike (BDU450CX). The beta tag now only stays on the settings that aren't fully tested yet.
 - 🇩🇪 „Service-Erinnerung zurücksetzen" ist raus aus der Beta – an einem echten Rad bestätigt (BDU450CX). Der Beta-Hinweis bleibt nur noch auf den Einstellungen, die noch nicht überall getestet sind.
