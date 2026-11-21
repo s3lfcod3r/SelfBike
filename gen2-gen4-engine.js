@@ -62,7 +62,7 @@ const beInt=seg=>{let n=0;for(const b of seg)n=n*256+b;return n;};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- Zustand + Log ---------- */
-let device=null, busy=0, pending=null, fcWait=null, sendingMF=false;
+let device=null, busy=0, pending=null, fcWait=null, sendingMF=false, DTC_CACHE=null;
 let PROG={t:0,d:0};
 const SEEDS=[]; // nicht-standardmäßige SecurityAccess-Seeds (z. B. Nyon 4 Byte) fürs Protokoll
 const assembly=new Map();
@@ -263,9 +263,13 @@ async function scan(){
   }
   try{
     el('scan').disabled=true; const s2d=el('scan2'); if(s2d)s2d.disabled=true;
-    PROG.t=0; PROG.d=0; SEEDS.length=0; progOpen('eBike wird ausgelesen …');
+    PROG.t=0; PROG.d=0; SEEDS.length=0; DTC_CACHE=null; progOpen('eBike wird ausgelesen …');
     progMsg('Schlüssel-Dienst prüfen …'); setStatus('Schlüssel-Dienst prüfen …','busy');
     if(!(await keyServiceOk())) throw new Error('Schlüssel-Dienst nicht erreichbar');
+    // „Erneut auslesen" nach USB-Abgang: alten, toten Geräte-Zugriff erkennen und verwerfen → unten frisch anfordern
+    // (sonst scheitert jeder Rescan am abgezogenen Handle, und nur ein F5 + USB-Neu-Erlauben half).
+    if(device){ let alive=false; try{ alive=(await navigator.hid.getDevices()).includes(device) && device.opened!==false; }catch(_){ alive=false; }
+      if(!alive){ try{ if(tick){clearInterval(tick); tick=null;} }catch(_){ } try{ device.removeEventListener('inputreport',onReport); }catch(_){ } try{ if(device.opened) await device.close(); }catch(_){ } pending=null; fcWait=null; try{ assembly.clear(); }catch(_){ } device=null; log('USB-Gerät war weg – fordere neu an','warn'); } }
     if(!device){
       progMsg('Gerät auswählen …'); setStatus('Geräteauswahl …','busy');
       // Nur Hersteller-Kennung (Bosch), ohne feste PID: so erscheinen auch Nyon/Intuvia, nicht nur der Kiox.
@@ -283,6 +287,10 @@ async function scan(){
     // Motor/Akku sind Pflicht; Display (soft) und Fast Charger (optional) dürfen fehlen/nicht antworten,
     // ohne das ganze Auslesen abzubrechen — sonst bleibt der Lauf bei einem Fremd-Display (COBI) hängen.
     for(const t of TARGETS){ try{ await scanTarget(t); }catch(e){ if(!t.optional && !t.soft) throw e; log(t.name+': übersprungen ('+e.message+')','warn'); } await sleep(T.SESSION_GAP); }
+    // Fehlerspeicher NOCH IN der laufenden Sitzung lesen (Rad sicher verbunden + im Diagnosemodus), nicht erst
+    // nachgelagert in __afterRead – dort geht bei manchen Rädern das USB ab und die Abfrage läuft ins Timeout.
+    progMsg('Fehlerspeicher lesen …'); setStatus('Fehlerspeicher lesen …','busy');
+    try{ DTC_CACHE = await readDTC(); }catch(e){ DTC_CACHE=null; }
     progMsg('Werte dekodieren …'); setStatus('Werte dekodieren …','busy'); await decodeAll();
     PROG.d=PROG.t; progTick();
     setStatus('fertig ✓','on'); render();
@@ -823,7 +831,7 @@ async function runAkku2(){
 }
 window.runAkku2=runAkku2;
 
-window.__bikeWrite={ clearFaults, readFieldRaw, writeField, writeFieldMulti, restoreField, readDTC, logServiceDone };
+window.__bikeWrite={ clearFaults, readFieldRaw, writeField, writeFieldMulti, restoreField, readDTC:()=>(DTC_CACHE!=null?Promise.resolve(DTC_CACHE):readDTC()), logServiceDone };
 window.__scan=scan; // damit die „Mein E-Bike"-Hülle den Scan starten und abwarten kann
 // TX/RX-Übertragungsverlauf als Text (für das Support-Paket, damit man sieht, wo z. B. das Fehlerlesen hängt).
 window.__diagLog=()=>{ try{ return logEl ? Array.from(logEl.children).map(d=>d.textContent).join('\n') : ''; }catch(e){ return ''; } };
