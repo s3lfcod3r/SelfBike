@@ -543,7 +543,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   let enrichCache=null, enrichFor=null;
   async function readEnrich(){
     const r={faults:null, serviceKm:null, light:null};
-    try{ const d=await api().readDTC(); let n=0,bad=false,anyRead=false; for(const k of ['M','A','D']){ const l=d&&d[k]; if(Array.isArray(l)){ anyRead=true; n+=l.length; if(l.some(x=>(x.status&0x01)||(x.status&0x08))) bad=true; } } r.faults=anyRead?{n,bad}:{unreadable:true}; }catch(e){}
+    try{ const d=await api().readDTC(); let n=0,bad=false,anyRead=false; for(const k of ['M','A']){ const l=d&&d[k]; if(Array.isArray(l)){ anyRead=true; n+=l.length; if(l.some(x=>(x.status&0x01)||(x.status&0x08))) bad=true; } } r.faults=anyRead?{n,bad}:{unreadable:true}; }catch(e){}
     // Service-Fälligkeit aus dem bereits ausgelesenen 024d (Jahr·Monat·Tag·Kilometer) nehmen – nicht per
     // separatem Re-Read, der an manchen Rädern nach dem großen Auslesen unvollständig zurückkommt und dann
     // fälschlich „nicht gesetzt" ergab. Fallback auf den Roh-Read, falls der Scan 024d nicht hatte (z. B. Demo).
@@ -920,7 +920,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const assist=num('M','0143'), dmax=num('M','0210'), manip=num('M','0272');
     const rtM=num('M','016b'), rtS=num('M','016c');
     const motorCode=str('M','5b7c')||'—', akkuCode=str('A','5b7c')||'—', dispCode=str('D','5b7c')||'—';
-    let fCount=0, fUnread=false; for(const k of ['M','A','D']){ const l=dtc[k]; if(Array.isArray(l)) fCount+=l.length; else fUnread=true; }
+    let fCount=0, fUnread=false; for(const k of ['M','A']){ const l=dtc[k]; if(Array.isArray(l)) fCount+=l.length; else fUnread=true; }
     const ok=(manip===0||manip==null);
     const MODES=[['Off','022a'],['Eco','0226'],['Tour','0227'],['Sport / eMTB','0228'],['Turbo','0247'],['User 1','0229'],['User 2','0240'],['User 3','0241'],['User 4','0242']];
     const md=MODES.map(([n,d])=>({n,km:(num('M',d)||0)/1000})).filter(x=>x.km>=0.5).sort((a,b)=>b.km-a.km);
@@ -932,7 +932,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const kvp=(k,v)=>'<tr><td>'+E(k)+'</td><td>'+v+'</td></tr>';
     const names={M:t('fault.Motor'),A:t('fault.Akku'),D:t('fault.Display')};
     let faultRows='';
-    for(const tk of ['M','A','D']){ const l=dtc[tk]; let txt;
+    for(const tk of ['M','A']){ const l=dtc[tk]; let txt;
       if(l==null) txt=esc(tb('pdf.notRead'));
       else if(l.error) txt=esc(t('fault.unreadable'));
       else if(!l.length) txt='<span class="ok">'+esc(tb('pdf.faultsOk'))+'</span>';
@@ -1345,7 +1345,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     body.innerHTML='';
     const intro=document.createElement('p'); intro.className='desc'; intro.textContent=tb('st.faultsIntro'); body.appendChild(intro);
     let total=0;
-    const ecus=['M','A','D'].concat(dtc.C!==undefined?['C']:[]); // Fast Charger nur, wenn angesteckt gelesen
+    const ecus=['M','A'].concat(dtc.C!==undefined?['C']:[]); // Display hat keinen nutzbaren Fehlerspeicher; Fast Charger nur, wenn angesteckt gelesen
     ecus.forEach(tk=>{
       const list=dtc[tk];
       const gh=document.createElement('div'); gh.className='gh'; gh.textContent=ECUNAME[tk]; body.appendChild(gh);

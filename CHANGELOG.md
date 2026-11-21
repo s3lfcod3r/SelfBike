@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.80 · November 2026
+- 🇬🇧 Fixed the "USB disconnected" sound and the "Display: not readable (timeout)" line on bikes with a Kiox/Nyon display: the display's fault memory is no longer queried. The display never returns a fault memory, and the repeated attempt (with a reconnect) was dropping the USB connection on some Kiox units. Motor and battery fault memory are unaffected — those are the ones that matter.
+- 🇩🇪 Behoben: das „USB getrennt"-Geräusch und die Zeile „Display: nicht lesbar (Timeout)" bei Rädern mit Kiox-/Nyon-Display — der Display-Fehlerspeicher wird nicht mehr abgefragt. Das Display liefert ohnehin keinen Fehlerspeicher, und der wiederholte Versuch (mit Neu-Verbinden) hat bei manchen Kiox die USB-Verbindung abreißen lassen. Motor- und Akku-Fehlerspeicher bleiben unberührt — die sind die wichtigen.
+
+---
+
 ## 1.9.79 · November 2026
 - 🇬🇧 The "Backup" section in the settings is much tidier: the three everyday actions (PDF report, support package, contribute to the list) are shown directly with distinct colours, everything used rarely (save/view/restore backup, protocol, change log) is tucked behind a "Show more" toggle, and "Read again" moved to the top. Applies to both Smart System and Gen2–4. The "Support package" button is now also translated into all 12 languages (it was German only on Smart System).
 - 🇩🇪 Der „Sichern"-Bereich in den Einstellungen ist viel aufgeräumter: die drei Alltags-Aktionen (PDF-Bericht, Support-Paket, Zur Liste beitragen) stehen direkt da mit eigenen Farben, alles Selten-Gebrauchte (Backup sichern/ansehen/wiederherstellen, Protokoll, Änderungs-Protokoll) steckt hinter „Mehr anzeigen", und „Neu auslesen" ist nach oben gewandert. Gilt für Smart System und Gen2–4. Der „Support-Paket"-Knopf ist jetzt zusätzlich in allen 12 Sprachen übersetzt (war bei Smart System nur Deutsch).
