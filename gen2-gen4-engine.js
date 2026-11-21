@@ -581,6 +581,7 @@ async function clearFaults(onLog){
   try{
     for(const t of TARGETS){
       if(t.optional && !model[t.key]) continue; // Charger nur, wenn er beim Auslesen da war
+      if(t.soft) continue; // Display (Kiox/Nyon) hat keinen Fehlerspeicher – nicht löschen (sonst 14 FF… ins Leere, evtl. USB-Abbruch wie beim Lesen)
       try{
         await openSession(t);
         // ClearDiagnosticInformation: 0x14 FF FF FF (alle gespeicherten Fehler)
