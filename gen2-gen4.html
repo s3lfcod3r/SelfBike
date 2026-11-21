@@ -578,10 +578,11 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     let h='';
     const rest=(soc!=null&&cap)?soc/100*cap:null;
     const zust=(cyc!=null)?(cyc<300?'sehr gut':cyc<600?'gut':'mäßig'):null;
-    h+=tile(t('tile.battery')+' · '+t('bat.soc'), soc==null?'—':Math.round(soc), '%', soc>50?'good':soc>20?'warn':'bad', {meter:soc, c:[zust?'Zustand '+zust:null, rest!=null?'Rest '+ni(rest)+' Wh':null, cyc?t('tile.cycles',{n:Math.round(cyc)}):null].filter(Boolean).join(' · ')});
+    // Zweiter Akku (DualBattery) in die Akku-Kachel falten („Zusatz X %", wie bei Smart), damit die
+    // Kachel-Anordnung bei beiden Systemen identisch bleibt. Volle Werte stehen unter „Akku im Detail".
+    let bat2=null; if(M()['A2']){ let s2=num('A2','0510'); if(s2!=null&&s2<255) bat2=t('tile.extra',{soc:Math.round(s2)}); }
+    h+=tile(t('tile.battery')+' · '+t('bat.soc'), soc==null?'—':Math.round(soc), '%', soc>50?'good':soc>20?'warn':'bad', {meter:soc, c:[zust?'Zustand '+zust:null, rest!=null?'Rest '+ni(rest)+' Wh':null, bat2, cyc?t('tile.cycles',{n:Math.round(cyc)}):null].filter(Boolean).join(' · ')});
     h+=tile(t('tile.check'), ok?t('check.ok'):t('check.warn'), '', ok?'good':'bad', {c:[t('check.speed',{v:nf(assist!=null?assist:dmax,1)+' km/h'}).trim(), dmax!=null?'Anzeige '+nf(dmax,1)+' km/h':null, ok?t('tuning.none'):'Manipulation!'].filter(Boolean).join(' · ')});
-    if(M()['A2']){ const c2=num('A2','02a0'); let s2=num('A2','0510'); if(s2==null||s2>=255) s2=null;
-      h+=tile('Akku 2', s2!=null?Math.round(s2):(c2?ni(c2):'✓'), s2!=null?'%':(c2?' Wh':''), 'good', {meter:s2, c:['DualBattery', c2?ni(c2)+' Wh':null].filter(Boolean).join(' · ')}); }
     h+=tile(t('ui.km'), odo==null?'—':nf(odo,0), ' km');
     h+=tile(t('ui.faults'), '…', '', '', {id:'tFaults'});
     h+=tile('Nächster Service', '…', '', '', {id:'tService', cid:'tServiceSub'});
@@ -654,7 +655,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       ? '<div class="group noico">'+svcHist.map((e,i)=>kv('Service '+(i+1), esc(e.date)+(e.km?' · bei '+e.km:''))).join('')+'</div><p class="foot">Vergangene Wartungen, wie im Rad gespeichert.</p>'
       : '<p class="foot">Keine Service-Historie im Rad gespeichert.</p>';
     const drow=(ico,bg,title,sub,act)=>'<button class="row" data-info="'+act+'"><span class="ico" style="background:'+bg+'">'+ico+'</span><span class="t">'+esc(title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="chev">›</span></button>';
-    let g='<div class="group">'+drow(svgIco('refresh'),'#0ea5e9',t('ui.refresh'),'','rescan')+'</div>';
+    let g='<div class="group" style="margin-top:14px">'+drow(svgIco('refresh'),'#0ea5e9',t('ui.refresh'),'','rescan')+'</div>';
     g+='<div class="gh">'+esc(t('tile.battery'))+'</div><div class="group">'+drow('🔋','#22a35a',tb('akkuDetail'),tb('akkuDetailSub'),'akku')+'</div>';
     g+='<div class="gh">'+esc(t('nav.ride'))+'</div><div class="group">'+drow('📊','#3b82f6',tb('statsTitle'),tb('statsSub'),'stats')+'</div>';
     g+='<div class="gh">'+esc(t('ui.groupBike'))+'</div><div class="group">'+drow('⚙️','#64748b',t('grp.Antrieb'),tb('antriebSub'),'antrieb')+(svcHist.length?drow('🔧','#33a78c',tb('st.svcHistT'),tb('st.svcHistS'),'servicehist'):'')+drow('⚠️','#e5534b',t('ui.faults'),tb('faultsSub'),'fehler')+(M().C?drow('⚡','#f0a500','Fast Charger',str('C','5b7c')||'','charger'):'')+'</div>';

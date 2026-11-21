@@ -288,7 +288,7 @@ $('settingsList').addEventListener('click', (e) => { const b = e.target.closest(
 // Unter den Kacheln der Startseite (früher eigener Tab „Mehr“)
 function renderMore() {
   $('moreList').innerHTML = `
-    ${rows.length ? `<div class="group"><button class="row" data-act="refresh">${icon('refresh', '#0ea5e9')}<span class="t">${esc(t('ui.refresh'))}</span></button></div>
+    ${rows.length ? `<div class="group" style="margin-top:14px"><button class="row" data-act="refresh">${icon('refresh', '#0ea5e9')}<span class="t">${esc(t('ui.refresh'))}</span></button></div>
     <p class="gh">${esc(t('tile.battery'))}</p><div class="group">
       ${navRow('battery', t('more.battery'), '', '#22a35a')}
       ${navRow('range', t('rg.title'), '', '#22a35a')}

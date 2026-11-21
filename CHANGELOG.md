@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.84 · November 2026
+- 🇬🇧 The home screen is now identical on both systems (BES2 and Smart System): same tile order (battery · check / distance · faults / service · light), the second battery on dual-battery bikes is folded into the battery tile as "+ X%" (like Smart) instead of its own tile, and "Read again" has more breathing room above it.
+- 🇩🇪 Die Startseite ist jetzt bei beiden Systemen identisch (BES2 und Smart System): gleiche Kachel-Reihenfolge (Akku · Check / Gefahren · Fehler / Service · Licht), der zweite Akku bei Doppelakku-Rädern steht als „Zusatz X %" in der Akku-Kachel (wie bei Smart) statt in einer eigenen Kachel, und „Neu auslesen" hat mehr Abstand nach oben.
+
+---
+
 ## 1.9.83 · November 2026
 - 🇬🇧 Fixed the duplicate "Language" and "Unit" rows in "Display & Start": some displays expose each of these as two separate data points, which showed up as two identical rows. Now there is one row, and saving writes both copies together so they can't drift apart.
 - 🇩🇪 Doppelte „Sprache"- und „Einheit"-Zeilen in „Anzeige und Start" behoben: manche Displays führen diese jeweils als zwei getrennte Datenpunkte, was als zwei identische Zeilen auftauchte. Jetzt gibt es eine Zeile, und beim Speichern werden beide Kopien zusammen geschrieben, damit sie nicht auseinanderlaufen.
