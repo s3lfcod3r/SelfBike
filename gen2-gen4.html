@@ -390,6 +390,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     'st.changelogS': L('Alle Änderungen – speichern & schicken','All changes – save & send','Toutes les modifications – enregistrer & envoyer','Tutte le modifiche – salva e invia','Todos los cambios – guardar y enviar','Todas as alterações – guardar e enviar','Alle wijzigingen – opslaan & versturen','Wszystkie zmiany – zapisz i wyślij','Všechny změny – uložit a odeslat','Alle ændringer – gem & send','Alla ändringar – spara & skicka','Kaikki muutokset – tallenna ja lähetä'),
     'st.supportT': L('Support-Paket (.zip)','Support package (.zip)','Pack de support (.zip)','Pacchetto di supporto (.zip)','Paquete de soporte (.zip)','Pacote de suporte (.zip)','Supportpakket (.zip)','Pakiet wsparcia (.zip)','Balíček podpory (.zip)','Supportpakke (.zip)','Supportpaket (.zip)','Tukipaketti (.zip)'),
     'st.supportS': L('Bei Problemen: alles gebündelt zum Schicken','Having trouble? Everything bundled to send','En cas de problème : tout regroupé à envoyer','In caso di problemi: tutto raccolto da inviare','¿Problemas? Todo junto para enviar','Com problemas? Tudo reunido para enviar','Bij problemen: alles gebundeld om te versturen','W razie problemów: wszystko w jednym do wysłania','Při potížích: vše pohromadě k odeslání','Ved problemer: alt samlet til afsendelse','Vid problem: allt samlat att skicka','Ongelmatilanteessa: kaikki koottuna lähetettäväksi'),
+    'st.showMore': L('Mehr anzeigen','Show more','Afficher plus','Mostra altro','Mostrar más','Mostrar mais','Meer tonen','Pokaż więcej','Zobrazit více','Vis mere','Visa mer','Näytä lisää'),
+    'st.showLess': L('Weniger anzeigen','Show less','Afficher moins','Mostra meno','Mostrar menos','Mostrar menos','Minder tonen','Pokaż mniej','Zobrazit méně','Vis mindre','Visa mindre','Näytä vähemmän'),
+    'st.showMoreS': L('Protokoll, Wiederherstellen, Backup-Datei','Protocol, restore, backup file','Protocole, restaurer, fichier de sauvegarde','Protocollo, ripristino, file di backup','Protocolo, restaurar, archivo de copia','Protocolo, restaurar, ficheiro de cópia','Protocol, herstellen, back-upbestand','Protokół, przywracanie, plik kopii','Protokol, obnovení, soubor zálohy','Protokol, gendan, backup-fil','Protokoll, återställ, backup-fil','Loki, palautus, varmuustiedosto'),
     'st.svcHistT': L('Service-Historie','Service history','Historique d\'entretien','Storico degli interventi','Historial de servicio','Histórico de manutenção','Servicegeschiedenis','Historia serwisowa','Historie servisu','Servicehistorik','Servicehistorik','Huoltohistoria'),
     'st.svcHistS': L('Vergangene Wartungen','Past maintenance','Entretiens passés','Manutenzioni passate','Mantenimientos anteriores','Manutenções anteriores','Eerdere onderhoudsbeurten','Poprzednie przeglądy','Minulé údržby','Tidligere eftersyn','Tidigare underhåll','Aiemmat huollot'),
     'st.catLicht': L('Licht','Light','Éclairage','Luce','Luz','Luz','Licht','Światło','Světlo','Lys','Ljus','Valo'),
@@ -656,12 +659,31 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       ? '<div class="group noico">'+svcHist.map((e,i)=>kv('Service '+(i+1), esc(e.date)+(e.km?' · bei '+e.km:''))).join('')+'</div><p class="foot">Vergangene Wartungen, wie im Rad gespeichert.</p>'
       : '<p class="foot">Keine Service-Historie im Rad gespeichert.</p>';
     const drow=(ico,bg,title,sub,act)=>'<button class="row" data-info="'+act+'"><span class="ico" style="background:'+bg+'">'+ico+'</span><span class="t">'+esc(title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="chev">›</span></button>';
-    let g='<div class="gh">'+esc(t('tile.battery'))+'</div><div class="group">'+drow('🔋','#22a35a',tb('akkuDetail'),tb('akkuDetailSub'),'akku')+'</div>';
+    let g='<div class="group">'+drow(svgIco('refresh'),'#0ea5e9',t('ui.refresh'),'','rescan')+'</div>';
+    g+='<div class="gh">'+esc(t('tile.battery'))+'</div><div class="group">'+drow('🔋','#22a35a',tb('akkuDetail'),tb('akkuDetailSub'),'akku')+'</div>';
     g+='<div class="gh">'+esc(t('nav.ride'))+'</div><div class="group">'+drow('📊','#3b82f6',tb('statsTitle'),tb('statsSub'),'stats')+'</div>';
     g+='<div class="gh">'+esc(t('ui.groupBike'))+'</div><div class="group">'+drow('⚙️','#64748b',t('grp.Antrieb'),tb('antriebSub'),'antrieb')+(svcHist.length?drow('🔧','#33a78c',tb('st.svcHistT'),tb('st.svcHistS'),'servicehist'):'')+drow('⚠️','#e5534b',t('ui.faults'),tb('faultsSub'),'fehler')+(M().C?drow('⚡','#f0a500','Fast Charger',str('C','5b7c')||'','charger'):'')+'</div>';
-    g+='<div class="gh">'+esc(t('ui.groupSafe'))+'</div><div class="group">'+drow(svgIco('backup'),'#0ea5e9',tb('st.backupSaveT'),tb('st.backupSaveS'),'backup')+drow(svgIco('protocol'),'#0ea5e9',tb('st.protoT'),tb('st.protoS'),'save')+drow(svgIco('export'),'#33a78c',(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'title'):'Zur Liste beitragen'),(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'consent'):''),'contribute')+drow(svgIco('pdf'),'#0ea5e9',tb('st.pdfT'),tb('st.pdfS'),'pdf')+drow(svgIco('protocol'),'#0ea5e9',tb('st.viewBackupT'),tb('st.viewBackupS'),'viewbackup')+drow(svgIco('refresh'),'#0ea5e9',tb('st.restoreT'),tb('st.restoreS'),'restore')+drow(svgIco('protocol'),'#0ea5e9',tb('st.changelogT'),tb('st.changelogS'),'changelog')+drow(svgIco('export'),'#e5534b',tb('st.supportT'),tb('st.supportS'),'support')+drow(svgIco('refresh'),'#0ea5e9',t('ui.refresh'),'','rescan')+'</div>';
+    const contribT=(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'title'):'Zur Liste beitragen');
+    const contribS=(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'consent'):'');
+    // Alltag sichtbar: Backup sichern · PDF · Support-Paket · Zur Liste beitragen
+    g+='<div class="gh">'+esc(t('ui.groupSafe'))+'</div><div class="group">'
+      +drow(svgIco('pdf'),'#8b5cf6',tb('st.pdfT'),tb('st.pdfS'),'pdf')
+      +drow(svgIco('export'),'#e5534b',tb('st.supportT'),tb('st.supportS'),'support')
+      +drow(svgIco('export'),'#33a78c',contribT,contribS,'contribute')
+      +'</div>';
+    // Umschalter + eingeklappter Bereich: Backup ansehen · Wiederherstellen · Protokoll · Änderungs-Protokoll
+    g+='<div class="group"><button class="row" id="moreToggle"><span class="ico" style="background:#64748b">'+svgIco('protocol')+'</span><span class="t">'+esc(tb('st.showMore'))+'<small>'+esc(tb('st.showMoreS'))+'</small></span><span class="chev">›</span></button></div>';
+    g+='<div class="group hidden" id="moreAdvanced">'
+      +drow(svgIco('backup'),'#0ea5e9',tb('st.backupSaveT'),tb('st.backupSaveS'),'backup')
+      +drow(svgIco('protocol'),'#0ea5e9',tb('st.viewBackupT'),tb('st.viewBackupS'),'viewbackup')
+      +drow(svgIco('refresh'),'#0ea5e9',tb('st.restoreT'),tb('st.restoreS'),'restore')
+      +drow(svgIco('protocol'),'#0ea5e9',tb('st.protoT'),tb('st.protoS'),'save')
+      +drow(svgIco('protocol'),'#0ea5e9',tb('st.changelogT'),tb('st.changelogS'),'changelog')
+      +'</div>';
     el('moreList').innerHTML=g;
     el('moreList').querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>onInfo(b.dataset.info));
+    const mt=el('moreToggle'), ma=el('moreAdvanced');
+    if(mt&&ma) mt.onclick=()=>{ const hidden=ma.classList.toggle('hidden'); mt.querySelector('.t').firstChild.textContent = hidden?tb('st.showMore'):tb('st.showLess'); const cv=mt.querySelector('.chev'); if(cv)cv.textContent = hidden?'›':'⌄'; };
     el('connectCard').classList.add('hidden'); el('home').classList.remove('hidden');
   }
   function openInfo(title,html){ el('sheetTitle').textContent=title; el('sheetBody').innerHTML=html; el('sheet').classList.add('open'); el('sheetBody').scrollTop=0; }

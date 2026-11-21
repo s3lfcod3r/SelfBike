@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.79 · November 2026
+- 🇬🇧 The "Backup" section in the settings is much tidier: the three everyday actions (PDF report, support package, contribute to the list) are shown directly with distinct colours, everything used rarely (save/view/restore backup, protocol, change log) is tucked behind a "Show more" toggle, and "Read again" moved to the top. Applies to both Smart System and Gen2–4. The "Support package" button is now also translated into all 12 languages (it was German only on Smart System).
+- 🇩🇪 Der „Sichern"-Bereich in den Einstellungen ist viel aufgeräumter: die drei Alltags-Aktionen (PDF-Bericht, Support-Paket, Zur Liste beitragen) stehen direkt da mit eigenen Farben, alles Selten-Gebrauchte (Backup sichern/ansehen/wiederherstellen, Protokoll, Änderungs-Protokoll) steckt hinter „Mehr anzeigen", und „Neu auslesen" ist nach oben gewandert. Gilt für Smart System und Gen2–4. Der „Support-Paket"-Knopf ist jetzt zusätzlich in allen 12 Sprachen übersetzt (war bei Smart System nur Deutsch).
+
+---
+
 ## 1.9.78 · November 2026
 - 🇬🇧 Smart System support package: the saved read-out protocol now contains the actual values read when connecting, instead of the (usually empty) developer-scan buffer. Until now a normal Smart System support package came with an empty protocol unless you had run the hidden diagnostics scan first; now every session automatically saves the real data (serial numbers / IDs / frame number stay redacted).
 - 🇩🇪 Smart-System-Support-Paket: Das gespeicherte Auslese-Protokoll enthält jetzt die beim Verbinden tatsächlich gelesenen Werte statt des (meist leeren) Entwickler-Scan-Speichers. Bisher kam ein normales Smart-System-Support-Paket mit leerem Protokoll, außer man hatte vorher den versteckten Diagnose-Scan laufen lassen; jetzt speichert jede Sitzung automatisch die echten Daten (Seriennummern / IDs / Rahmennummer bleiben geschwärzt).
