@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.77 · November 2026
+- 🇬🇧 The whole settings area (BES2) is now translated into all 12 languages — the service reminder dialog, the settings cards, the "Save" section buttons, the fault-memory dialog and the second-battery search. Previously this part was German only, so non-German users saw German there.
+- 🇩🇪 Der komplette Einstellungen-Bereich (BES2) ist jetzt in allen 12 Sprachen übersetzt — der Service-Dialog, die Einstellungs-Karten, die „Sichern"-Knöpfe, der Fehlerspeicher-Dialog und die Zweit-Akku-Suche. Bisher war dieser Teil nur auf Deutsch, daher sahen anderssprachige Nutzer dort Deutsch.
+
+---
+
 ## 1.9.76 · November 2026
 - 🇬🇧 "Mark service as done" now also resets the reminder directly as a second step — on some bikes the service-history entry alone didn't clear the "service due" display, so now both steps run (if the direct reset isn't accepted by the motor, the history entry still stands).
 - 🇩🇪 „Service als erledigt eintragen" setzt jetzt zusätzlich die Erinnerung direkt zurück (zweiter Schritt) — auf manchen Rädern hat der Service-Historie-Eintrag allein die „Service fällig"-Anzeige nicht gelöscht, darum laufen jetzt beide Schritte (nimmt der Motor das direkte Zurücksetzen nicht an, bleibt der Historie-Eintrag trotzdem gültig).
