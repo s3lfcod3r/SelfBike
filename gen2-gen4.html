@@ -948,7 +948,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       else if(fieldsForCat(c.key).length===0) return;
       const row=document.createElement('button'); row.className='row';
       row.innerHTML='<span class="ico" style="background:'+c.bg+'">'+c.ic+'</span>'
-        +'<span class="t">'+c.title+'<span class="beta-pill">Beta</span><small>'+c.sum+'</small></span><span class="chev">›</span>';
+        +'<span class="t">'+c.title+(c.key==='service'?'':'<span class="beta-pill">Beta</span>')+'<small>'+c.sum+'</small></span><span class="chev">›</span>';
       row.onclick=()=>openSheet(c); grp.appendChild(row);
     });
     host.appendChild(grp);

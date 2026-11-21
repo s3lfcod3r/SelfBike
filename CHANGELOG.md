@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.69 · November 2026
+- 🇬🇧 "Reset service reminder" is out of beta — confirmed working on a real bike (BDU450CX). The beta tag now only stays on the settings that aren't fully tested yet.
+- 🇩🇪 „Service-Erinnerung zurücksetzen" ist raus aus der Beta – an einem echten Rad bestätigt (BDU450CX). Der Beta-Hinweis bleibt nur noch auf den Einstellungen, die noch nicht überall getestet sind.
+
+---
+
 ## 1.9.68 · November 2026
 - 🇬🇧 Error memory (fault list) read: the bike now stays in diagnostic mode for the whole session via a continuous "tester present" signal (like the Bosch tool). Before, the session lapsed in the gaps (light came back on) and the fault-memory read timed out. Should fix the "fault memory not readable" timeouts.
 - 🇩🇪 Fehlerspeicher-Auslesen: Das Rad bleibt jetzt die ganze Sitzung im Diagnosemodus – über ein laufendes „Tester-Present"-Signal (wie das Bosch-Tool). Vorher lief die Session in den Lücken aus (Licht ging wieder an) und der Fehlerspeicher lief ins Timeout. Sollte die „Fehlerspeicher nicht lesbar"-Timeouts beheben.
