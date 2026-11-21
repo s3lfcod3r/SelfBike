@@ -91,7 +91,7 @@ async function sendPdu(t,pdu){
     while(off<pdu.length){const ch=pdu.subarray(off,off+CF_MAX);await rawWrite(frame(t.tx,concat([Uint8Array.of(0x20|(seq++&0x0f)),ch])));off+=ch.length;if(off<pdu.length)await sleep(stmin);}
   } finally { sendingMF=false; }
 }
-function request(t,pdu,ms){return new Promise((res,rej)=>{const sid=pdu[0];const tm=setTimeout(()=>{pending=null;rej(new Error('Timeout'));},ms||T.RESPONSE_TIMEOUT);pending={rx:t.rx,sid,want:SID_REPLY[sid]||0,timer:tm,resolve:d=>{clearTimeout(tm);pending=null;res(d);},reject:e=>{clearTimeout(tm);pending=null;rej(e);},rearm:()=>{clearTimeout(pending.timer);pending.timer=setTimeout(()=>{pending=null;rej(new Error('Timeout'));},T.PENDING_EXTEND);}};sendPdu(t,pdu).catch(e=>{if(pending)pending.reject(e);});});}
+function request(t,pdu,ms){return new Promise((res,rej)=>{const sid=pdu[0];const tm=setTimeout(()=>{pending=null;try{assembly.clear();}catch(_){}rej(new Error('Timeout'));},ms||T.RESPONSE_TIMEOUT);pending={rx:t.rx,sid,want:SID_REPLY[sid]||0,timer:tm,resolve:d=>{clearTimeout(tm);pending=null;res(d);},reject:e=>{clearTimeout(tm);pending=null;try{assembly.clear();}catch(_){}rej(e);},rearm:()=>{clearTimeout(pending.timer);pending.timer=setTimeout(()=>{pending=null;try{assembly.clear();}catch(_){}rej(new Error('Timeout'));},T.PENDING_EXTEND);}};sendPdu(t,pdu).catch(e=>{if(pending)pending.reject(e);});});}
 function deliver(d){if(pending)pending.resolve(d);}
 function onReport(ev){
   if(ev.reportId!==0)return;
@@ -539,8 +539,10 @@ async function saveReport(){
   if(bike.length<3){ alert('Bitte gib dein Fahrrad ein (Marke und Modell) — damit wir das eingeschickte Protokoll zuordnen können.'); if(f){f.focus();f.style.borderColor='var(--self-red)';} return; }
   if(f)f.style.borderColor='';
   const slug=bike.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'rad';
-  progOpen('Protokoll wird erstellt …'); progMsg('Fehlerspeicher wird gelesen …');
-  let dtc={}; try{ dtc=await readDTC(); }catch(e){}
+  progOpen('Protokoll wird erstellt …');
+  // Fehlerspeicher NICHT neu vom Rad lesen – das im Scan zwischengespeicherte Ergebnis nehmen.
+  // (Nach dem Scan ist die USB-Verbindung evtl. schon weg → ein Neu-Lesen hier lief sonst in den Timeout.)
+  let dtc=DTC_CACHE||{}; if(DTC_CACHE==null){ progMsg('Fehlerspeicher wird gelesen …'); try{ dtc=await readDTC(); }catch(e){} }
   const rpt=buildReport(dtc);
   try{ if(!(model&&model.__demo) && typeof window.archiveProto==='function') window.archiveProto('bes2',bike,rpt); }catch(e){}
   const blob=new Blob([rpt],{type:'text/plain;charset=utf-8'});
