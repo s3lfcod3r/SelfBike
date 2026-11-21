@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.68 · November 2026
+- 🇬🇧 Error memory (fault list) read: the bike now stays in diagnostic mode for the whole session via a continuous "tester present" signal (like the Bosch tool). Before, the session lapsed in the gaps (light came back on) and the fault-memory read timed out. Should fix the "fault memory not readable" timeouts.
+- 🇩🇪 Fehlerspeicher-Auslesen: Das Rad bleibt jetzt die ganze Sitzung im Diagnosemodus – über ein laufendes „Tester-Present"-Signal (wie das Bosch-Tool). Vorher lief die Session in den Lücken aus (Licht ging wieder an) und der Fehlerspeicher lief ins Timeout. Sollte die „Fehlerspeicher nicht lesbar"-Timeouts beheben.
+
+---
+
 ## 1.9.67 · November 2026
 - 🇬🇧 Fixed service reminder reset: longer write commands (10–11 bytes) were sent as a single CAN frame, which a frame can't hold, so the motor never answered and you got a timeout. They now use proper multi-frame transfer — mark-as-done and setting date/km both go through.
 - 🇩🇪 Service-Erinnerung-Reset gefixt: Längere Schreibbefehle (10–11 Byte) wurden als einzelner CAN-Rahmen gesendet, in den sie gar nicht passen – der Motor antwortete nie, es kam ein Timeout. Sie laufen jetzt korrekt über Mehrfach-Rahmen – „Als erledigt eintragen" und Datum/km-Setzen gehen beide durch.

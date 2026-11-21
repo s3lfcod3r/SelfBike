@@ -11,7 +11,7 @@ const VID = 0x108c, PID = 0x193;
 // sonst sendet der Browser einen ungültigen Überlang-Einzelrahmen, den kein Motor quittiert → Timeout.
 const SF_MAX = 7, FF_MAX = 6, CF_MAX = 7, KSTORE = 'bes2.slots';
 const T = { SESSION_GAP:25, CONTEXT_GAP:20, KEY_GAP:15, DID_GAP:28, RESPONSE_TIMEOUT:1500,
-            PENDING_EXTEND:40000, KEEPALIVE_BUSY:1800, FC_TIMEOUT:1500, LOCKOUT:12000, DTC_TIMEOUT:3000 };
+            PENDING_EXTEND:40000, KEEPALIVE:1500, FC_TIMEOUT:1500, LOCKOUT:12000, DTC_TIMEOUT:3000 };
 const SID_REPLY = {0x10:0x50,0x11:0x51,0x14:0x54,0x19:0x59,0x22:0x62,0x27:0x67,0x28:0x68,0x2e:0x6e,0x31:0x71,0x3e:0x7e};
 
 // Schlüssel UND Decode-Tabelle liegen NICHT im Browser/Repo — sie kommen von geschützten Cloudflare-Workern.
@@ -62,7 +62,7 @@ const beInt=seg=>{let n=0;for(const b of seg)n=n*256+b;return n;};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- Zustand + Log ---------- */
-let device=null, busy=0, pending=null, fcWait=null;
+let device=null, busy=0, pending=null, fcWait=null, sendingMF=false;
 let PROG={t:0,d:0};
 const SEEDS=[]; // nicht-standardmäßige SecurityAccess-Seeds (z. B. Nyon 4 Byte) fürs Protokoll
 const assembly=new Map();
@@ -82,11 +82,14 @@ async function sendPdu(t,pdu){
   if(!device)throw new Error('kein Gerät');
   if(t.rx===0x3d)return rawWrite(buiFrame(t.tx,pdu));
   if(pdu.length<=SF_MAX)return rawWrite(frame(t.tx,concat([Uint8Array.of(pdu.length),pdu])));
-  const head=Uint8Array.of(0x10|((pdu.length>>8)&0x0f),pdu.length&0xff);
-  await rawWrite(frame(t.tx,concat([head,pdu.subarray(0,FF_MAX)])));
-  const fc=await waitFc(t,T.FC_TIMEOUT); const stmin=Math.max(fc.stmin||20,10);
-  let off=FF_MAX,seq=1;
-  while(off<pdu.length){const ch=pdu.subarray(off,off+CF_MAX);await rawWrite(frame(t.tx,concat([Uint8Array.of(0x20|(seq++&0x0f)),ch])));off+=ch.length;if(off<pdu.length)await sleep(stmin);}
+  sendingMF=true;
+  try{
+    const head=Uint8Array.of(0x10|((pdu.length>>8)&0x0f),pdu.length&0xff);
+    await rawWrite(frame(t.tx,concat([head,pdu.subarray(0,FF_MAX)])));
+    const fc=await waitFc(t,T.FC_TIMEOUT); const stmin=Math.max(fc.stmin||20,10);
+    let off=FF_MAX,seq=1;
+    while(off<pdu.length){const ch=pdu.subarray(off,off+CF_MAX);await rawWrite(frame(t.tx,concat([Uint8Array.of(0x20|(seq++&0x0f)),ch])));off+=ch.length;if(off<pdu.length)await sleep(stmin);}
+  } finally { sendingMF=false; }
 }
 function request(t,pdu,ms){return new Promise((res,rej)=>{const sid=pdu[0];const tm=setTimeout(()=>{pending=null;rej(new Error('Timeout'));},ms||T.RESPONSE_TIMEOUT);pending={rx:t.rx,sid,want:SID_REPLY[sid]||0,timer:tm,resolve:d=>{clearTimeout(tm);pending=null;res(d);},reject:e=>{clearTimeout(tm);pending=null;rej(e);},rearm:()=>{clearTimeout(pending.timer);pending.timer=setTimeout(()=>{pending=null;rej(new Error('Timeout'));},T.PENDING_EXTEND);}};sendPdu(t,pdu).catch(e=>{if(pending)pending.reject(e);});});}
 function deliver(d){if(pending)pending.resolve(d);}
@@ -112,7 +115,15 @@ function handlePdu(src,pdu){
 }
 async function hello(){const f=new Uint8Array(64);f[2]=1;f[3]=1;log('Handshake gesendet','lock');await device.sendReport(0,f);await sleep(500);}
 let tick=null;
-function attach(){device.addEventListener('inputreport',onReport);tick=setInterval(()=>{if(!device||busy>0)return;for(const t of TARGETS)sendPdu(t,Uint8Array.of(0x3e,0)).catch(()=>{});},T.KEEPALIVE_BUSY);}
+// Dauerhaftes TesterPresent (3E 80, suppressPositiveResponse → das Steuergerät antwortet NICHT), damit das
+// Rad die GANZE Sitzung im Diagnosemodus bleibt – so macht es auch das Bosch-Tool (FunctionalTesterPresentTask).
+// Ohne das lief die Session in den Lücken (Charger-Probe, langsame Nachbau-Akkus) aus, das Rad fiel in den
+// Normalbetrieb (Licht an) und der Fehlerspeicher (19 02, mehrteilige Antwort) brach weg → Timeout.
+// Läuft AUCH während des Auslesens, aber nie mitten in einen Mehrfachrahmen-Versand (sendingMF/fcWait),
+// nie während eine Mehrfach-Antwort einläuft (assembly), und nicht an den Knoten, dessen Antwort wir gerade
+// erwarten (pending.rx) – so kann das TesterPresent kein laufendes Request/Response stören.
+async function sendTP(t){ try{ if(device) await device.sendReport(0,frame(t.tx,Uint8Array.of(0x02,0x3e,0x80))); }catch(_){ } }
+function attach(){device.addEventListener('inputreport',onReport);tick=setInterval(()=>{ if(!device||sendingMF||fcWait||assembly.size>0)return; for(const t of TARGETS){ if(pending&&t.rx===pending.rx)continue; sendTP(t); } },T.KEEPALIVE);}
 async function pause(ms){busy--;await sleep(ms);busy++;}
 async function checkBus(){let n=0;for(const t of TARGETS){try{const r=await request(t,Uint8Array.of(0x10,3),1200);if(r[0]===0x50){n++;log(t.name+': 50 03','ok');}else log(t.name+': '+hex(r),'warn');}catch(e){log(t.name+': '+e.message,'no');}await sleep(300);}return n;}
 async function openSession(t){const r=await request(t,Uint8Array.of(0x10,3));if(r[0]!==0x50)throw new Error('Sitzung 03 abgelehnt');await sleep(T.SESSION_GAP);}
