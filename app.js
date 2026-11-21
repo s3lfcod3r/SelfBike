@@ -288,7 +288,8 @@ $('settingsList').addEventListener('click', (e) => { const b = e.target.closest(
 // Unter den Kacheln der Startseite (früher eigener Tab „Mehr“)
 function renderMore() {
   $('moreList').innerHTML = `
-    ${rows.length ? `<p class="gh">${esc(t('tile.battery'))}</p><div class="group">
+    ${rows.length ? `<div class="group"><button class="row" data-act="refresh">${icon('refresh', '#0ea5e9')}<span class="t">${esc(t('ui.refresh'))}</span></button></div>
+    <p class="gh">${esc(t('tile.battery'))}</p><div class="group">
       ${navRow('battery', t('more.battery'), '', '#22a35a')}
       ${navRow('range', t('rg.title'), '', '#22a35a')}
     </div>
@@ -301,15 +302,17 @@ function renderMore() {
       ${navRow('details', t('more.title'), '', '#64748b')}
     </div>
     <p class="gh">${esc(t('ui.groupSafe'))}</p><div class="group">
+      <button class="row" data-act="pdf">${icon('pdf', '#8b5cf6')}<span class="t">${esc(t('tools.pdf'))}</span></button>
+      <button class="row" data-act="support">${icon('export', '#e5534b')}<span class="t">${esc(t('tools.support'))}</span></button>
+      <button class="row" data-act="contribute">${icon('export', '#33a78c')}<span class="t">${esc(contribLabel())}</span></button>
+    </div>
+    <div class="group"><button class="row" data-act="moreToggle">${icon('protocol', '#64748b')}<span class="t">${esc(t('ui.showMore'))}</span><span class="chev">›</span></button></div>
+    <div class="group hidden" id="moreAdvanced">
       <button class="row" data-act="backup">${icon('backup', '#0ea5e9')}<span class="t">${esc(t('backup.btn'))}</span></button>
       <button class="row" data-act="protocol">${icon('protocol', '#0ea5e9')}<span class="t">${esc(t('prot.title'))}</span><span class="v">${changeLog().length || ''}</span></button>
-      <button class="row" data-act="pdf">${icon('pdf', '#0ea5e9')}<span class="t">${esc(t('tools.pdf'))}</span></button>
       <button class="row" data-act="diagnose">${icon('export', '#0ea5e9')}<span class="t">${esc(t('diag.title'))}</span></button>
-      <button class="row" data-act="contribute">${icon('export', '#33a78c')}<span class="t">${esc(contribLabel())}</span></button>
       <label class="row">${icon('refresh', '#0ea5e9')}<span class="t">${esc(t('restore.title'))}</span><span class="chev">›</span>
         <input type="file" id="restoreFile" accept=".json,application/json" class="hidden"></label>
-      <button class="row" data-act="support">${icon('export', '#e5534b')}<span class="t">Support-Paket (.zip)</span></button>
-      <button class="row" data-act="refresh">${icon('refresh', '#0ea5e9')}<span class="t">${esc(t('ui.refresh'))}</span></button>
     </div>` : ''}
     ${usb ? `<div class="group" style="margin-top:22px"><button class="row danger" data-act="disconnect">${esc(t('ui.disconnect'))}</button></div>` : ''}`;
 }
@@ -324,6 +327,7 @@ $('moreList').addEventListener('click', async (e) => {
   else if (act === 'contribute') openContributeSmart();
   else if (act === 'support') openSupport();
   else if (act === 'backup') manualBackup();
+  else if (act === 'moreToggle') { const ma = $('moreAdvanced'), btn = e.target.closest('[data-act]'); if (ma) { const hidden = ma.classList.toggle('hidden'); const tt = btn && btn.querySelector('.t'); if (tt) tt.textContent = hidden ? t('ui.showMore') : t('ui.showLess'); const cv = btn && btn.querySelector('.chev'); if (cv) cv.textContent = hidden ? '›' : '⌄'; } }
   else if (act === 'refresh') { try { await refresh(); } catch (err) { await disconnect(); toast(t('msg.readError', { error: err.message }), 'err'); } }
   else if (act === 'disconnect') { await disconnect(); toast(t('msg.disconnected')); }
 });
