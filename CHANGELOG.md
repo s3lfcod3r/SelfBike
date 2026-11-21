@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.83 · November 2026
+- 🇬🇧 Fixed the duplicate "Language" and "Unit" rows in "Display & Start": some displays expose each of these as two separate data points, which showed up as two identical rows. Now there is one row, and saving writes both copies together so they can't drift apart.
+- 🇩🇪 Doppelte „Sprache"- und „Einheit"-Zeilen in „Anzeige und Start" behoben: manche Displays führen diese jeweils als zwei getrennte Datenpunkte, was als zwei identische Zeilen auftauchte. Jetzt gibt es eine Zeile, und beim Speichern werden beide Kopien zusammen geschrieben, damit sie nicht auseinanderlaufen.
+
+---
+
 ## 1.9.82 · November 2026
 - 🇬🇧 After cross-checking all Beta settings against the original Bosch definitions: display brightness (day/night) and contrast now start at 10 instead of 0 — Bosch rejects values below 10, so going lower just silently did nothing. Also, clearing the fault memory no longer addresses the Kiox/Nyon display (it has no fault memory), matching the read side. Light, gearing and fault-clear already write exactly like the Bosch tool — nothing to change there.
 - 🇩🇪 Nach Abgleich aller Beta-Einstellungen mit den Original-Bosch-Definitionen: Display-Helligkeit (Tag/Nacht) und Kontrast beginnen jetzt bei 10 statt 0 — Bosch lehnt Werte unter 10 ab, darunter bewirkte der Regler ohnehin nichts. Außerdem spricht das Löschen des Fehlerspeichers die Kiox/Nyon nicht mehr an (sie hat keinen Fehlerspeicher), passend zur Lese-Seite. Licht, Schaltung und Fehler-Löschen schreiben bereits exakt wie das Bosch-Tool — dort war nichts zu ändern.

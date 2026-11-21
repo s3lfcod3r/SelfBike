@@ -1206,7 +1206,13 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     if(c.key==='service'){ renderService(body); return; }
     body.innerHTML='<p class="desc" style="text-align:center">'+tb('st.reading')+'</p>';
     const items=fieldsForCat(c.key), blocks=[], frag=document.createDocumentFragment();
-    for(const {s,f} of items){ const blk=buildBlock(s,f,metaOf(f,s.label)); frag.appendChild(blk.el); blocks.push(blk); }
+    // Manche Einstellungen gibt es als mehrere DIDs mit gleichem Feldnamen (z. B. Sprache 024A+0252,
+    // Einheit 024B+0253). Nur EINE Zeile zeigen; beim Speichern alle gleichnamigen DIDs schreiben,
+    // damit die Display-Kopien nicht auseinanderlaufen.
+    const byName=new Map(), uniq=[];
+    for(const it of items){ const e=byName.get(it.f.name);
+      if(e){ e.sibs.push({t:it.s.t,did:it.s.did}); } else { const u={s:it.s,f:it.f,sibs:[]}; byName.set(it.f.name,u); uniq.push(u); } }
+    for(const {s,f,sibs} of uniq){ const blk=buildBlock(s,f,metaOf(f,s.label)); blk.sibs=sibs; frag.appendChild(blk.el); blocks.push(blk); }
     body.innerHTML=''; body.appendChild(frag);
     for(const blk of blocks){ await loadBlock(blk); } // streng nacheinander
     if(c.key==='licht') applyLightGen(blocks);
@@ -1228,7 +1234,10 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         if(enc.error) throw new Error(enc.error);
         const vonL=blk.f.type==='enum'?((blk.cur&&blk.cur.label)||'—'):(((blk.cur&&blk.cur.label)||'—')+(blk.m.u?' '+blk.m.u:''));
         let nachL; if(blk.f.type==='enum'){ const o=(blk.f.options||[]).find(o=>Number(o.v)===Number(want)); nachL=o?o.label:String(want); } else { nachL=String(want)+(blk.m.u?' '+blk.m.u:''); }
-        await api().writeField(blk.s.t,blk.s.did,enc.pos,enc.bytes); done++; logChange(SYSNAME[blk.s.t]||blk.s.t, blk.m.t, vonL, nachL); await loadBlock(blk);
+        await api().writeField(blk.s.t,blk.s.did,enc.pos,enc.bytes);
+        // Gleichnamige Geschwister-DIDs mit demselben Wert nachziehen (z. B. HMI-Kopie der Sprache/Einheit)
+        for(const sib of (blk.sibs||[])){ try{ const e2=await fetch(DECODE_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'encode',t:sib.t,did:sib.did,field:blk.f.name,value:want})}).then(r=>r.json()); if(!e2.error && e2.bytes) await api().writeField(sib.t,sib.did,e2.pos,e2.bytes); }catch(_){ } }
+        done++; logChange(SYSNAME[blk.s.t]||blk.s.t, blk.m.t, vonL, nachL); await loadBlock(blk);
       }catch(e){ errs.push(blk.m.t+': '+e.message); }
     }
     btn.disabled=false; res.textContent='';
