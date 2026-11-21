@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.73 · November 2026
+- 🇬🇧 Battery detail: the first battery now also shows its build date ("Baujahr"), same as the second battery — it was only missing from the display, not from the data.
+- 🇩🇪 Akku-Detail: Der erste Akku zeigt jetzt ebenfalls sein Baujahr an, genau wie der zweite – es hat nur in der Anzeige gefehlt, nicht in den Daten.
+
+---
+
 ## 1.9.72 · November 2026
 - 🇬🇧 Compatibility list corrected (thanks to community feedback): BUI350 is the Nyon, not a Kiox — fixed to "Nyon (BUI350)" (BUI330 = Kiox, BUI255 = Intuvia, BUI215 = Purion). The data is read the same way on every display; only the name differs.
 - 🇩🇪 Kompatibilitätsliste korrigiert (danke für den Community-Hinweis): BUI350 ist das Nyon, nicht ein Kiox — zu „Nyon (BUI350)" berichtigt (BUI330 = Kiox, BUI255 = Intuvia, BUI215 = Purion). Ausgelesen wird bei allen Displays gleich, nur der Name unterscheidet sich.

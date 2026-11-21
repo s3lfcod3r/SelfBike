@@ -507,9 +507,12 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     el('tiles').innerHTML=h;
     enrichTiles(odo);
     // Daten für die Detail-Seiten (Aufklappen wie beim Smart System)
+    const dA=M()['A']&&M()['A'].dids&&M()['A'].dids['0120']; const dpA=dA&&dA.dec&&dA.dec.parts;
+    const dateA=(dpA&&dpA.length>=3&&dpA[2].num!=null)?(String(dpA[0].num).padStart(2,'0')+'.'+String(dpA[1].num).padStart(2,'0')+'.'+dpA[2].num):null;
     window.__akkuHtml='<div class="group noico">'
       +kv(t('more.voltage'),nf(volt,2)+' V')+kv(tb('temp'),nf(temp,1)+' °C')+kv(t('more.capacity'),ni(cap)+' Wh')
-      +kv(t('bat.cycles'),nf(cyc,1))+kv(tb('minCell'),nf(mcell,2)+' V')+kv(tb('maxCell'),nf(mcellMax,2)+' V')+'</div>';
+      +kv(t('bat.cycles'),nf(cyc,1))+kv(tb('minCell'),nf(mcell,2)+' V')+kv(tb('maxCell'),nf(mcellMax,2)+' V')
+      +(dateA?kv('Baujahr',esc(dateA)):'')+'</div>';
     // Zweiter Akku (DualBattery) – nur wenn ein zweiter Akku-Knoten gelesen wurde.
     if(M()['A2']){
       const cap2=num('A2','02a0'); let soc2=num('A2','0510'); if(soc2==null||soc2>=255) soc2=null;
