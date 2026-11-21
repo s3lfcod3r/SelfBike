@@ -1175,6 +1175,11 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       done.disabled=true; res.textContent='trage ein …';
       try{ const r=await api().logServiceDone();
         logChange('Motor','Service','—','als erledigt eingetragen'+(r&&r.odoKm?(' ('+nf(r.odoKm,0)+' km)'):''));
+        // Zweiter Schritt: die „Service fällig"-Erinnerung direkt zurücksetzen. Auf manchen Rädern räumt der
+        // Historie-Eintrag allein die Anzeige NICHT weg (KKes Test) – dann hilft dieses direkte Nullsetzen.
+        // Best-Effort: scheitert es (manche Motoren nehmen das direkte Setzen nicht an), bleibt der Eintrag gültig.
+        res.textContent='Erinnerung zurücksetzen …';
+        try{ await wfAll([{field:'odometer',value:0},{field:'year',value:0},{field:'month',value:0},{field:'day',value:0}]); }catch(e2){}
         renderService(body); doneKofi('Service eingetragen ✓','Die „Service fällig"-Anzeige ist damit zurückgesetzt.');
       }catch(e){ res.textContent=''; toast(/timeout/i.test(e.message)?'Dein Motor hat den Service-Eintrag nicht bestätigt (keine Antwort).':'Fehler: '+e.message,'err'); try{ if(window.recordError) window.recordError('service-erledigt', e.message); }catch(_){} }
       finally{ done.disabled=false; }

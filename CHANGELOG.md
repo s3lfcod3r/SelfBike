@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.76 · November 2026
+- 🇬🇧 "Mark service as done" now also resets the reminder directly as a second step — on some bikes the service-history entry alone didn't clear the "service due" display, so now both steps run (if the direct reset isn't accepted by the motor, the history entry still stands).
+- 🇩🇪 „Service als erledigt eintragen" setzt jetzt zusätzlich die Erinnerung direkt zurück (zweiter Schritt) — auf manchen Rädern hat der Service-Historie-Eintrag allein die „Service fällig"-Anzeige nicht gelöscht, darum laufen jetzt beide Schritte (nimmt der Motor das direkte Zurücksetzen nicht an, bleibt der Historie-Eintrag trotzdem gültig).
+
+---
+
 ## 1.9.75 · November 2026
 - 🇬🇧 Saving a protocol no longer re-reads the fault memory from the bike — it reuses the result from the scan, so creating a protocol no longer runs into a timeout after the USB connection has dropped. Also, a timed-out multi-frame read is now cleaned up properly, so it can no longer block the background "keep in diagnostic mode" signal after a scan.
 - 🇩🇪 Beim Speichern eines Protokolls wird der Fehlerspeicher nicht mehr neu vom Rad gelesen – es wird das Ergebnis aus dem Scan genutzt, damit das Protokoll-Erstellen nicht mehr in einen Timeout läuft, wenn die USB-Verbindung schon weg ist. Außerdem wird ein in den Timeout gelaufener Mehrfach-Lesevorgang jetzt sauber aufgeräumt, damit er das „im Diagnosemodus halten"-Signal nach dem Scan nicht mehr blockieren kann.
