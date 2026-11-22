@@ -1672,11 +1672,14 @@ async function refresh() {
   busy = false;
   if (!demo) { addSnapshot(snapshotFromRows(rows, new Date())); try { const nm = [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim(); archiveProto('smart', nm, diagText()); } catch (e) {} }
   if (!demo) { try { window.sbReadStat && window.sbReadStat('smart', lang()); } catch (e) {} }
-  if (!demo) setTimeout(() => { try { openContributeSmart({ auto: true }); } catch (e) {} }, 1200);
   renderAll();
   if (stack.length) drawPage();
-  // kurz „Verbunden“ zeigen, dann automatisch schließen (kein OK-Klick nötig)
-  setTimeout(() => { $('progSheet').classList.remove('open'); $('progLog').classList.remove('hidden'); }, 800);
+  // kurz „Verbunden“ zeigen, dann automatisch schließen (kein OK-Klick nötig) – das Beitragen-Angebot
+  // kommt erst danach, damit es sich nicht über das Verbunden-Fenster schiebt.
+  setTimeout(() => {
+    $('progSheet').classList.remove('open'); $('progLog').classList.remove('hidden');
+    if (!demo) setTimeout(() => { try { openContributeSmart({ auto: true }); } catch (e) {} }, 300);
+  }, 800);
 }
 
 async function connectWith(u, isDemo) {
