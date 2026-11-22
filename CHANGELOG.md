@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.87 · November 2026
+- 🇬🇧 The anonymous read-out ping now also sends the chosen interface language, so the admin overview can show which languages are actually used (together with the country, which Cloudflare provides without storing any IP). No personal data; counts from now on.
+- 🇩🇪 Der anonyme Auslese-Ping schickt jetzt zusätzlich die gewählte Oberflächen-Sprache mit, damit die Admin-Übersicht zeigt, welche Sprachen tatsächlich genutzt werden (zusammen mit dem Land, das Cloudflare ohne IP-Speicherung liefert). Keine persönlichen Daten; zählt ab jetzt.
+
+---
+
 ## 1.9.86 · November 2026
 - 🇬🇧 Compatibility page footer now shows the correct "as of" date (22.11.2026).
 - 🇩🇪 Fußzeile der Kompatibilitätsseite zeigt jetzt das richtige „Stand"-Datum (22.11.2026).
