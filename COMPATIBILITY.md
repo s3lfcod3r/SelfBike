@@ -52,6 +52,7 @@
 - PowerPack 800 (BBP3580)
 - BBP3760
 - BBP3771
+- BBP3551
 
 **Steuergeräte, die abgefragt werden / Units that are queried** (werden gelesen, sofern verbaut / read when installed)
 - Motor (DriveUnit)
@@ -89,6 +90,9 @@
 - Riese & Müller Delite 2017 (Touring GX, DualAkku)
 - Cannondale 2024 (Smart System, Cargo)
 - Riese & Müller Charger4 GT Rohloff 2024 (Smart System, ABS, Rohloff eShift)
+- Diamant Zing Deluxe 2023 (Smart System)
+- Radon Render 8.0 625 2023
+- Radon Solution Hybrid 2023
 
 ---
 
