@@ -148,9 +148,9 @@ var SYS = [
   },
   { sys:'smart', icon:'⚡', acc:'var(--self-teal-bright)', name:'Smart System (BES3)', k:'Kiox 300/500 · LED Remote',
     cats:[
-      { tKey:'catMotors', kind:'motors', chips:['BDU3740','BDU3741','BDU3840'] },
-      { tKey:'catBatteries', kind:'batteries', chips:['BBP3580 (PowerPack 800)','BBP3760','BBP3771','BBP3551','BBP3880 (PowerTube 800)'] },
-      { tKey:'catDisplays', kind:'displays', chips:['BHU3600','BHU3700','BRC3200 (Kiox 400C)'] },
+      { tKey:'catMotors', kind:'motors', chips:['BDU3740','BDU3741','BDU3840','BDU3143 (Performance Line SX)'] },
+      { tKey:'catBatteries', kind:'batteries', chips:['BBP3580 (PowerPack 800)','BBP3760','BBP3771','BBP3551','BBP3880 (PowerTube 800)','BBP3570 (PowerPack 725)','BBP3242'] },
+      { tKey:'catDisplays', kind:'displays', chips:['BHU3600','BHU3700','BRC3200 (Kiox 400C)','BRC3100 (System Controller)','BRC3800 (Purion 200)'] },
       { tKey:'catUnits', plain:true, uchips:['uMotor','uBattery','uBattery2','uDisplay','uRemote','uConnect','uAbs','uGearing'] },
       { tKey:'catExtras', kind:'extras', chips:[] }
     ],
@@ -178,7 +178,7 @@ function union(base, extra){
   (extra||[]).forEach(function(x){ var k = normKey(x); if (k && !seen[k]) { seen[k] = 1; out.push(x); } });
   return out;
 }
-var BIKES = ['Cube Reaction Hybrid Pro 2021','Cube Nutrail Hybrid 2016','Radon ZR Team 2021','Radon Relate 8.0 2021','Winora Sinus R5 2023','HNF UD4 (Rohloff) 2023','Nicolai G16 EBOXX 2020','Victoria eTrekking 7.8 2021','Focus Thron² 6.7 2023','Riese & Müller Delite 2017','Cannondale (Smart Cargo) 2024','Riese & Müller Charger4 GT Rohloff 2024','Diamant Zing Deluxe 2023','Radon Render 8.0 625 2023','Radon Solution Hybrid 2023','Cube Stereo Hybrid ONE77 2025'];
+var BIKES = ['Cube Reaction Hybrid Pro 2021','Cube Nutrail Hybrid 2016','Radon ZR Team 2021','Radon Relate 8.0 2021','Winora Sinus R5 2023','HNF UD4 (Rohloff) 2023','Nicolai G16 EBOXX 2020','Victoria eTrekking 7.8 2021','Focus Thron² 6.7 2023','Riese & Müller Delite 2017','Cannondale (Smart Cargo) 2024','Riese & Müller Charger4 GT Rohloff 2024','Diamant Zing Deluxe 2023','Radon Render 8.0 625 2023','Radon Solution Hybrid 2023','Cube Stereo Hybrid ONE77 2025','Cube Editor Hybrid 2024','Riese & Müller Cargo Line (Purion 200)'];
 
 var cur = detectLang(); if (!TR[cur]) cur = 'en';
 function T(k){ return (TR[cur] && TR[cur][k]) || TR.en[k] || TR.de[k] || k; }

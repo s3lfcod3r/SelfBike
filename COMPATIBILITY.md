@@ -48,6 +48,7 @@
 - BDU3740 (Performance Line CX)
 - BDU3741 (Performance Line CX / Cargo Line)
 - BDU3840 (Performance Line CX, Gen5)
+- BDU3143 (Performance Line SX)
 
 **Akkus / Batteries**
 - PowerPack 800 (BBP3580)
@@ -55,13 +56,15 @@
 - BBP3771
 - BBP3551
 - PowerTube 800 (BBP3880)
+- PowerPack 725 (BBP3570)
+- BBP3242
 
 **Steuergeräte, die abgefragt werden / Units that are queried** (werden gelesen, sofern verbaut / read when installed)
 - Motor (DriveUnit)
 - Akku / Battery
 - Zweitakku / Second battery (DualBattery)
 - Display / HeadUnit (z. B. BHU3600, BHU3700 · Kiox 300 / 500, Intuvia 100)
-- Bedieneinheit / Remote (z. B. BRC3600 · LED Remote, BRC3200 · Kiox 400C)
+- Bedieneinheit / Remote (z. B. BRC3600 · LED Remote, BRC3200 · Kiox 400C, BRC3100 · System Controller, BRC3800 · Purion 200)
 - Connect-Modul / ConnectModule
 - ABS
 - Schaltung / Gearing (inkl. Rohloff E-14 / eShift)
@@ -96,6 +99,8 @@
 - Radon Render 8.0 625 2023
 - Radon Solution Hybrid 2023
 - Cube Stereo Hybrid ONE77 2025 (Smart System, Kiox 400C)
+- Cube Editor Hybrid 2024 (Smart System, Performance Line SX, System Controller)
+- Riese & Müller Cargo Line (Smart System, Purion 200)
 
 ---
 
