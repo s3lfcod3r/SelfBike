@@ -38,6 +38,14 @@
   .langsel { margin-left: auto; background: var(--self-bg-2); color: var(--self-text); border: 1px solid var(--self-line-strong);
              border-radius: 9px; padding: 5px 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
   .langsel option { background: var(--self-bg-2); color: var(--self-text); }
+  /* Erklär-Modus (Tooltips) */
+  .helpbtn { width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--self-line-strong); background: var(--self-bg-2); color: var(--self-text-2); font-size: 16px; font-weight: 800; line-height: 1; cursor: pointer; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; transition: background .15s, color .15s, border-color .15s; }
+  .helpbtn:hover { color: var(--self-text); }
+  .helpbtn.on { background: var(--self-teal); border-color: var(--self-teal); color: #04130f; }
+  body.sb-help [data-tip] { cursor: help; }
+  body.sb-help [data-tip]:hover, body.sb-help [data-tip]:focus { outline: 2px solid var(--self-teal); outline-offset: 2px; border-radius: 8px; }
+  .sbtip { position: absolute; z-index: 9999; background: var(--self-bg-1, #0d1117); color: var(--self-text, #eef4f7); border: 1px solid var(--self-line-strong, rgba(157,189,208,.22)); border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.45; box-shadow: 0 16px 40px rgba(0,0,0,.5); pointer-events: none; }
+  .sbtip-banner { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 9999; max-width: min(420px, calc(100vw - 32px)); background: var(--self-teal, #33a78c); color: #04130f; border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 600; line-height: 1.4; box-shadow: 0 16px 40px rgba(0,0,0,.45); text-align: center; }
   .foothelp { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 34px 0 0; padding-top: 14px;
               border-top: 1px solid var(--self-line); font-size: 14px; }
   .foothelp a, .foothelp button { color: var(--self-teal-bright); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: none; }
@@ -178,13 +186,14 @@
 <div class="wrap">
   <!-- Kopfleiste: links Logo + Name, rechts Status und Sprache -->
   <header class="big">
-    <a class="backbtn" href="index.html" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span data-i18n="ui.back">Zurück</span></a>
+    <a class="backbtn" href="index.html" aria-label="Zurück" data-tip="tip.back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span data-i18n="ui.back">Zurück</span></a>
     <img class="hlogo" src="brand/favicon-64.png" alt="SelfBike">
     <div class="htext"><h1 id="pageTitle"></h1><p class="sub" id="pageSub"></p></div>
     <div class="hright">
       <span class="conn" id="conn"><span class="dot"></span> <span id="connText"></span></span>
       <span class="badge hidden" id="demoBadge" data-i18n="demo.badge"></span>
-      <select id="topLang" class="langsel" aria-label="Sprache / Language" title="Sprache / Language"></select>
+      <button id="helpToggle" class="helpbtn" type="button" aria-label="Erklär-Modus">?</button>
+      <select id="topLang" class="langsel" aria-label="Sprache / Language" title="Sprache / Language" data-tip="tip.lang"></select>
     </div>
   </header>
 
@@ -195,8 +204,8 @@
       <h2 data-i18n="ui.connect"></h2>
       <p data-i18n="ui.connectText"></p>
       <p class="alert hidden" id="insecure"></p>
-      <button class="btn-big" id="connect" data-i18n="ui.connect"></button>
-      <button class="btn-text" id="demoStart" data-i18n="ui.demo"></button>
+      <button class="btn-big" id="connect" data-i18n="ui.connect" data-tip="tip.connect"></button>
+      <button class="btn-text" id="demoStart" data-i18n="ui.demo" data-tip="tip.demo"></button>
     </div>
     <div id="home" class="hidden">
       <div class="alert hidden" id="pendingHint"></div>
@@ -212,7 +221,7 @@
 
   <!-- Immer sichtbar: rechtliche Hinweise, Unterstützung, klassische Ansicht -->
   <footer class="foothelp">
-    <button id="showLegal" data-i18n="tools.legal"></button>
+    <button id="showLegal" data-i18n="tools.legal" data-tip="tip.legal"></button>
     <a href="https://ko-fi.com/s3lfcod3r" target="_blank" rel="noopener">☕ <span data-i18n="support.kofi"></span></a>
     <a id="appVersion" target="_blank" rel="noopener"></a>
     <p class="kofihint"><span data-i18n="free.support"></span> <a href="mailto:info@selfcoder.de">info@selfcoder.de</a></p>
@@ -222,25 +231,25 @@
 </div>
 
 <nav class="tabbar">
-  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H7M13 9l2 7"/></svg><span data-i18n="ui.home"></span></button>
-  <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-i18n="ui.settings"></span></button>
+  <button data-tab="home" class="on" data-tip="tip.tabHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H7M13 9l2 7"/></svg><span data-i18n="ui.home"></span></button>
+  <button data-tab="settings" data-tip="tip.tabSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-i18n="ui.settings"></span></button>
 </nav>
 
 <!-- Blatt für Einstellungen und Details -->
 <div class="sheet" id="sheet"><div class="panel">
-  <div class="phead"><button id="sheetBack"></button><h2 id="sheetTitle"></h2><span></span></div>
+  <div class="phead"><button id="sheetBack" data-tip="tip.close"></button><h2 id="sheetTitle"></h2><span></span></div>
   <div class="pbody" id="sheetBody"></div>
 </div></div>
 
 <!-- Bestätigen: vorher → nachher -->
 <div class="sheet" id="confirmSheet"><div class="panel">
-  <div class="phead"><button id="confirmCancel" data-i18n="preview.cancel"></button><h2 data-i18n="ui.confirmTitle"></h2><span></span></div>
+  <div class="phead"><button id="confirmCancel" data-i18n="preview.cancel" data-tip="tip.close"></button><h2 data-i18n="ui.confirmTitle"></h2><span></span></div>
   <div class="pbody">
     <p class="explain" id="confirmPlan" style="margin:0 4px 10px;font-weight:600;color:var(--self-text)"></p>
     <div class="group noico" id="confirmList"></div>
     <div id="confirmWarn"></div>
     <p class="foot" id="confirmText"></p>
-    <button class="btn-big" id="confirmGo" data-i18n="ui.confirmGo"></button>
+    <button class="btn-big" id="confirmGo" data-i18n="ui.confirmGo" data-tip="tip.saveToBike"></button>
   </div>
 </div></div>
 
@@ -264,14 +273,14 @@
       <p class="kofihint"><span data-i18n="free.kofi"></span> <span data-i18n="support.kofiEn"></span></p>
     </div>
     <details><summary data-i18n="log.title"></summary><pre class="log" id="progLog"></pre></details>
-    <button class="btn-big danger hidden" id="progStop" data-i18n="diag.stop"></button>
-    <button class="btn-big hidden" id="progDone" data-i18n="ui.done"></button>
+    <button class="btn-big danger hidden" id="progStop" data-i18n="diag.stop" data-tip="tip.diagStop"></button>
+    <button class="btn-big hidden" id="progDone" data-i18n="ui.done" data-tip="tip.done"></button>
   </div>
 </div></div>
 
 <!-- Rechtlicher Hinweis -->
 <div class="sheet" id="discSheet"><div class="panel">
-  <div class="phead"><span></span><h2 data-i18n="tools.legal"></h2><button class="r hidden" id="discClose" data-i18n="ui.done"></button></div>
+  <div class="phead"><span></span><h2 data-i18n="tools.legal"></h2><button class="r hidden" id="discClose" data-i18n="ui.done" data-tip="tip.close"></button></div>
   <div class="pbody">
     <div class="group noico"><label class="row"><span class="t" data-i18n="lang.label"></span><select id="discLang"></select></label></div>
     <h2 data-i18n="disc.title" style="font-size:20px;margin:18px 4px 4px"></h2>
@@ -288,7 +297,7 @@
     </div>
     <div id="discAcceptBox">
       <div class="group noico" style="margin-top:16px"><label class="row"><span class="t" data-i18n="disc.check" style="font-size:15px"></span><input type="checkbox" class="sw" id="discCheck"></label></div>
-      <button class="btn-big" id="discAccept" disabled data-i18n="disc.accept"></button>
+      <button class="btn-big" id="discAccept" disabled data-i18n="disc.accept" data-tip="tip.discAccept"></button>
     </div>
   </div>
 </div></div>
@@ -296,6 +305,8 @@
 <div class="toast" id="toast"></div>
 
 <script src="lib/contribute.js"></script>
+<script src="lib/tooltips.js"></script>
+<script src="lib/tips-smart.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
