@@ -605,10 +605,15 @@ const WRITE_OK={ D:['024d','024f','024b','024a','024c','0250','0251','0243','024
 function writeAllowed(tk,didHex){ return !!(WRITE_OK[tk] && WRITE_OK[tk].includes(didHex)); }
 function tgtOf(tk){ const t=TARGETS.find(x=>x.key===tk); if(!t)throw new Error('Ziel unbekannt'); return t; }
 function didArr(h){ return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16)]; }
-async function readRaw(t,did){ const r=await request(t,Uint8Array.of(0x22,did[0],did[1])); if(r[0]!==0x62)throw new Error('Lesen abgelehnt ('+hex(r)+')'); return r.subarray(3); }
+async function readRaw(t,did){ const r=await request(t,Uint8Array.of(0x22,did[0],did[1])); if(r[0]!==0x62){ const e=new Error('Lesen abgelehnt ('+hex(r)+')'); if(r[0]===0x7f) e.nrc=r[2]; throw e; } return r.subarray(3); }
 async function writeRawPdu(t,did,raw,ms){ const r=await request(t,concat([Uint8Array.of(0x2e,did[0],did[1]),raw]),ms); if(r[0]===0x6e)return true; if(r[0]===0x7f){ const e=new Error('NRC 0x'+pad(r[2])); e.nrc=r[2]; throw e; } throw new Error('unerwartet '+hex(r)); }
 async function ensureUnlock(t){ try{ await detectDisplaySlot(t); await sendKey(t,0x11,slotOf(t)); }catch(e){ if(!e.nrc) throw e; } }
-async function readFieldRaw(tk,didHex){ const t=tgtOf(tk); busy++; try{ await openSession(t); await precheck(t); return [...await readRaw(t,didArr(didHex))]; } finally{ busy--; } }
+// Manche Motoren (z. B. BDU450CX) geben Einstell-Werte nur nach Freischaltung heraus (NRC 0x33). Jede neue
+// Sitzung (10 03) setzt die Freischaltung zurück → bei 0x33 einmal freischalten und erneut lesen.
+async function readFieldRaw(tk,didHex){ const t=tgtOf(tk); const did=didArr(didHex); busy++; try{ await openSession(t); await precheck(t);
+  try{ return [...await readRaw(t,did)]; }
+  catch(e){ if(e.nrc!==0x33) throw e; await ensureUnlock(t); return [...await readRaw(t,did)]; }
+} finally{ busy--; } }
 async function writeField(tk,didHex,pos,bytes){
   if(!writeAllowed(tk,didHex)) throw new Error('Diese Einstellung ist gesperrt (kein Tuning/BMS).');
   if(!device) throw new Error('Nicht verbunden – bitte zuerst „Verbinden & Auslesen".');
