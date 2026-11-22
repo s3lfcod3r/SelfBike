@@ -30,6 +30,8 @@
 - Intuvia (BUI255)
 - Kiox (BUI330)
 - Nyon (BUI350)
+- Nyon 1 1GB (BUI270)
+- Nyon 1 8GB (BUI275)
 - Purion (BUI215)
 - COBI (Fremd-Display / third-party): Motor + Akku lesbar, Display selbst nicht / motor + battery readable, display itself not
 
