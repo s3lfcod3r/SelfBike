@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.86 · November 2026
+- 🇬🇧 Compatibility page footer now shows the correct "as of" date (22.11.2026).
+- 🇩🇪 Fußzeile der Kompatibilitätsseite zeigt jetzt das richtige „Stand"-Datum (22.11.2026).
+
+---
+
 ## 1.9.85 · November 2026
 - 🇬🇧 Compatibility list updated from a new read-out: Riese & Müller Charger4 GT Rohloff (Smart System) added — first bike with eBike ABS confirmed on a real bike, plus HeadUnit BHU3700, battery BBP3771 and Rohloff E-14 eShift.
 - 🇩🇪 Kompatibilitätsliste um ein neues Auslese-Protokoll erweitert: Riese & Müller Charger4 GT Rohloff (Smart System) aufgenommen — erstes Rad mit eBike ABS an echtem Rad bestätigt, dazu HeadUnit BHU3700, Akku BBP3771 und Rohloff-E-14-eShift.
