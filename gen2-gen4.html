@@ -1103,7 +1103,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       else if(fieldsForCat(c.key).length===0) return;
       const row=document.createElement('button'); row.className='row'; row.setAttribute('data-tip','tip.cat_'+c.key);
       row.innerHTML='<span class="ico" style="background:'+c.bg+'">'+c.ic+'</span>'
-        +'<span class="t">'+tb(c.tk)+((c.key==='service'||c.key==='fehler')?'':'<span class="beta-pill">Beta</span>')+'<small>'+tb(c.sk)+'</small></span><span class="chev">›</span>';
+        +'<span class="t">'+tb(c.tk)+(c.key==='anzeige'?'<span class="beta-pill">Beta</span>':'')+'<small>'+tb(c.sk)+'</small></span><span class="chev">›</span>';
       row.onclick=()=>openSheet(c); grp.appendChild(row);
     });
     host.appendChild(grp);
