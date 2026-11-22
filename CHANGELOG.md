@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.99 · November 2026
+- 🇬🇧 Compatibility list extended from new read-outs: motor BDU3143 (Performance Line SX), batteries BBP3570 (PowerPack 725) and BBP3242, control units BRC3100 (System Controller) and BRC3800 (Purion 200); Cube Editor Hybrid and a Riese & Müller Cargo Line added.
+- 🇩🇪 Kompatibilitätsliste aus neuen Protokollen erweitert: Motor BDU3143 (Performance Line SX), Akkus BBP3570 (PowerPack 725) und BBP3242, Bedieneinheiten BRC3100 (System Controller) und BRC3800 (Purion 200); Cube Editor Hybrid und ein Riese & Müller Cargo Line ergänzt.
+
+---
+
 ## 1.9.98 · November 2026
 - 🇬🇧 Readme and brand file tidied up (project list updated).
 - 🇩🇪 Readme und Markendatei aufgeräumt (Projektliste aktualisiert).
