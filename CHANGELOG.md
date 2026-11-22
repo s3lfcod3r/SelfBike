@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.89 · November 2026
+- 🇬🇧 New explain mode (BES2): tap the ❓ in the top bar, then hover (PC) or tap (phone) any button to see a short note on what it does — without triggering it. Tap ❓ again to turn it off. All notes in 12 languages.
+- 🇩🇪 Neuer Erklär-Modus (BES2): oben auf das ❓ tippen, dann über einen Knopf fahren (PC) oder ihn antippen (Handy) – es erscheint ein kurzer Hinweis, was der Knopf macht, ohne ihn auszulösen. Nochmal ❓ = aus. Alle Hinweise in 12 Sprachen.
+
+---
+
 ## 1.9.88 · November 2026
 - 🇬🇧 Compatibility list extended from new read-outs: added bikes Diamant Zing Deluxe (Smart System), Radon Render 8.0 625 and Radon Solution Hybrid, plus the Smart battery BBP3551.
 - 🇩🇪 Kompatibilitätsliste um neue Auslese-Protokolle erweitert: Räder Diamant Zing Deluxe (Smart System), Radon Render 8.0 625 und Radon Solution Hybrid aufgenommen, dazu der Smart-Akku BBP3551.

@@ -113,6 +113,14 @@
   .dcheck .sw { flex: none; }
   .langsel { background: var(--self-bg-2); color: var(--self-text); border: 1px solid var(--self-line-strong); border-radius: 9px; padding: 5px 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
   .langsel option { background: var(--self-bg-2); color: var(--self-text); }
+  /* Erklär-Modus (Tooltips) */
+  .helpbtn { width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--self-line-strong); background: var(--self-bg-2); color: var(--self-text-2); font-size: 16px; font-weight: 800; line-height: 1; cursor: pointer; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; transition: background .15s, color .15s, border-color .15s; }
+  .helpbtn:hover { color: var(--self-text); }
+  .helpbtn.on { background: var(--self-teal); border-color: var(--self-teal); color: #04130f; }
+  body.sb-help [data-tip] { cursor: help; }
+  body.sb-help [data-tip]:hover, body.sb-help [data-tip]:focus { outline: 2px solid var(--self-teal); outline-offset: 2px; border-radius: 8px; }
+  .sbtip { position: absolute; z-index: 9999; background: var(--self-bg-1, #0d1117); color: var(--self-text, #eef4f7); border: 1px solid var(--self-line-strong, rgba(157,189,208,.22)); border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.45; box-shadow: 0 16px 40px rgba(0,0,0,.5); pointer-events: none; }
+  .sbtip-banner { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 9999; max-width: min(420px, calc(100vw - 32px)); background: var(--self-teal, #33a78c); color: #04130f; border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 600; line-height: 1.4; box-shadow: 0 16px 40px rgba(0,0,0,.45); text-align: center; }
   .backbtn { display: inline-flex; align-items: center; gap: 4px; flex: none; background: var(--self-bg-2); border: 1px solid var(--self-line-strong); color: var(--self-text-2); border-radius: 999px; padding: 6px 11px 6px 8px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
   .backbtn:hover { color: var(--self-text); border-color: var(--self-teal); }
   .backbtn svg { width: 16px; height: 16px; }
@@ -172,13 +180,14 @@
 
 <div class="wrap">
   <header class="big">
-    <a class="backbtn" href="index.html" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span data-i18n="ui.back">Zurück</span></a>
+    <a class="backbtn" href="index.html" aria-label="Zurück" data-tip="tip.back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span data-i18n="ui.back">Zurück</span></a>
     <img class="hlogo" src="brand/favicon-64.png" alt="SelfBike">
     <div class="htext"><h1 id="pageTitle" data-i18n="ui.home">Mein E-Bike</h1><p class="sub" id="pageSub" data-bes="sub">BES2</p></div>
     <div class="hright">
       <span class="conn" id="conn"><span class="dot"></span> <span id="connText" data-i18n="conn.off">nicht verbunden</span></span>
       <span class="badge hidden" id="demoBadge">DEMO</span>
-      <select id="lang" class="langsel" aria-label="Sprache / Language"></select>
+      <button id="helpToggle" class="helpbtn" type="button" aria-label="Erklär-Modus">?</button>
+      <select id="lang" class="langsel" aria-label="Sprache / Language" data-tip="tip.lang"></select>
     </div>
   </header>
 
@@ -187,10 +196,10 @@
       <img class="logo" src="brand/favicon-192.png" alt="">
       <h2 data-i18n="ui.connect">Verbinden</h2>
       <p data-i18n="ui.connectText">Rad einschalten, USB-Kabel an die Bedieneinheit (Kiox/Nyon) stecken und hier tippen.</p>
-      <button class="btn-big" id="connect" data-i18n="ui.connect">Verbinden</button>
-      <button class="btn-text" id="demoStart" data-i18n="ui.demo">Ohne Fahrrad ausprobieren</button>
+      <button class="btn-big" id="connect" data-i18n="ui.connect" data-tip="tip.connect">Verbinden</button>
+      <button class="btn-text" id="demoStart" data-i18n="ui.demo" data-tip="tip.demo">Ohne Fahrrad ausprobieren</button>
       <label style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;font-size:13px;color:var(--self-text-2);cursor:pointer">
-        <input type="checkbox" id="deepScan" style="width:16px;height:16px;cursor:pointer">
+        <input type="checkbox" id="deepScan" style="width:16px;height:16px;cursor:pointer" data-tip="tip.deepScan">
         <span data-bes="deepScan">Vollscan — alle Bereiche abfragen (gründlicher, dauert länger)</span>
       </label>
       <div class="gen-hint" data-bes="pcHint">Nur am PC/Laptop mit Chrome oder Edge. Vor dem Auslesen: Kiox/Nyon aus → 15 Sek. → ein. Nur Lesen &amp; sichere Einstellungen, kein Tuning.</div>
@@ -208,7 +217,7 @@
   </section>
 
   <footer class="foothelp">
-    <button id="showLegal" data-i18n="tools.legal">Rechtliche Hinweise anzeigen</button>
+    <button id="showLegal" data-i18n="tools.legal" data-tip="tip.legal">Rechtliche Hinweise anzeigen</button>
     <a href="https://ko-fi.com/s3lfcod3r" target="_blank" rel="noopener">☕ <span data-i18n="support.kofi">SelfBike unterstützen</span></a>
     <a id="appVersion" target="_blank" rel="noopener"></a>
     <p class="kofihint"><span data-i18n="free.support"></span> <a href="mailto:info@selfcoder.de">info@selfcoder.de</a></p>
@@ -218,13 +227,13 @@
 </div>
 
 <nav class="tabbar">
-  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H7M13 9l2 7"/></svg><span data-i18n="ui.home">Mein E-Bike</span></button>
-  <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-i18n="ui.settings">Einstellungen</span><span class="beta-badge">Beta</span></button>
+  <button data-tab="home" class="on" data-tip="tip.tabHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H7M13 9l2 7"/></svg><span data-i18n="ui.home">Mein E-Bike</span></button>
+  <button data-tab="settings" data-tip="tip.tabSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-i18n="ui.settings">Einstellungen</span><span class="beta-badge">Beta</span></button>
 </nav>
 
 <!-- Einstellungs-Blatt (von unten) -->
 <div class="sheet" id="sheet"><div class="panel">
-  <div class="phead"><button id="sheetBack" data-i18n="ui.close">Schließen</button><h2 id="sheetTitle"></h2><span></span></div>
+  <div class="phead"><button id="sheetBack" data-i18n="ui.close" data-tip="tip.close">Schließen</button><h2 id="sheetTitle"></h2><span></span></div>
   <div class="pbody" id="sheetBody"></div>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -242,7 +251,7 @@
     <a class="btn-big" style="margin:0;background:var(--self-teal)" href="https://ko-fi.com/s3lfcod3r" target="_blank" rel="noopener">☕ <span data-i18n="support.kofi">SelfBike unterstützen</span></a>
     <p class="kofihint" style="margin:10px 0 0;font-size:12px;color:var(--self-text-2);text-align:center"><span data-i18n="free.kofi"></span></p>
   </div>
-  <button id="progDone" class="btn-big" style="display:none;margin-top:16px" data-i18n="ui.done">Fertig</button>
+  <button id="progDone" class="btn-big" style="display:none;margin-top:16px" data-i18n="ui.done" data-tip="tip.done">Fertig</button>
 </div></div>
 
 <!-- Rechtshinweis: kommt beim „Verbinden & Auslesen" -->
@@ -267,7 +276,7 @@
     <p data-i18n="disc.7">Das Auslesen und Ändern läuft vollständig in deinem Browser. Daten deines E-Bikes werden nicht an die Entwickler von SelfBike übertragen. Backups und Berichte speicherst du selbst.</p>
     <div id="discGate">
     <label class="dcheck"><input type="checkbox" class="sw" id="discCheck"><span data-i18n="disc.check">Ich habe die Hinweise gelesen und verstanden. Ich nutze SelfBike freiwillig und auf eigene Verantwortung.</span></label>
-    <button class="btn-big" id="discAccept" disabled data-i18n="disc.accept">Zustimmen und auslesen</button>
+    <button class="btn-big" id="discAccept" disabled data-i18n="disc.accept" data-tip="tip.discAccept">Zustimmen und auslesen</button>
     </div>
   </div>
 </div></div>
@@ -279,6 +288,8 @@
 <script>/* Skripte erben die Seiten-Query (?v=…) – so holt „Neu laden" vom Update-Banner wirklich frische Dateien (GitHub Pages cacht sonst 10 Min). */
 document.write('<' + 'script src="faults/bes2-faults.js' + location.search + '"></' + 'script>');
 document.write('<' + 'script src="lib/contribute.js' + location.search + '"></' + 'script>');
+document.write('<' + 'script src="lib/tooltips.js' + location.search + '"></' + 'script>');
+document.write('<' + 'script src="lib/tips-bes2.js' + location.search + '"></' + 'script>');
 document.write('<' + 'script src="gen2-gen4-engine.js' + location.search + '"></' + 'script>');</script>
 <script type="module">
 import { LANGS, t, setLang, detectLang, applyStatic } from './lib/i18n.js';
@@ -468,7 +479,10 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function fillLangs(){ const s=el('lang'); if(!s)return; s.innerHTML=Object.entries(LANGS).map(([c,n])=>'<option value="'+c+'" title="'+esc(n)+'">'+c.toUpperCase()+'</option>').join(''); s.value=curLang; }
   // Geschlossen nur das Kürzel (schmal), aufgeklappt „Kürzel · Name" – wie beim Smart-System
   function langLabels(full){ const s=el('lang'); if(!s)return; s.style.width=full?s.offsetWidth+'px':''; for(const o of s.options) o.textContent=full?(o.value.toUpperCase()+' · '+LANGS[o.value]):o.value.toUpperCase(); }
+  // Erklär-Modus: Text zu einem data-tip-Schlüssel in der aktuellen Sprache.
+  function tipResolve(k){ const o=window.__bes2Tips&&window.__bes2Tips[k]; if(o) return o[curLang]||o.de||''; try{ return tb(k); }catch(e){ return ''; } }
   function applyAll(){ applyStatic(); applyBes();
+    const ht=el('helpToggle'); if(ht) ht.title=tipResolve('tip.helpToggle');
     if(!readDone()){ el('pageTitle').textContent=t('ui.home'); el('pageSub').textContent=tb('sub'); el('conn').className='conn'; el('connText').textContent=t('conn.off'); }
     else { buildHome(); if(el('tab-settings')&&!el('tab-settings').classList.contains('hidden')){ settingsBuilt=false; ensureSettings(); } } }
   async function initI18n(){ await setLang(curLang); await loadBes2Lang(curLang); fillLangs(); applyAll(); const s=el('lang'); if(s){ s.addEventListener('pointerdown',()=>langLabels(true)); s.addEventListener('keydown',()=>langLabels(true)); s.addEventListener('blur',()=>langLabels(false)); s.onchange=async e=>{ langLabels(false); curLang=e.target.value; await setLang(curLang); await loadBes2Lang(curLang); applyAll(); }; } }
@@ -654,7 +668,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     window.__serviceHistHtml = svcHist.length
       ? '<div class="group noico">'+svcHist.map((e,i)=>kv('Service '+(i+1), esc(e.date)+(e.km?' · bei '+e.km:''))).join('')+'</div><p class="foot">Vergangene Wartungen, wie im Rad gespeichert.</p>'
       : '<p class="foot">Keine Service-Historie im Rad gespeichert.</p>';
-    const drow=(ico,bg,title,sub,act)=>'<button class="row" data-info="'+act+'"><span class="ico" style="background:'+bg+'">'+ico+'</span><span class="t">'+esc(title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="chev">›</span></button>';
+    const drow=(ico,bg,title,sub,act)=>'<button class="row" data-info="'+act+'" data-tip="tip.'+act+'"><span class="ico" style="background:'+bg+'">'+ico+'</span><span class="t">'+esc(title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="chev">›</span></button>';
     let g='<div class="group" style="margin-top:14px">'+drow(svgIco('refresh'),'#0ea5e9',t('ui.refresh'),'','rescan')+'</div>';
     g+='<div class="gh">'+esc(t('tile.battery'))+'</div><div class="group">'+drow('🔋','#22a35a',tb('akkuDetail'),tb('akkuDetailSub'),'akku')+'</div>';
     g+='<div class="gh">'+esc(t('nav.ride'))+'</div><div class="group">'+drow('📊','#3b82f6',tb('statsTitle'),tb('statsSub'),'stats')+'</div>';
@@ -668,7 +682,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       +drow(svgIco('export'),'#33a78c',contribT,contribS,'contribute')
       +'</div>';
     // Umschalter + eingeklappter Bereich: Backup ansehen · Wiederherstellen · Protokoll · Änderungs-Protokoll
-    g+='<div class="group"><button class="row" id="moreToggle"><span class="ico" style="background:#64748b">'+svgIco('protocol')+'</span><span class="t">'+esc(tb('st.showMore'))+'<small>'+esc(tb('st.showMoreS'))+'</small></span><span class="chev">›</span></button></div>';
+    g+='<div class="group"><button class="row" id="moreToggle" data-tip="tip.moreToggle"><span class="ico" style="background:#64748b">'+svgIco('protocol')+'</span><span class="t">'+esc(tb('st.showMore'))+'<small>'+esc(tb('st.showMoreS'))+'</small></span><span class="chev">›</span></button></div>';
     g+='<div class="group hidden" id="moreAdvanced">'
       +drow(svgIco('backup'),'#0ea5e9',tb('st.backupSaveT'),tb('st.backupSaveS'),'backup')
       +drow(svgIco('protocol'),'#0ea5e9',tb('st.viewBackupT'),tb('st.viewBackupS'),'viewbackup')
@@ -840,7 +854,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     openInfo('Support-Paket',
       '<p class="desc">Packt automatisch alles zusammen, was bei einem Problem hilft — <b>alle im Browser gespeicherten Auslese-Protokolle</b> ('+n+', Seriennummern bleiben ausgeblendet) und das <b>Änderungs-Protokoll</b> — als eine <b>.zip</b> zum Schicken an info@selfcoder.de. <b>Du musst nichts anhängen.</b> Screenshots oder Fotos sind optional.</p>'
       +'<div class="gh">Anhänge (optional)</div><div class="group noico" style="padding:10px"><input type="file" id="supAtt" multiple accept="image/*,.txt,.json,.pdf,.log"></div>'
-      +'<button class="btn-big" id="supMake" style="margin-top:14px">Support-Paket (.zip) erstellen</button>');
+      +'<button class="btn-big" id="supMake" style="margin-top:14px" data-tip="tip.supMake">Support-Paket (.zip) erstellen</button>');
     const b=el('supMake'); if(b) b.onclick=()=>buildSupportZip(Array.from((el('supAtt')&&el('supAtt').files)||[]));
   }
   async function buildSupportZip(attachments){
@@ -888,7 +902,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         +'#reportOverlay iframe{flex:1;width:100%;border:0;background:#fff}';
       document.head.appendChild(st);
       ov=document.createElement('div'); ov.id='reportOverlay';
-      ov.innerHTML='<div class="rtop"><button id="rClose">Schließen</button><button id="rTheme"></button><button id="rPrint">Als PDF speichern</button></div><iframe id="rFrame" title="Bericht"></iframe>';
+      ov.innerHTML='<div class="rtop"><button id="rClose" data-tip="tip.rClose">Schließen</button><button id="rTheme" data-tip="tip.rTheme"></button><button id="rPrint" data-tip="tip.rPrint">Als PDF speichern</button></div><iframe id="rFrame" title="Bericht"></iframe>';
       document.body.appendChild(ov);
       el('rClose').onclick=()=>ov.classList.remove('open');
       el('rTheme').onclick=()=>{ reportTheme=reportTheme==='dark'?'light':'dark'; renderReport(); };
@@ -1021,8 +1035,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       ? CHANGELOG.slice().reverse().map(e=>'<div class="fault"><b>'+esc((e.sys?e.sys+' · ':'')+e.feld)+'</b><span>'+esc(e.von||'—')+' → '+esc(e.nach)+'<br><small style="color:var(--self-text-3)">'+esc(new Date(e.ts).toLocaleString('de-DE'))+(e.rad?' · '+esc(e.rad):'')+'</small></span></div>').join('')
       : '<p class="desc" style="text-align:center">Noch keine Änderungen aufgezeichnet.</p>';
     openInfo('Änderungs-Protokoll','<p class="desc">Jede Änderung, die du ins Rad schreibst, wird hier festgehalten — zum Speichern und Schicken, falls mal etwas ist.</p><div class="group noico">'+rows+'</div>'
-      +'<button class="btn-big" id="logSave" style="margin-top:14px">Protokoll speichern</button>'
-      +(CHANGELOG.length?'<button class="btn-text" id="logClear" style="color:var(--self-red)">Protokoll leeren</button>':''));
+      +'<button class="btn-big" id="logSave" style="margin-top:14px" data-tip="tip.logSave">Protokoll speichern</button>'
+      +(CHANGELOG.length?'<button class="btn-text" id="logClear" style="color:var(--self-red)" data-tip="tip.logClear">Protokoll leeren</button>':''));
     const s=el('logSave'); if(s) s.onclick=saveChangeLog;
     const c=el('logClear'); if(c) c.onclick=()=>{ if(confirm(tb('st.clearChangelogConfirm'))){ CHANGELOG=[]; saveLog(); openChangeLog(); } };
   }
@@ -1117,8 +1131,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const b=document.createElement('div'); b.id='errBanner';
     b.style.cssText='position:fixed;left:12px;right:12px;bottom:72px;z-index:1200;background:var(--self-bg-1,#161b22);border:1px solid var(--self-red,#f85149);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.45);color:var(--self-text)';
     b.innerHTML='<span style="font-size:13px;line-height:1.35">⚠️ Etwas ist schiefgelaufen. Erstelle ein <b>Support-Paket</b> — dann können wir helfen.</span>'
-      +'<span style="display:flex;gap:6px;flex-shrink:0"><button id="errSup" style="background:var(--self-red,#f85149);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer">Support-Paket</button>'
-      +'<button id="errX" aria-label="schließen" style="background:transparent;color:var(--self-text-3,#8a9caa);border:0;font-size:18px;line-height:1;cursor:pointer;padding:0 4px">×</button></span>';
+      +'<span style="display:flex;gap:6px;flex-shrink:0"><button id="errSup" data-tip="tip.errSup" style="background:var(--self-red,#f85149);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer">Support-Paket</button>'
+      +'<button id="errX" aria-label="schließen" data-tip="tip.close" style="background:transparent;color:var(--self-text-3,#8a9caa);border:0;font-size:18px;line-height:1;cursor:pointer;padding:0 4px">×</button></span>';
     document.body.appendChild(b);
     el('errSup').onclick=()=>{ b.remove(); openSupport(); };
     el('errX').onclick=()=>b.remove();
@@ -1154,8 +1168,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     } else {
       const g=document.createElement('div'); g.className='group';
       g.innerHTML='<div class="steprow"><span class="t">'+esc(m.t)+'</span><div class="stepper">'
-        +'<button type="button" class="dn">−</button><input class="numin" type="number" min="'+(m.min||0)+'" max="'+(m.max!=null?m.max:99999)+'" step="'+(m.step||1)+'">'
-        +'<button type="button" class="up">+</button></div><span class="u">'+(m.u||'')+'</span></div>';
+        +'<button type="button" class="dn" data-tip="tip.dec">−</button><input class="numin" type="number" min="'+(m.min||0)+'" max="'+(m.max!=null?m.max:99999)+'" step="'+(m.step||1)+'">'
+        +'<button type="button" class="up" data-tip="tip.inc">+</button></div><span class="u">'+(m.u||'')+'</span></div>';
       wrap.appendChild(g); const inp=g.querySelector('input');
       g.querySelector('.dn').onclick=()=>inp.value=Math.max(m.min||0,(Number(inp.value)||0)-(m.step||1));
       g.querySelector('.up').onclick=()=>inp.value=Math.min(m.max!=null?m.max:99999,(Number(inp.value)||0)+(m.step||1));
@@ -1218,7 +1232,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     for(const blk of blocks){ await loadBlock(blk); } // streng nacheinander
     if(c.key==='licht') applyLightGen(blocks);
     if(!blocks.some(b=>b.ok!==false)){ body.innerHTML='<p class="desc" style="text-align:center">'+tb('st.nothingHere')+'</p>'; return; }
-    const btn=document.createElement('button'); btn.className='btn-big'; btn.textContent=tb('st.saveToBike');
+    const btn=document.createElement('button'); btn.className='btn-big'; btn.textContent=tb('st.saveToBike'); btn.setAttribute('data-tip','tip.saveToBike');
     const res=document.createElement('p'); res.className='desc'; res.style.textAlign='center';
     btn.onclick=()=>saveBlocks(blocks,btn,res); body.appendChild(btn); body.appendChild(res);
   }
@@ -1409,6 +1423,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
 
   showTab('home');
   initI18n();
+  // Erklär-Modus (Tooltips) starten
+  if(window.SelfBikeTips){ window.SelfBikeTips.init({ resolve: tipResolve }); const ht=el('helpToggle'); if(ht) window.SelfBikeTips.registerToggle(ht); }
   if(new URLSearchParams(location.search).has('demo')) el('demoStart').onclick();
 })();
 </script>
