@@ -5,7 +5,7 @@
 **Read out your Bosch e-bike in the browser — the Smart System (BES3) and the older BES2 (Gen 2–4) — and change a few settings safely. WebUSB, no install, no account.**<br>
 *Dein Bosch-E-Bike im Browser auslesen — Smart System (BES3) und das ältere BES2 (Gen 2–4) — und wenige Einstellungen sicher ändern. WebUSB, ohne Installation, ohne Konto.*
 
-![Version](https://img.shields.io/badge/version-1.9.97-33A78C)
+![Version](https://img.shields.io/badge/version-1.9.98-33A78C)
 [![Live](https://img.shields.io/badge/live-bike.selfcoder.de-33A78C?logo=githubpages&logoColor=white)](https://bike.selfcoder.de)
 [![License](https://img.shields.io/badge/license-All%20rights%20reserved-8A9CAA)](LICENSE)
 ![Web](https://img.shields.io/badge/web-HTML%20%2B%20JS-43D3AD)
@@ -27,7 +27,7 @@
 
 SelfBike reads your **own Bosch e-bike** over USB and lets you change a handful of settings safely — directly in the browser. It covers two systems: the current **Smart System (BES3)** and the older **BES2 (Gen 2–4)** — a start page lets you pick. No install, no server, no account: everything runs locally on your PC. Live at **[bike.selfcoder.de](https://bike.selfcoder.de)** (Chrome or Edge on a PC).
 
-Part of the **Self** family (SelfMailer, SelfStream, SelfStorm, SelfPoolTracker …) — same design system; deployed as a static site on GitHub Pages.
+Part of the **Self** family (SelfMailer, SelfStorm, SelfPoolTracker …) — same design system; deployed as a static site on GitHub Pages.
 
 > **TL;DR** — motor · battery health · charge cycles · fault memory (read & clear) · diagnostics scan · ride stats · safe settings with backup & read-back · PDF report · demo mode · 12 languages · no install
 
@@ -193,7 +193,7 @@ SelfBike is free and without ads. If it helps you and you'd like to support furt
 
 SelfBike liest dein **eigenes Bosch-E-Bike** per USB aus und ändert wenige Einstellungen sicher — direkt im Browser. Es deckt zwei Systeme ab: das aktuelle **Smart System (BES3)** und das ältere **BES2 (Gen 2–4)** — eine Startseite lässt dich wählen. Ohne Installation, ohne Server, ohne Konto: Alles läuft lokal auf deinem PC. Live unter **[bike.selfcoder.de](https://bike.selfcoder.de)** (Chrome oder Edge am PC).
 
-Teil der **Self**-Familie (SelfMailer, SelfStream, SelfStorm, SelfPoolTracker …) — gleiches Design-System; läuft als statische Seite auf GitHub Pages.
+Teil der **Self**-Familie (SelfMailer, SelfStorm, SelfPoolTracker …) — gleiches Design-System; läuft als statische Seite auf GitHub Pages.
 
 > **Kurz** — Motor · Akku-Gesundheit · Ladezyklen · Fehlerspeicher (lesen & löschen) · Diagnose-Scan · Fahrstatistik · sichere Einstellungen mit Backup und Rücklesen · PDF-Bericht · Demo-Modus · 12 Sprachen · keine Installation
 
