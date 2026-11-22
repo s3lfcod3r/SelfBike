@@ -128,6 +128,8 @@ function showTab(name) {
   scrollTo(0, 0);
 }
 for (const b of document.querySelectorAll('nav.tabbar button')) b.onclick = () => showTab(b.dataset.tab);
+// „Zurück" oben links: aus den Einstellungen erst zu „Mein E-Bike" wechseln, die App nur von dort verlassen.
+document.querySelector('.backbtn')?.addEventListener('click', (e) => { if (tab === 'settings') { e.preventDefault(); showTab('home'); } });
 
 function renderHead() {
   $('pageTitle').textContent = tab === 'home' && rows.length
