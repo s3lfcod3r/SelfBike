@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.85 · November 2026
+- 🇬🇧 Compatibility list updated from a new read-out: Riese & Müller Charger4 GT Rohloff (Smart System) added — first bike with eBike ABS confirmed on a real bike, plus HeadUnit BHU3700, battery BBP3771 and Rohloff E-14 eShift.
+- 🇩🇪 Kompatibilitätsliste um ein neues Auslese-Protokoll erweitert: Riese & Müller Charger4 GT Rohloff (Smart System) aufgenommen — erstes Rad mit eBike ABS an echtem Rad bestätigt, dazu HeadUnit BHU3700, Akku BBP3771 und Rohloff-E-14-eShift.
+
+---
+
 ## 1.9.84 · November 2026
 - 🇬🇧 The home screen is now identical on both systems (BES2 and Smart System): same tile order (battery · check / distance · faults / service · light), the second battery on dual-battery bikes is folded into the battery tile as "+ X%" (like Smart) instead of its own tile, and "Read again" has more breathing room above it.
 - 🇩🇪 Die Startseite ist jetzt bei beiden Systemen identisch (BES2 und Smart System): gleiche Kachel-Reihenfolge (Akku · Check / Gefahren · Fehler / Service · Licht), der zweite Akku bei Doppelakku-Rädern steht als „Zusatz X %" in der Akku-Kachel (wie bei Smart) statt in einer eigenen Kachel, und „Neu auslesen" hat mehr Abstand nach oben.
