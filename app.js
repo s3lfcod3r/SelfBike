@@ -108,8 +108,8 @@ function showErrBanner() {
   const b = document.createElement('div'); b.id = 'errBanner';
   b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:1200;background:var(--self-bg-2,#161b22);border:1px solid var(--self-red,#f85149);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.45);color:var(--self-text,#eef4f7)';
   b.innerHTML = '<span style="font-size:13px;line-height:1.35">⚠️ Etwas ist schiefgelaufen. Erstelle ein <b>Support-Paket</b> — dann können wir helfen.</span>'
-    + '<span style="display:flex;gap:6px;flex-shrink:0"><button id="errSup" style="background:var(--self-red,#f85149);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer">Support-Paket</button>'
-    + '<button id="errX" aria-label="schließen" style="background:transparent;color:var(--self-text-2,#8a9caa);border:0;font-size:18px;line-height:1;cursor:pointer;padding:0 4px">×</button></span>';
+    + '<span style="display:flex;gap:6px;flex-shrink:0"><button id="errSup" data-tip="tip.errSup" style="background:var(--self-red,#f85149);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer">Support-Paket</button>'
+    + '<button id="errX" aria-label="schließen" data-tip="tip.close" style="background:transparent;color:var(--self-text-2,#8a9caa);border:0;font-size:18px;line-height:1;cursor:pointer;padding:0 4px">×</button></span>';
   document.body.appendChild(b);
   $('errSup').onclick = () => { b.remove(); openSupport(); };
   $('errX').onclick = () => b.remove();
@@ -190,7 +190,7 @@ function renderHome() {
   const fc = faultCount();
   const light = ok('lightMode') ? (val('lightMode') === 0 ? t('lightMode.0') : LIGHT_MODES[val('lightMode')] ?? txt('lightMode')) : '–';
   $('tiles').innerHTML = `
-    <button class="tile" data-open="battery" style="text-align:left;cursor:pointer;color:inherit">
+    <button class="tile" data-open="battery" data-tip="tip.tileBattery" style="text-align:left;cursor:pointer;color:inherit">
       <div class="k">${esc(t('tile.battery'))} · ${esc(t('bat.soc'))}</div>
       <div class="n">${soc != null ? esc(fmtNum(soc, 0)) : '–'}<small>%</small></div>
       <div class="meter"><i style="width:${Math.max(0, Math.min(100, soc ?? 0))}%;${soc != null && soc < 20 ? 'background:var(--self-yellow)' : ''}"></i></div>
@@ -199,12 +199,12 @@ function renderHome() {
     ${checkTile()}
     <div class="tile"><div class="k">${esc(t('ui.km'))}</div>
       <div class="n">${ok('odometer') ? esc(fmtNum(val('odometer') / 1000, 0)) : '–'}<small>km</small></div></div>
-    <button class="tile" data-open="faults" style="text-align:left;cursor:pointer;color:inherit"><div class="k">${esc(t('ui.faults'))}</div>
+    <button class="tile" data-open="faults" data-tip="tip.tileFaults" style="text-align:left;cursor:pointer;color:inherit"><div class="k">${esc(t('ui.faults'))}</div>
       <div class="n ${fc ? 'warn' : 'good'}" style="font-size:24px">${fc ? esc(fc) : esc(t('ui.faultsNone'))}</div></button>
-    <button class="tile" data-open="service" style="text-align:left;cursor:pointer;color:inherit"><div class="k">${esc(t('tile.service'))}</div>
+    <button class="tile" data-open="service" data-tip="tip.tileService" style="text-align:left;cursor:pointer;color:inherit"><div class="k">${esc(t('tile.service'))}</div>
       <div class="n ${svc.warn ? 'warn' : ''}" style="font-size:24px">${esc(svc.n)}${svc.unit ? `<small>${esc(svc.unit)}</small>` : ''}</div>
       ${svc.c ? `<div class="c">${esc(svc.c)}</div>` : ''}</button>
-    <button class="tile" data-open="light" style="text-align:left;cursor:pointer;color:inherit"><div class="k">${esc(t('light.title'))}</div>
+    <button class="tile" data-open="light" data-tip="tip.tileLight" style="text-align:left;cursor:pointer;color:inherit"><div class="k">${esc(t('light.title'))}</div>
       <div style="font-size:16px;font-weight:600;margin-top:4px">${esc(light)}</div>
       <div class="c">${esc(ok('lightPower') ? `${fmtNum(val('lightPower'), 1)} W` : '')}</div></button>`;
   renderPending();
@@ -241,7 +241,7 @@ function renderPending() {
     ${steps.map((s) => `<div style="margin-top:6px">${esc(s.label)}: <span class="${kind[s.result]}">${esc(t(`pend.${s.result}`))}</span>
       <span style="color:var(--self-text-2)">(${esc(s.now ?? '–')})</span></div>`).join('')}
     <div style="margin-top:6px;color:var(--self-text-2)">${esc(t('pend.backup', { name: p.backupName }))}</div>
-    <button class="btn-text" id="pendingOk" style="margin:8px 0 0">${esc(t('pend.ok'))}</button>`;
+    <button class="btn-text" id="pendingOk" data-tip="tip.pendingOk" style="margin:8px 0 0">${esc(t('pend.ok'))}</button>`;
   $('pendingOk').onclick = () => { clearPending(); renderPending(); };
 }
 $('tiles').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) openPage(b.dataset.open); });
@@ -272,7 +272,7 @@ const ICONS = {
 };
 const icon = (name, color = '') => `<span class="ico"${color ? ` style="background:${color}"` : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg></span>`;
 const navRow = (key, label, value = '', color = '') =>
-  `<button class="row" data-open="${key}">${icon(key, color)}<span class="t">${esc(label)}</span><span class="v">${esc(value)}</span><span class="chev">›</span></button>`;
+  `<button class="row" data-open="${key}" data-tip="tip.openDetail">${icon(key, color)}<span class="t">${esc(label)}</span><span class="v">${esc(value)}</span><span class="chev">›</span></button>`;
 
 function renderSettings() {
   $('settingsList').innerHTML = [
@@ -288,7 +288,7 @@ $('settingsList').addEventListener('click', (e) => { const b = e.target.closest(
 // Unter den Kacheln der Startseite (früher eigener Tab „Mehr“)
 function renderMore() {
   $('moreList').innerHTML = `
-    ${rows.length ? `<div class="group" style="margin-top:14px"><button class="row" data-act="refresh">${icon('refresh', '#0ea5e9')}<span class="t">${esc(t('ui.refresh'))}</span></button></div>
+    ${rows.length ? `<div class="group" style="margin-top:14px"><button class="row" data-act="refresh" data-tip="tip.refresh">${icon('refresh', '#0ea5e9')}<span class="t">${esc(t('ui.refresh'))}</span></button></div>
     <p class="gh">${esc(t('tile.battery'))}</p><div class="group">
       ${navRow('battery', t('more.battery'), '', '#22a35a')}
       ${navRow('range', t('rg.title'), '', '#22a35a')}
@@ -302,19 +302,19 @@ function renderMore() {
       ${navRow('details', t('more.title'), '', '#64748b')}
     </div>
     <p class="gh">${esc(t('ui.groupSafe'))}</p><div class="group">
-      <button class="row" data-act="pdf">${icon('pdf', '#8b5cf6')}<span class="t">${esc(t('tools.pdf'))}</span></button>
-      <button class="row" data-act="support">${icon('export', '#e5534b')}<span class="t">${esc(t('tools.support'))}</span></button>
-      <button class="row" data-act="contribute">${icon('export', '#33a78c')}<span class="t">${esc(contribLabel())}</span></button>
+      <button class="row" data-act="pdf" data-tip="tip.pdf">${icon('pdf', '#8b5cf6')}<span class="t">${esc(t('tools.pdf'))}</span></button>
+      <button class="row" data-act="support" data-tip="tip.support">${icon('export', '#e5534b')}<span class="t">${esc(t('tools.support'))}</span></button>
+      <button class="row" data-act="contribute" data-tip="tip.contribute">${icon('export', '#33a78c')}<span class="t">${esc(contribLabel())}</span></button>
     </div>
-    <div class="group"><button class="row" data-act="moreToggle">${icon('protocol', '#64748b')}<span class="t">${esc(t('ui.showMore'))}</span><span class="chev">›</span></button></div>
+    <div class="group"><button class="row" data-act="moreToggle" data-tip="tip.moreToggle">${icon('protocol', '#64748b')}<span class="t">${esc(t('ui.showMore'))}</span><span class="chev">›</span></button></div>
     <div class="group hidden" id="moreAdvanced">
-      <button class="row" data-act="backup">${icon('backup', '#0ea5e9')}<span class="t">${esc(t('backup.btn'))}</span></button>
-      <button class="row" data-act="protocol">${icon('protocol', '#0ea5e9')}<span class="t">${esc(t('prot.title'))}</span><span class="v">${changeLog().length || ''}</span></button>
-      <button class="row" data-act="diagnose">${icon('export', '#0ea5e9')}<span class="t">${esc(t('diag.title'))}</span></button>
-      <label class="row">${icon('refresh', '#0ea5e9')}<span class="t">${esc(t('restore.title'))}</span><span class="chev">›</span>
+      <button class="row" data-act="backup" data-tip="tip.backup">${icon('backup', '#0ea5e9')}<span class="t">${esc(t('backup.btn'))}</span></button>
+      <button class="row" data-act="protocol" data-tip="tip.protocol">${icon('protocol', '#0ea5e9')}<span class="t">${esc(t('prot.title'))}</span><span class="v">${changeLog().length || ''}</span></button>
+      <button class="row" data-act="diagnose" data-tip="tip.diagnose">${icon('export', '#0ea5e9')}<span class="t">${esc(t('diag.title'))}</span></button>
+      <label class="row" data-tip="tip.openDetail">${icon('refresh', '#0ea5e9')}<span class="t">${esc(t('restore.title'))}</span><span class="chev">›</span>
         <input type="file" id="restoreFile" accept=".json,application/json" class="hidden"></label>
     </div>` : ''}
-    ${usb ? `<div class="group" style="margin-top:22px"><button class="row danger" data-act="disconnect">${esc(t('ui.disconnect'))}</button></div>` : ''}`;
+    ${usb ? `<div class="group" style="margin-top:22px"><button class="row danger" data-act="disconnect" data-tip="tip.disconnect">${esc(t('ui.disconnect'))}</button></div>` : ''}`;
 }
 $('moreList').addEventListener('click', async (e) => {
   const open = e.target.closest('[data-open]');
@@ -422,7 +422,7 @@ $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) close
 const infoGroup = (items) => `<div class="group noico">${items.filter(Boolean).map(([k, v, hint, cls = '']) => `<div class="row static"><span class="t">
   <small>${esc(k)}</small><span class="${cls}" style="font-weight:600;display:block">${esc(v)}</span>${hint ? `<small>${esc(hint)}</small>` : ''}</span></div>`).join('')}</div>`;
 const locked = (cond) => (cond ? `<div class="alert">${esc(t('ui.locked'))}</div>` : '');
-const saveBtn = (id = 'save', disabled = false) => `<button class="btn-big" id="${id}"${disabled ? ' disabled' : ''}>${esc(t('ui.save'))}</button>`;
+const saveBtn = (id = 'save', disabled = false) => `<button class="btn-big" id="${id}" data-tip="tip.saveToBike"${disabled ? ' disabled' : ''}>${esc(t('ui.save'))}</button>`;
 
 // Plan bauen → bei „nichts zu tun“ Meldung, sonst Bestätigung zeigen
 // Plan-Arten, deren Werte erst nach einem Aus/Ein greifen (Konfiguration). Fehlerspeicher löschen ist NICHT dabei.
@@ -612,11 +612,11 @@ const PAGES = {
       title: t('light.title'),
       html: `<p class="explain">${esc(t('ui.lightExplain'))}</p>
         <div class="group noico" style="margin-top:12px" id="lmList">${[1, 2, 3, 4].map((n) =>
-          `<button class="row${cur === n ? ' sel' : ''}" data-mode="${n}"${can ? '' : ' disabled'}><span class="t">${esc(LIGHT_MODES[n])}</span><span class="check">✓</span></button>`).join('')}</div>
+          `<button class="row${cur === n ? ' sel' : ''}" data-mode="${n}" data-tip="tip.lightMode"${can ? '' : ' disabled'}><span class="t">${esc(LIGHT_MODES[n])}</span><span class="check">✓</span></button>`).join('')}</div>
         <p class="gh">${esc(t('ui.lightPower'))}</p>
         <div class="group noico">
           <div class="row static"><span class="t">${esc(t('ui.watts'))}</span>
-            <span class="stepper"><button data-step="-0.5" aria-label="−">−</button><input id="lw" type="number" min="1" max="18" step="0.1" value="${esc(w)}"${can ? '' : ' disabled'}><span>W</span><button data-step="0.5" aria-label="+">+</button></span></div>
+            <span class="stepper"><button data-step="-0.5" aria-label="−" data-tip="tip.dec">−</button><input id="lw" type="number" min="1" max="18" step="0.1" value="${esc(w)}"${can ? '' : ' disabled'}><span>W</span><button data-step="0.5" aria-label="+" data-tip="tip.inc">+</button></span></div>
           <label class="row${powerFixed ? ' hidden' : ''}" id="lampsRow"><span class="t" style="font-size:15px">${esc(t('ui.lampsOk'))}</span><input type="checkbox" class="sw" id="lampsOk"${can ? '' : ' disabled'}></label>
         </div>
         <p class="foot">${esc(t('ui.lightPowerHint'))}</p>
@@ -649,13 +649,13 @@ const PAGES = {
         <div class="group noico" style="margin-top:12px"><div class="row static"><span class="t">${esc(t('ui.svcNow'))}</span><span class="v">${esc(txt('serviceDue'))}</span></div></div>
         <p class="gh">${esc(t('ui.svcNew'))}</p>
         <div class="group noico">
-          <label class="row"><span class="t">${esc(t('ui.svcByKm'))}</span><input type="checkbox" class="sw" id="byKm" checked></label>
+          <label class="row" data-tip="tip.svcByKm"><span class="t">${esc(t('ui.svcByKm'))}</span><input type="checkbox" class="sw" id="byKm" checked></label>
           <div class="row static" id="kmRow"><span class="t">${esc(t('ui.svcInKm'))}<small id="kmTarget"></small></span><input class="numin" id="kmIn" type="number" min="1" max="100000" step="100" value="1500"></div>
-          <label class="row"><span class="t">${esc(t('ui.svcByDate'))}</span><input type="checkbox" class="sw" id="byDate"></label>
+          <label class="row" data-tip="tip.svcByDate"><span class="t">${esc(t('ui.svcByDate'))}</span><input type="checkbox" class="sw" id="byDate"></label>
           <div class="row static hidden" id="dateRow"><span class="t">${esc(t('ui.svcDate'))}</span><input class="numin" id="dateIn" type="date"></div>
         </div>
         ${saveBtn()}
-        <button class="btn-text red" id="del">${esc(t('ui.svcDelete'))}</button>`,
+        <button class="btn-text red" id="del" data-tip="tip.svcDelete">${esc(t('ui.svcDelete'))}</button>`,
       bind() {
         const upd = () => {
           $('kmRow').classList.toggle('hidden', !$('byKm').checked);
@@ -696,14 +696,14 @@ const PAGES = {
       title: t('disp.title'),
       html: `<p class="explain">${esc(t('ui.dispExplain'))}</p>
         <div class="group noico" style="margin-top:12px">
-          <label class="row"><span class="t">${esc(t('disp.start'))}</span><select id="dStart"${startLocked ? ' disabled' : ''}>${opts(startModeOptions(val('modeNames') ?? []), val('startMode'))}</select></label>
-          <label class="row"><span class="t">${esc(t('disp.lang'))}</span><select id="dLang">${opts(DISPLAY_LANGUAGES.map((c) => ({ value: c, text: LANGS[c] })), val('displayLanguage'))}</select></label>
-          <label class="row"><span class="t">${esc(t('disp.units'))}</span><select id="dUnits">${opts([{ value: 0, text: t('disp.metric') }, { value: 1, text: t('disp.imperial') }], val('displayUnits'))}</select></label>
-          <label class="row"><span class="t">${esc(t('disp.timeFormat'))}</span><select id="dTime">${opts([{ value: 0, text: t('disp.h24') }, { value: 1, text: t('disp.h12') }], val('timeFormat'))}</select></label>
+          <label class="row" data-tip="tip.dStart"><span class="t">${esc(t('disp.start'))}</span><select id="dStart"${startLocked ? ' disabled' : ''}>${opts(startModeOptions(val('modeNames') ?? []), val('startMode'))}</select></label>
+          <label class="row" data-tip="tip.dLang"><span class="t">${esc(t('disp.lang'))}</span><select id="dLang">${opts(DISPLAY_LANGUAGES.map((c) => ({ value: c, text: LANGS[c] })), val('displayLanguage'))}</select></label>
+          <label class="row" data-tip="tip.dUnits"><span class="t">${esc(t('disp.units'))}</span><select id="dUnits">${opts([{ value: 0, text: t('disp.metric') }, { value: 1, text: t('disp.imperial') }], val('displayUnits'))}</select></label>
+          <label class="row" data-tip="tip.dTime"><span class="t">${esc(t('disp.timeFormat'))}</span><select id="dTime">${opts([{ value: 0, text: t('disp.h24') }, { value: 1, text: t('disp.h12') }], val('timeFormat'))}</select></label>
         </div>
         <div class="group noico" style="margin-top:14px">
-          <label class="row"><span class="t">${esc(t('disp.walk'))}<small>${esc(t('ui.walkHint'))}</small></span><input type="checkbox" class="sw" id="dWalk"${val('walkAssist')?.enabled ? ' checked' : ''}${walkLocked ? ' disabled' : ''}></label>
-          <label class="row"><span class="t">${esc(t('ui.clock'))}<small>${esc(`${t('disp.clock')}: ${txt('bikeClock')}`)}</small></span><input type="checkbox" class="sw" id="dClock"${ok('bikeClock') ? '' : ' disabled'}></label>
+          <label class="row" data-tip="tip.dWalk"><span class="t">${esc(t('disp.walk'))}<small>${esc(t('ui.walkHint'))}</small></span><input type="checkbox" class="sw" id="dWalk"${val('walkAssist')?.enabled ? ' checked' : ''}${walkLocked ? ' disabled' : ''}></label>
+          <label class="row" data-tip="tip.dClock"><span class="t">${esc(t('ui.clock'))}<small>${esc(`${t('disp.clock')}: ${txt('bikeClock')}`)}</small></span><input type="checkbox" class="sw" id="dClock"${ok('bikeClock') ? '' : ' disabled'}></label>
         </div>
         ${saveBtn()}`,
       bind() {
@@ -900,11 +900,11 @@ const PAGES = {
       html: `<p class="explain">${esc(t('ui.faultsExplain'))}</p>${body}` + (canClear ? `
         <p class="gh">${esc(t('clr.title'))}</p>
         <div class="group noico">
-          <label class="row"><span class="t" style="font-size:15px">${esc(t('clr.selAll'))}</span><input type="checkbox" class="sw" id="selAll"></label>
+          <label class="row" data-tip="tip.selAll"><span class="t" style="font-size:15px">${esc(t('clr.selAll'))}</span><input type="checkbox" class="sw" id="selAll"></label>
         </div>
-        <button class="btn-big" id="clrBtn" disabled style="background:#c62828;color:#fff">${esc(t('clr.btnNone'))}</button>
+        <button class="btn-big" id="clrBtn" data-tip="tip.clrBtn" disabled style="background:#c62828;color:#fff">${esc(t('clr.btnNone'))}</button>
         <p class="foot">${esc(t('clr.hint'))}</p>` : '')
-        + testable.map((f) => `<button class="btn-text selfTestBtn" data-addr="${f.address}" style="margin-top:10px">${esc(t('clr.selfTest', { ecu: t(`fault.${f.component}`) }))}</button>`).join(''),
+        + testable.map((f) => `<button class="btn-text selfTestBtn" data-addr="${f.address}" data-tip="tip.selfTest" style="margin-top:10px">${esc(t('clr.selfTest', { ecu: t(`fault.${f.component}`) }))}</button>`).join(''),
       bind() {
         $('sheetBody').querySelectorAll('.selfTestBtn').forEach((b) => { b.onclick = () => selfTest(Number(b.dataset.addr)); });
         if (!canClear) return;
@@ -964,7 +964,7 @@ const PAGES = {
     return {
       title: t('prot.title'),
       html: `<p class="explain">${esc(t('prot.hint'))}</p>` + (logLines.length
-        ? `<div style="display:flex;gap:8px;margin:0 0 10px"><button class="btn-text" id="protCopy">${esc(t('prot.copy'))}</button></div>
+        ? `<div style="display:flex;gap:8px;margin:0 0 10px"><button class="btn-text" id="protCopy" data-tip="tip.protCopy">${esc(t('prot.copy'))}</button></div>
           <pre id="protLog" style="font:12px/1.55 ui-monospace,'SF Mono',Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:12px;max-height:62vh;overflow:auto;background:var(--self-bg-2,#161b22);border:1px solid var(--self-line,rgba(157,189,208,.18));border-radius:10px;color:var(--self-text,#eef4f7)">${esc(text)}</pre>`
         : `<p class="explain">${esc(t('prot.empty'))}</p>`),
       bind() {
@@ -1002,13 +1002,13 @@ const PAGES = {
       html: `<p class="explain">${esc(t('diag.explain'))}</p>
         <p class="gh">${esc(t('diag.bandsTitle'))}</p>
         <div class="group noico">
-          <button class="btn-big" id="diagBandsAll"${diag.busy ? ' disabled' : ''}>${esc(t('diag.bandsBtn'))}</button>
+          <button class="btn-big" id="diagBandsAll" data-tip="tip.diagBandsAll"${diag.busy ? ' disabled' : ''}>${esc(t('diag.bandsBtn'))}</button>
         </div>
         <p class="foot">${esc(t('diag.bandsHint'))}</p>
         <p class="gh">${esc(t('diag.partsTitle'))}</p>
         <p class="explain" style="margin-top:0">${esc(t('diag.partsHint'))}</p>
         <div class="group noico" id="diagBands">
-          ${DIAG_BANDS.map((b) => `<button class="row" data-band="${b.key}"><span class="t">${esc(t('diag.band.' + b.key))}<small>${esc(t('diag.bandRange', { from: b.from, to: b.to }))}</small></span></button>`).join('')}
+          ${DIAG_BANDS.map((b) => `<button class="row" data-band="${b.key}" data-tip="tip.diagBand"><span class="t">${esc(t('diag.band.' + b.key))}<small>${esc(t('diag.bandRange', { from: b.from, to: b.to }))}</small></span></button>`).join('')}
         </div>
         <p class="gh">${esc(t('diag.fullTitle'))}</p>
         <div class="group noico">
@@ -1021,10 +1021,10 @@ const PAGES = {
             <span class="stepper"><input id="diagFrom" type="number" min="0" max="32767" value="0" style="width:74px"><span>–</span><input id="diagTo" type="number" min="0" max="32767" value="300" style="width:74px"></span></div>
           ${btn('diagScan', t('diag.scan'))}
         </div>
-        <div class="group noico"><button class="row hidden" id="diagStop"><span class="t">${esc(t('diag.stop'))}</span></button></div>
+        <div class="group noico"><button class="row hidden" id="diagStop" data-tip="tip.diagStop"><span class="t">${esc(t('diag.stop'))}</span></button></div>
         <p id="diagStatus" class="foot">${n ? esc(t('diag.have', { n })) : ''}</p>
         <div id="diagActions"${n ? '' : ' style="display:none"'}>
-          <div class="group noico"><button class="btn-big" id="diagSave">${esc(t('diag.save'))}</button></div>
+          <div class="group noico"><button class="btn-big" id="diagSave" data-tip="tip.diagSave">${esc(t('diag.save'))}</button></div>
           <div class="group noico">
             ${btn('diagCopy', t('diag.copy'))}
             ${btn('diagClear', t('diag.clear'), 'danger')}
@@ -1809,6 +1809,7 @@ async function changeLang(code) {
   showVersion();
   renderAll();
   if (stack.length) drawPage();
+  const htL = $('helpToggle'); if (htL && window.__smartTips) { const o = window.__smartTips['tip.helpToggle']; htL.title = (o && (o[lang()] || o.de)) || ''; }
 }
 // Version unten auf der Startseite, verlinkt auf die Liste der Änderungen
 function showVersion() {
@@ -1823,6 +1824,12 @@ await setLang(detectLang());
 $('discLang').value = $('topLang').value = lang();
 applyStatic();
 showVersion();
+// Erklär-Modus (Tooltips)
+const smartTipResolve = (k) => { const o = window.__smartTips && window.__smartTips[k]; if (o) return o[lang()] || o.de || ''; try { return t(k); } catch (e) { return ''; } };
+if (window.SelfBikeTips) {
+  window.SelfBikeTips.init({ resolve: smartTipResolve });
+  const ht = $('helpToggle'); if (ht) { window.SelfBikeTips.registerToggle(ht); ht.title = smartTipResolve('tip.helpToggle'); }
+}
 if (isIos()) {
   $('connect').disabled = true;
   $('insecure').textContent = t('msg.iosBlocked');

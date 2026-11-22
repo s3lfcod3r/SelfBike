@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.90 · November 2026
+- 🇬🇧 Explain mode (❓) now also in the Smart System app: hover (PC) or tap (phone) any button to see what it does, without triggering it. All notes in 12 languages. Both systems now have it.
+- 🇩🇪 Erklär-Modus (❓) jetzt auch in der Smart-System-App: über einen Knopf fahren (PC) oder ihn antippen (Handy) zeigt, was er macht, ohne ihn auszulösen. Alle Hinweise in 12 Sprachen. Jetzt in beiden Systemen.
+
+---
+
 ## 1.9.89 · November 2026
 - 🇬🇧 New explain mode (BES2): tap the ❓ in the top bar, then hover (PC) or tap (phone) any button to see a short note on what it does — without triggering it. Tap ❓ again to turn it off. All notes in 12 languages.
 - 🇩🇪 Neuer Erklär-Modus (BES2): oben auf das ❓ tippen, dann über einen Knopf fahren (PC) oder ihn antippen (Handy) – es erscheint ein kurzer Hinweis, was der Knopf macht, ohne ihn auszulösen. Nochmal ❓ = aus. Alle Hinweise in 12 Sprachen.
