@@ -310,7 +310,7 @@ function progTick(){ if(PROG.t)progSet(PROG.d/PROG.t); }
 function progMsg(txt){ const s=el('progStat'); if(s)s.textContent=txt||''; }
 function progOpen(title){ const m=el('prog'); if(!m)return; el('progTitle').textContent=title||'Auslesen …'; progMsg(''); el('progKofi').classList.remove('show'); el('progDone').style.display='none'; progSet(0); m.classList.add('open'); }
 function progFinish(kind,title,kofi){ if(title&&el('progTitle'))el('progTitle').textContent=title; progSet(kind==='err'?(PROG.t?PROG.d/PROG.t:0):1,kind); if(el('progKofi'))el('progKofi').classList.toggle('show',!!kofi); if(el('progDone'))el('progDone').style.display=''; }
-function progClose(){ const m=el('prog'); if(m)m.classList.remove('open'); }
+function progClose(){ const m=el('prog'); if(m)m.classList.remove('open'); var f=window.__afterReadContrib; if(f){ window.__afterReadContrib=null; setTimeout(function(){ try{ f(); }catch(e){} }, 250); } }
 // Für die Aktions-Handler in gen2-gen4.html (eigenes Skript), damit auch Schreiben/Löschen/Wiederherstellen
 // mit demselben „erledigt + Ko-fi“-Abschluss enden wie das Auslesen, statt nur mit einem kurzen Toast.
 window.__progOpen=progOpen; window.__progFinish=progFinish; window.__progMsg=progMsg;

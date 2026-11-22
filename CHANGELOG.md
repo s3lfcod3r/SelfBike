@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.94 · November 2026
+- 🇬🇧 "Contribute to the list" prompt improved: it no longer slides over the "Done/Connected" window right after reading — it appears only once that window is closed. And it is now remembered per bike: a different bike is offered again, the same bike never nags twice.
+- 🇩🇪 „Zur Liste beitragen"-Angebot verbessert: Es schiebt sich nicht mehr direkt nach dem Auslesen über das „Fertig/Verbunden"-Fenster, sondern erscheint erst, wenn dieses geschlossen ist. Außerdem jetzt pro Rad gemerkt: Ein anderes Rad wird wieder gefragt, dasselbe Rad nie doppelt.
+
+---
+
 ## 1.9.93 · November 2026
 - 🇬🇧 Clearing the fault memory (BES2) is no longer marked beta — it has been confirmed working on several bikes.
 - 🇩🇪 Fehlerspeicher löschen (BES2) ist nicht mehr als Beta markiert — an mehreren Rädern erfolgreich bestätigt.
