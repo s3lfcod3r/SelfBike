@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.2 · November 2026
+- 🇬🇧 BES2 settings: "Display and start" no longer stays empty on Nyon (language/unit are stored under a different address there), and light/gearing settings now also appear on motors that only release these values after unlocking (e.g. BDU450CX).
+- 🇩🇪 BES2-Einstellungen: „Anzeige und Start" bleibt beim Nyon nicht mehr leer (Sprache/Einheit liegen dort unter einer anderen Adresse), und Licht/Schaltung erscheinen jetzt auch bei Motoren, die diese Werte erst nach Freischaltung herausgeben (z. B. BDU450CX).
+
+---
+
 ## 1.10.1 · November 2026
 - 🇬🇧 Impressum and privacy policy corrected and completed: second contact channel added, hosting described correctly, BES2 decoding service and SelfStorm location data now covered; footer links also work without JavaScript.
 - 🇩🇪 Impressum und Datenschutzerklärung korrigiert und ergänzt: zweiter Kontaktweg ergänzt, Hosting richtig beschrieben, BES2-Entschlüsselungsdienst und SelfStorm-Standortdaten jetzt abgedeckt; Footer-Links funktionieren auch ohne JavaScript.

@@ -1184,9 +1184,21 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     wrap.appendChild(cur); blk.curEl=cur.querySelector('b');
     return blk;
   }
+  // Liest den Wert einer Zeile. Antwortet die erste DID nicht (z. B. Nyon kennt 024A nicht, wohl aber 0252),
+  // wird die nächste gleichnamige DID zur Haupt-DID der Zeile – sonst bliebe das Blatt fälschlich leer.
+  async function readBlockRaw(blk){
+    try{ return await api().readFieldRaw(blk.s.t,blk.s.did); }
+    catch(e){
+      const sibs=blk.sibs||[];
+      for(let i=0;i<sibs.length;i++){ const sib=sibs[i];
+        try{ const raw=await api().readFieldRaw(sib.t,sib.did);
+          blk.s=sib.s; blk.f=sib.f; blk.sibs=sibs.slice(i+1); return raw; }catch(e2){} }
+      throw e;
+    }
+  }
   async function loadBlock(blk){
     try{
-      const raw=Uint8Array.from(await api().readFieldRaw(blk.s.t,blk.s.did));
+      const raw=Uint8Array.from(await readBlockRaw(blk));
       const cur=decodeField(blk.f,raw); blk.cur=cur;
       if(blk.f.type==='enum'){ blk.set(cur.coded); blk.curEl.textContent=cur.label; }
       else { blk.set(cur.phys); blk.curEl.textContent=cur.label+(blk.m.u?' '+blk.m.u:''); }
@@ -1230,7 +1242,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     // damit die Display-Kopien nicht auseinanderlaufen.
     const byName=new Map(), uniq=[];
     for(const it of items){ const e=byName.get(it.f.name);
-      if(e){ e.sibs.push({t:it.s.t,did:it.s.did}); } else { const u={s:it.s,f:it.f,sibs:[]}; byName.set(it.f.name,u); uniq.push(u); } }
+      if(e){ e.sibs.push({t:it.s.t,did:it.s.did,s:it.s,f:it.f}); } else { const u={s:it.s,f:it.f,sibs:[]}; byName.set(it.f.name,u); uniq.push(u); } }
     for(const {s,f,sibs} of uniq){ const blk=buildBlock(s,f,metaOf(f,s.label)); blk.sibs=sibs; frag.appendChild(blk.el); blocks.push(blk); }
     body.innerHTML=''; body.appendChild(frag);
     for(const blk of blocks){ await loadBlock(blk); } // streng nacheinander
