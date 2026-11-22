@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.6 · November 2026
+- 🇬🇧 BES2 settings: the display language is no longer beta — confirmed on a real bike (Nyon). The beta mark moved from the whole "Display and start" group to the individual settings that are still untested.
+- 🇩🇪 BES2-Einstellungen: Die Display-Sprache ist nicht mehr Beta — an einem echten Rad bestätigt (Nyon). Die Beta-Markierung steht nicht mehr an der ganzen Gruppe „Anzeige und Start", sondern nur noch an den einzelnen, noch ungetesteten Einstellungen.
+
+---
+
 ## 1.10.5 · November 2026
 - 🇬🇧 "Back" in the settings now returns to "My e-bike" first instead of leaving the app and dropping the connection (BES2 and Smart System). BES2 fault list: the intro no longer promises display faults — only motor and battery are read. The yellow beta notice above the BES2 settings is gone; the beta mark stays on "Display and start".
 - 🇩🇪 „Zurück" in den Einstellungen führt jetzt erst zu „Mein E-Bike", statt die App zu verlassen und die Verbindung zu trennen (BES2 und Smart System). BES2-Fehlerliste: Der Einleitungstext verspricht keine Display-Fehler mehr — gelesen werden nur Motor und Akku. Der gelbe Beta-Hinweis über den BES2-Einstellungen ist weg; die Beta-Markierung bleibt an „Anzeige und Start".

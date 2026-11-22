@@ -1080,6 +1080,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     day:                   {t:'Tag',   c:'step', u:'', min:1, max:31},
     odometer:              {t:'Service fällig bei',      d:'Bei welchem Kilometerstand die nächste Service-Erinnerung kommt.', c:'step', u:'km', min:0, max:100000, step:100},
   };
+  // Anzeige-Einstellungen, die an einem echten Rad bestätigt wurden – alle anderen tragen noch „Beta".
+  const CONFIRMED_FIELDS=['language'];
   const metaOf=(f,label)=>META[f.name]||{t:label||f.name, d:'', c:(f.type==='enum'?'choice':'step'), u:'', min:0, max:255};
   let SPECS=null, settingsBuilt=false;
   // Kategorien, die nur erscheinen, wenn das Rad die Werte wirklich liefert
@@ -1105,7 +1107,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       else if(fieldsForCat(c.key).length===0) return;
       const row=document.createElement('button'); row.className='row'; row.setAttribute('data-tip','tip.cat_'+c.key);
       row.innerHTML='<span class="ico" style="background:'+c.bg+'">'+c.ic+'</span>'
-        +'<span class="t">'+tb(c.tk)+(c.key==='anzeige'?'<span class="beta-pill">Beta</span>':'')+'<small>'+tb(c.sk)+'</small></span><span class="chev">›</span>';
+        +'<span class="t">'+tb(c.tk)+'<small>'+tb(c.sk)+'</small></span><span class="chev">›</span>';
       row.onclick=()=>openSheet(c); grp.appendChild(row);
     });
     host.appendChild(grp);
@@ -1152,6 +1154,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function buildBlock(s,f,m){
     const wrap=document.createElement('div'); wrap.className='setblock';
     const q=document.createElement('p'); q.className='q'; q.textContent=m.t; wrap.appendChild(q);
+    // Beta nur noch je Einstellung: Anzeige-Felder, die noch niemand am echten Rad bestätigt hat (Sprache ist bestätigt).
+    if(catOfField(s,f)==='anzeige' && !CONFIRMED_FIELDS.includes(f.name)){ const bp=document.createElement('span'); bp.className='beta-pill'; bp.textContent='Beta'; q.appendChild(bp); }
     const blk={el:wrap,s,f,m};
     if(m.c==='choice'){
       const g=document.createElement('div'); g.className='group noico'; wrap.appendChild(g);
