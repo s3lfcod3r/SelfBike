@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.7 · November 2026
+- 🇬🇧 BES2: the "Beta" badge on the settings tab is gone. Only the individual, still untested display settings keep their beta mark.
+- 🇩🇪 BES2: Das „Beta"-Schild am Reiter „Einstellungen" ist weg. Nur die einzelnen, noch ungetesteten Anzeige-Einstellungen behalten ihre Beta-Markierung.
+
+---
+
 ## 1.10.6 · November 2026
 - 🇬🇧 BES2 settings: the display language is no longer beta — confirmed on a real bike (Nyon). The beta mark moved from the whole "Display and start" group to the individual settings that are still untested.
 - 🇩🇪 BES2-Einstellungen: Die Display-Sprache ist nicht mehr Beta — an einem echten Rad bestätigt (Nyon). Die Beta-Markierung steht nicht mehr an der ganzen Gruppe „Anzeige und Start", sondern nur noch an den einzelnen, noch ungetesteten Einstellungen.
