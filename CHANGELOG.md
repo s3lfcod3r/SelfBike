@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.1 · November 2026
+- 🇬🇧 Impressum and privacy policy corrected and completed: second contact channel added, hosting described correctly, BES2 decoding service and SelfStorm location data now covered; footer links also work without JavaScript.
+- 🇩🇪 Impressum und Datenschutzerklärung korrigiert und ergänzt: zweiter Kontaktweg ergänzt, Hosting richtig beschrieben, BES2-Entschlüsselungsdienst und SelfStorm-Standortdaten jetzt abgedeckt; Footer-Links funktionieren auch ohne JavaScript.
+
+---
+
 ## 1.10.0 · November 2026
 - 🇬🇧 Compatibility list: BES2 Nyon 1 variants added — Nyon 1 1GB (BUI270) and Nyon 1 8GB (BUI275).
 - 🇩🇪 Kompatibilitätsliste: BES2-Nyon-1-Varianten ergänzt — Nyon 1 1GB (BUI270) und Nyon 1 8GB (BUI275).
