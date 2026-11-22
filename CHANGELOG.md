@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.88 · November 2026
+- 🇬🇧 Compatibility list extended from new read-outs: added bikes Diamant Zing Deluxe (Smart System), Radon Render 8.0 625 and Radon Solution Hybrid, plus the Smart battery BBP3551.
+- 🇩🇪 Kompatibilitätsliste um neue Auslese-Protokolle erweitert: Räder Diamant Zing Deluxe (Smart System), Radon Render 8.0 625 und Radon Solution Hybrid aufgenommen, dazu der Smart-Akku BBP3551.
+
+---
+
 ## 1.9.87 · November 2026
 - 🇬🇧 The anonymous read-out ping now also sends the chosen interface language, so the admin overview can show which languages are actually used (together with the country, which Cloudflare provides without storing any IP). No personal data; counts from now on.
 - 🇩🇪 Der anonyme Auslese-Ping schickt jetzt zusätzlich die gewählte Oberflächen-Sprache mit, damit die Admin-Übersicht zeigt, welche Sprachen tatsächlich genutzt werden (zusammen mit dem Land, das Cloudflare ohne IP-Speicherung liefert). Keine persönlichen Daten; zählt ab jetzt.
