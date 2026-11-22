@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.97 · November 2026
+- 🇬🇧 Privacy policy extended with a section on external services (e.g. SelfStorm weather/postcode APIs).
+- 🇩🇪 Datenschutzerklärung um einen Abschnitt zu externen Diensten ergänzt (z. B. SelfStorm Wetter-/PLZ-Dienste).
+
+---
+
 ## 1.9.96 · November 2026
 - 🇬🇧 Added Impressum and privacy policy (Datenschutz) as on-brand pop-ups, reachable from the footer on every page — one shared source, no external requests.
 - 🇩🇪 Impressum und Datenschutzerklärung als Popups im Self-Design ergänzt, über den Footer auf jeder Seite erreichbar — zentral gepflegt, ohne externe Requests.
