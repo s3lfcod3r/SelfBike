@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.96 · November 2026
+- 🇬🇧 Added Impressum and privacy policy (Datenschutz) as on-brand pop-ups, reachable from the footer on every page — one shared source, no external requests.
+- 🇩🇪 Impressum und Datenschutzerklärung als Popups im Self-Design ergänzt, über den Footer auf jeder Seite erreichbar — zentral gepflegt, ohne externe Requests.
+
+---
+
 ## 1.9.95 · November 2026
 - 🇬🇧 Compatibility list extended from a new Smart System read-out (Cube Stereo Hybrid ONE77 2025): motor BDU3840 (Performance Line CX Gen5), battery BBP3880 (PowerTube 800) and control unit BRC3200 (Kiox 400C) added.
 - 🇩🇪 Kompatibilitätsliste aus einem neuen Smart-System-Protokoll erweitert (Cube Stereo Hybrid ONE77 2025): Motor BDU3840 (Performance Line CX Gen5), Akku BBP3880 (PowerTube 800) und Bedieneinheit BRC3200 (Kiox 400C) ergänzt.
