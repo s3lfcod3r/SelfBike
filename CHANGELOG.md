@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.92 · November 2026
+- 🇬🇧 Explain mode (BES2): the settings categories (light, service, display, gearing, faults) now also show a note on hover/tap. All five in 12 languages.
+- 🇩🇪 Erklär-Modus (BES2): die Einstellungs-Kategorien (Licht, Service, Anzeige, Schaltung, Fehler) zeigen jetzt auch einen Hinweis beim Drüberfahren/Antippen. Alle fünf in 12 Sprachen.
+
+---
+
 ## 1.9.91 · November 2026
 - 🇬🇧 Explain mode fix: on a computer, buttons now still work normally while explain mode is on (hover shows the note, click still acts) — including settings. On phones a tap still shows the note instead of acting, since there is no hover there.
 - 🇩🇪 Erklär-Modus-Fix: Am PC funktionieren die Knöpfe jetzt auch bei aktivem Erklär-Modus normal (Maus drüber zeigt den Hinweis, Klick wirkt trotzdem) — auch die Einstellungen. Am Handy zeigt ein Tipp weiterhin nur den Hinweis, weil es dort kein Drüberfahren gibt.

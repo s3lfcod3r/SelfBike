@@ -1097,7 +1097,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       else if(c.key==='service'){ if(!(SPECS||[]).some(s=>s.cat==='service')) return; }
       else if(GATED_CATS.includes(c.key)){ if(!catAvail[c.key]) return; }
       else if(fieldsForCat(c.key).length===0) return;
-      const row=document.createElement('button'); row.className='row';
+      const row=document.createElement('button'); row.className='row'; row.setAttribute('data-tip','tip.cat_'+c.key);
       row.innerHTML='<span class="ico" style="background:'+c.bg+'">'+c.ic+'</span>'
         +'<span class="t">'+tb(c.tk)+(c.key==='service'?'':'<span class="beta-pill">Beta</span>')+'<small>'+tb(c.sk)+'</small></span><span class="chev">›</span>';
       row.onclick=()=>openSheet(c); grp.appendChild(row);
