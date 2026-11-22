@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.91 · November 2026
+- 🇬🇧 Explain mode fix: on a computer, buttons now still work normally while explain mode is on (hover shows the note, click still acts) — including settings. On phones a tap still shows the note instead of acting, since there is no hover there.
+- 🇩🇪 Erklär-Modus-Fix: Am PC funktionieren die Knöpfe jetzt auch bei aktivem Erklär-Modus normal (Maus drüber zeigt den Hinweis, Klick wirkt trotzdem) — auch die Einstellungen. Am Handy zeigt ein Tipp weiterhin nur den Hinweis, weil es dort kein Drüberfahren gibt.
+
+---
+
 ## 1.9.90 · November 2026
 - 🇬🇧 Explain mode (❓) now also in the Smart System app: hover (PC) or tap (phone) any button to see what it does, without triggering it. All notes in 12 languages. Both systems now have it.
 - 🇩🇪 Erklär-Modus (❓) jetzt auch in der Smart-System-App: über einen Knopf fahren (PC) oder ihn antippen (Handy) zeigt, was er macht, ohne ihn auszulösen. Alle Hinweise in 12 Sprachen. Jetzt in beiden Systemen.
