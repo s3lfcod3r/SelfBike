@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.3 · November 2026
+- 🇬🇧 BES2 settings: the gearing section is now labelled "Electronic shifting (eShift)" — the start gear also exists without automatic mode (e.g. Rohloff E-14).
+- 🇩🇪 BES2-Einstellungen: Der Bereich Schaltung heißt jetzt „Elektronische Schaltung (eShift)" — den Start-Gang gibt es auch ohne Automatikmodus (z. B. Rohloff E-14).
+
+---
+
 ## 1.10.2 · November 2026
 - 🇬🇧 BES2 settings: "Display and start" no longer stays empty on Nyon (language/unit are stored under a different address there), and light/gearing settings now also appear on motors that only release these values after unlocking (e.g. BDU450CX).
 - 🇩🇪 BES2-Einstellungen: „Anzeige und Start" bleibt beim Nyon nicht mehr leer (Sprache/Einheit liegen dort unter einer anderen Adresse), und Licht/Schaltung erscheinen jetzt auch bei Motoren, die diese Werte erst nach Freischaltung herausgeben (z. B. BDU450CX).
