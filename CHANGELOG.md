@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.93 · November 2026
+- 🇬🇧 Clearing the fault memory (BES2) is no longer marked beta — it has been confirmed working on several bikes.
+- 🇩🇪 Fehlerspeicher löschen (BES2) ist nicht mehr als Beta markiert — an mehreren Rädern erfolgreich bestätigt.
+
+---
+
 ## 1.9.92 · November 2026
 - 🇬🇧 Explain mode (BES2): the settings categories (light, service, display, gearing, faults) now also show a note on hover/tap. All five in 12 languages.
 - 🇩🇪 Erklär-Modus (BES2): die Einstellungs-Kategorien (Licht, Service, Anzeige, Schaltung, Fehler) zeigen jetzt auch einen Hinweis beim Drüberfahren/Antippen. Alle fünf in 12 Sprachen.
