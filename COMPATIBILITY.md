@@ -4,7 +4,7 @@
 
 🇬🇧 This list shows what **SelfBike** has already read out successfully – based on real read-out reports from the community. It grows with every report sent in. Yours missing? Send it to **info@selfcoder.de**.
 
-> Stand / As of: 20.11.2026 · Keine Seriennummern, keine persönlichen Daten. / No serial numbers, no personal data.
+> Stand / As of: 22.11.2026 · Keine Seriennummern, keine persönlichen Daten. / No serial numbers, no personal data.
 
 ---
 
@@ -51,19 +51,20 @@
 **Akkus / Batteries**
 - PowerPack 800 (BBP3580)
 - BBP3760
+- BBP3771
 
 **Steuergeräte, die abgefragt werden / Units that are queried** (werden gelesen, sofern verbaut / read when installed)
 - Motor (DriveUnit)
 - Akku / Battery
 - Zweitakku / Second battery (DualBattery)
-- Display / HeadUnit (z. B. BHU3600 · Kiox 300 / 500, Intuvia 100)
+- Display / HeadUnit (z. B. BHU3600, BHU3700 · Kiox 300 / 500, Intuvia 100)
 - Bedieneinheit / Remote (z. B. BRC3600 · LED Remote)
 - Connect-Modul / ConnectModule
 - ABS
 - Schaltung / Gearing (inkl. Rohloff E-14 / eShift)
 
-🇩🇪 An echten Rädern bestätigt, u. a. **Cannondale** (BDU3741 Cargo Line, PowerPack 800, HeadUnit BHU3600, LED Remote BRC3600, eShift). Nicht verbaute Teile werden übersprungen.
-🇬🇧 Confirmed on real bikes incl. **Cannondale** (BDU3741 Cargo Line, PowerPack 800, HeadUnit BHU3600, LED Remote BRC3600, eShift). Parts not installed are skipped.
+🇩🇪 An echten Rädern bestätigt, u. a. **Cannondale** (BDU3741 Cargo Line, PowerPack 800, HeadUnit BHU3600, LED Remote BRC3600, eShift) und **Riese & Müller Charger4 GT Rohloff** (BDU3741, HeadUnit BHU3700, eBike ABS, Rohloff E-14 eShift). Nicht verbaute Teile werden übersprungen.
+🇬🇧 Confirmed on real bikes incl. **Cannondale** (BDU3741 Cargo Line, PowerPack 800, HeadUnit BHU3600, LED Remote BRC3600, eShift) and **Riese & Müller Charger4 GT Rohloff** (BDU3741, HeadUnit BHU3700, eBike ABS, Rohloff E-14 eShift). Parts not installed are skipped.
 
 **Was gelesen wird / What is read**
 - 🇩🇪 Pro Steuergerät Produktcode + Software/Hardware; Akkuwerte (Ladestand, Gesundheit, Kapazität, Spannung, Temperatur, Ladezyklen) für beide Akkus; Fehlerspeicher je Gerät (lesen; löschen, wo erlaubt); Backup, Verlauf, PDF-Bericht.
@@ -87,6 +88,7 @@
 - Focus Thron² 6.7 2023 (Smart System)
 - Riese & Müller Delite 2017 (Touring GX, DualAkku)
 - Cannondale 2024 (Smart System, Cargo)
+- Riese & Müller Charger4 GT Rohloff 2024 (Smart System, ABS, Rohloff eShift)
 
 ---
 
