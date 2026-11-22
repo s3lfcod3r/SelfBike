@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.98 · November 2026
+- 🇬🇧 Readme and brand file tidied up (project list updated).
+- 🇩🇪 Readme und Markendatei aufgeräumt (Projektliste aktualisiert).
+
+---
+
 ## 1.9.97 · November 2026
 - 🇬🇧 Privacy policy extended with a section on external services (e.g. SelfStorm weather/postcode APIs).
 - 🇩🇪 Datenschutzerklärung um einen Abschnitt zu externen Diensten ergänzt (z. B. SelfStorm Wetter-/PLZ-Dienste).
