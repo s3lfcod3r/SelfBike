@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.4 · November 2026
+- 🇬🇧 BES2 settings: light and gearing are no longer marked beta — both were confirmed on a real bike (BDU450CX with Nyon). "Display and start" stays beta for now.
+- 🇩🇪 BES2-Einstellungen: Licht und Schaltung sind nicht mehr als Beta markiert — beide wurden an einem echten Rad bestätigt (BDU450CX mit Nyon). „Anzeige und Start" bleibt vorerst Beta.
+
+---
+
 ## 1.10.3 · November 2026
 - 🇬🇧 BES2 settings: the gearing section is now labelled "Electronic shifting (eShift)" — the start gear also exists without automatic mode (e.g. Rohloff E-14).
 - 🇩🇪 BES2-Einstellungen: Der Bereich Schaltung heißt jetzt „Elektronische Schaltung (eShift)" — den Start-Gang gibt es auch ohne Automatikmodus (z. B. Rohloff E-14).
