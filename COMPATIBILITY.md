@@ -47,19 +47,21 @@
 **Motoren / Motors**
 - BDU3740 (Performance Line CX)
 - BDU3741 (Performance Line CX / Cargo Line)
+- BDU3840 (Performance Line CX, Gen5)
 
 **Akkus / Batteries**
 - PowerPack 800 (BBP3580)
 - BBP3760
 - BBP3771
 - BBP3551
+- PowerTube 800 (BBP3880)
 
 **Steuergeräte, die abgefragt werden / Units that are queried** (werden gelesen, sofern verbaut / read when installed)
 - Motor (DriveUnit)
 - Akku / Battery
 - Zweitakku / Second battery (DualBattery)
 - Display / HeadUnit (z. B. BHU3600, BHU3700 · Kiox 300 / 500, Intuvia 100)
-- Bedieneinheit / Remote (z. B. BRC3600 · LED Remote)
+- Bedieneinheit / Remote (z. B. BRC3600 · LED Remote, BRC3200 · Kiox 400C)
 - Connect-Modul / ConnectModule
 - ABS
 - Schaltung / Gearing (inkl. Rohloff E-14 / eShift)
@@ -93,6 +95,7 @@
 - Diamant Zing Deluxe 2023 (Smart System)
 - Radon Render 8.0 625 2023
 - Radon Solution Hybrid 2023
+- Cube Stereo Hybrid ONE77 2025 (Smart System, Kiox 400C)
 
 ---
 
