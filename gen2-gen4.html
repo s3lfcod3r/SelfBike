@@ -830,7 +830,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   window.__afterRead=function(){ try{ if(M()&&M().__demo) return; (async()=>{ let dtc={}; try{ dtc=await api().readDTC(); }catch(e){}
     const bike=(el('bikeName')?el('bikeName').value.trim():'')||str('M','0181')||str('M','5b7c')||'';
     try{ if(typeof window.__buildReport==='function') archiveProto('bes2',bike,window.__buildReport(dtc)); }catch(e){} })();
-    try{ window.sbReadStat&&window.sbReadStat('bes2'); }catch(e){}
+    try{ window.sbReadStat&&window.sbReadStat('bes2',curLang); }catch(e){}
     // Hinweis: Zwei Akkus + Fast Charger gleichzeitig – dabei bleibt ein Akku oft unvollständig (Bosch IBD verweigert die Kombi sogar).
     try{ const m=M(); if(m && m['A2'] && m['C']) toast('Zwei Akkus + Fast Charger erkannt – dabei kann ein Akku unvollständig ausgelesen werden. Für vollständige Werte den Fast Charger abziehen und neu auslesen.','warn'); }catch(e){}
     setTimeout(function(){ try{ window.contributeBES2&&window.contributeBES2({auto:true}); }catch(e){} }, 1200); }catch(e){} };
