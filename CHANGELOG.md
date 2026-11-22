@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.9.95 · November 2026
+- 🇬🇧 Compatibility list extended from a new Smart System read-out (Cube Stereo Hybrid ONE77 2025): motor BDU3840 (Performance Line CX Gen5), battery BBP3880 (PowerTube 800) and control unit BRC3200 (Kiox 400C) added.
+- 🇩🇪 Kompatibilitätsliste aus einem neuen Smart-System-Protokoll erweitert (Cube Stereo Hybrid ONE77 2025): Motor BDU3840 (Performance Line CX Gen5), Akku BBP3880 (PowerTube 800) und Bedieneinheit BRC3200 (Kiox 400C) ergänzt.
+
+---
+
 ## 1.9.94 · November 2026
 - 🇬🇧 "Contribute to the list" prompt improved: it no longer slides over the "Done/Connected" window right after reading — it appears only once that window is closed. And it is now remembered per bike: a different bike is offered again, the same bike never nags twice.
 - 🇩🇪 „Zur Liste beitragen"-Angebot verbessert: Es schiebt sich nicht mehr direkt nach dem Auslesen über das „Fertig/Verbunden"-Fenster, sondern erscheint erst, wenn dieses geschlossen ist. Außerdem jetzt pro Rad gemerkt: Ein anderes Rad wird wieder gefragt, dasselbe Rad nie doppelt.
