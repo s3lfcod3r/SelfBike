@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.29 · November 2026
+- 🇬🇧 BES2 page: the yellow hint now says clearly that BES2 also works on an Android phone with the SelfBike app (APK) via an OTG adapter.
+- 🇩🇪 BES2-Seite: Der gelbe Hinweis sagt jetzt klar, dass BES2 auch am Android-Handy mit der SelfBike-App (APK) über einen OTG-Adapter funktioniert.
+
+---
+
 ## 1.10.28 · November 2026
 - 🇬🇧 BES2 works on the phone with the Android app (confirmed, e.g. Poco X3 + Nyon 2 with OTG adapter): the call for testers is gone from the app guide, and the start page and BES2 page now say "PC/laptop (Chrome/Edge) or Android app" instead of "PC only".
 - 🇩🇪 BES2 läuft mit der Android-App am Handy (bestätigt, z. B. Poco X3 + Nyon 2 mit OTG-Adapter): Der Testaufruf ist aus der App-Anleitung raus, Startseite und BES2-Seite sagen jetzt „PC/Laptop (Chrome/Edge) oder Android-App“ statt „nur am PC“.
