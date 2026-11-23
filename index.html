@@ -36,7 +36,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 
 /* Intro */
 .intro{padding:18px 18px 8px}
-.intro h1{font-size:21px;margin:0 0 5px;letter-spacing:-.01em}
+.intro h2{font-size:21px;margin:0 0 5px;letter-spacing:-.01em}
+.hero{margin:16px 18px 2px;padding:16px 16px 15px;border-radius:14px;border:1px solid color-mix(in oklab,var(--self-teal) 35%,transparent);
+  background:linear-gradient(135deg,color-mix(in oklab,var(--self-teal) 16%,transparent),color-mix(in oklab,var(--self-teal) 4%,transparent))}
+.hero h1{font-size:19px;margin:0 0 6px;letter-spacing:-.01em;color:var(--self-teal-bright)}
+.hero p{color:var(--self-text);font-size:13.5px;line-height:1.55;margin:0}
 .intro p{color:var(--self-text-2);font-size:13.5px;line-height:1.5;margin:0}
 
 /* Auswahl – symmetrisch */
@@ -103,8 +107,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
     <select id="lang" class="langsel" aria-label="Sprache / Language"></select>
   </div>
 
+  <div class="hero">
+    <h1 id="t-heroT"></h1>
+    <p id="t-heroP"></p>
+  </div>
+
   <div class="intro">
-    <h1 id="t-title"></h1>
+    <h2 id="t-title"></h2>
     <p id="t-intro"></p>
   </div>
 
