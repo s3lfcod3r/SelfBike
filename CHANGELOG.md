@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.20 · November 2026
+- 🇬🇧 Compatibility list: motors, batteries, displays and "What is read" now fold open one by one for both systems, each with its count. Slimmer layout; the older system is simply called "BES2".
+- 🇩🇪 Kompatibilitätsliste: Motoren, Akkus, Displays und „Was gelesen wird" klappen jetzt bei beiden Systemen einzeln auf, jeweils mit Anzahl. Schmaleres Layout; das ältere System heißt nur noch „BES2".
+
+---
+
 ## 1.10.19 · November 2026
 - 🇬🇧 Compatibility list: each brand now folds open on tap, with the number of bikes next to it. New search field for brand or model, plus "Expand all".
 - 🇩🇪 Kompatibilitätsliste: Jede Marke klappt jetzt beim Antippen auf, mit der Anzahl der Räder daneben. Neues Suchfeld für Marke oder Modell, dazu „Alle aufklappen".

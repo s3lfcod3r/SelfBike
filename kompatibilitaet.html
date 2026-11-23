@@ -41,16 +41,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 .stat span{display:block;font-size:10.5px;color:var(--self-text-3);margin-top:5px;line-height:1.2;text-transform:uppercase;letter-spacing:.04em}
 
 /* System-Blöcke */
-.sys{margin:16px 20px 0;background:var(--self-bg-2);border:1px solid var(--self-line);border-radius:16px;overflow:hidden}
-.sys-h{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--self-line);position:relative}
+.sys{margin:12px 20px 0;background:var(--self-bg-2);border:1px solid var(--self-line);border-radius:16px;overflow:hidden}
+.sys-h{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:1px solid var(--self-line);position:relative}
 .sys-h::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc)}
-.sys-ic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--self-bg-3);display:grid;place-items:center;font-size:21px;border:1px solid var(--self-line)}
-.sys-h h2{margin:0;font-size:16px;letter-spacing:-.01em}
-.sys-h .k{font-family:var(--self-font-mono);font-size:10.5px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
-.sys-b{padding:6px 16px 15px}
-.cat{padding:12px 0;border-bottom:1px solid var(--self-line)}
-.cat:last-child{border-bottom:0}
-.cat .ct{font-size:12px;font-weight:700;color:var(--self-text);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.sys-ic{width:34px;height:34px;flex:none;border-radius:10px;background:var(--self-bg-3);display:grid;place-items:center;font-size:17px;border:1px solid var(--self-line)}
+.sys-h h2{margin:0;font-size:15px;letter-spacing:-.01em}
+.sys-h .k{font-family:var(--self-font-mono);font-size:10.5px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+/* Kategorien je System klappen einzeln auf (gleiche Zeilen wie die Marken-Liste) */
+.sys-b{padding:0 14px}
+.sys-b .brand summary{padding:10px 2px}
+.sys-b .brand[open] .bn{color:var(--acc)}
+.sys-b .reads,.sys-b .foot-note{margin:0 2px 12px}
+.sys-b .chips + .foot-note{margin-top:-4px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--self-bg-3);border:1px solid var(--self-line-strong);
   border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--self-text);font-family:var(--self-font-mono)}
@@ -159,14 +161,14 @@ var TR = {
 };
 
 var SYS = [
-  { sys:'bes2', icon:'🔧', acc:'var(--self-teal)', name:'BES2 (Gen 2–4)', k:'Kiox · Nyon · Intuvia · Purion',
+  { sys:'bes2', icon:'🔧', acc:'var(--self-teal)', name:'BES2', k:'Kiox · Nyon · Intuvia · Purion',
     cats:[
       { tKey:'catMotors', kind:'motors', chips:['BDU250PCX','BDU350','BDU365','BDU450CX'] },
       { tKey:'catBatteries', kind:'batteries', chips:['BBP281','BBP290','BBP291','BBS275','PowerPack 400'] },
       { tKey:'catDisplays', kind:'displays', chips:['Intuvia (BUI255)','Kiox (BUI330)','Nyon (BUI350)','Nyon 1 1GB (BUI270)','Nyon 1 8GB (BUI275)','Purion (BUI215)','COBI *'] },
       { tKey:'catExtras', kind:'extras', chips:[] }
     ],
-    noteKey:'bes2Note', readsKey:'bes2Reads'
+    noteKey:'bes2Note', noteIn:'displays', readsKey:'bes2Reads'
   },
   { sys:'smart', icon:'⚡', acc:'var(--self-teal-bright)', name:'Smart System (BES3)', k:'Kiox 300/500 · LED Remote',
     cats:[
@@ -299,24 +301,34 @@ function render(){
   el('f-asof').textContent = T('asof');
 
   var motorSet = {};
+  // Was schon aufgeklappt ist, bleibt es auch nach Sprachwechsel oder nachgeladenen Beiträgen.
+  var openCats = {};
+  [].forEach.call(document.querySelectorAll('#systems details[open]'), function(d){ openCats[d.getAttribute('data-k')] = 1; });
+  function fold(key, label, count, inner){
+    return '<details class="brand" data-k="'+key+'"'+(openCats[key] ? ' open' : '')+'><summary><span class="bn">'+esc(label)+'</span>'
+      + (count == null ? '' : '<span class="cnt">'+count+'</span>') + CHEV + '</summary>' + inner + '</details>';
+  }
   el('systems').innerHTML = SYS.map(function(sy){
+    var note = sy.noteKey ? '<p class="foot-note">'+esc(T(sy.noteKey))+'</p>' : '';
     var cats = sy.cats.map(function(c){
+      var key = sy.sys + ':' + (c.kind || c.tKey);
       if (c.uchips) {
-        var uh = c.uchips.map(function(key){ return chip(T(key), true); }).join('');
-        return '<div class="cat"><p class="ct">'+esc(T(c.tKey))+'</p><div class="chips">'+uh+'</div></div>';
+        var uh = c.uchips.map(function(k){ return chip(T(k), true); }).join('');
+        return fold(key, T(c.tKey), c.uchips.length, '<div class="chips">'+uh+'</div>');
       }
       var merged = c.kind ? union(c.chips, (COMM[sy.sys]||{})[c.kind]) : c.chips;
       if (!merged.length) return '';
       if (c.kind === 'motors') merged.forEach(function(m){ motorSet[normKey(m)] = 1; });
       var chipHtml = merged.map(function(ch){ return chip(ch, !!c.plain); }).join('');
       var label = c.kind === 'extras' ? (CE[cur] || CE.en) : T(c.tKey);
-      return '<div class="cat"><p class="ct">'+esc(label)+'</p><div class="chips">'+chipHtml+'</div></div>';
+      // Die Fußnote steht bei der Kategorie, zu der sie gehört (BES2: COBI bei den Displays).
+      return fold(key, label, merged.length, '<div class="chips">'+chipHtml+'</div>' + (sy.noteIn === c.kind ? note : ''));
     }).join('');
-    var reads = '<p class="reads"><b>'+esc(T('readsLabel'))+':</b> '+esc(T(sy.readsKey))+'</p>';
-    var note = sy.noteKey ? '<p class="foot-note">'+esc(T(sy.noteKey))+'</p>' : '';
+    var reads = fold(sy.sys + ':reads', T('readsLabel'), null,
+      '<p class="reads">'+esc(T(sy.readsKey))+'</p>' + (sy.noteIn ? '' : note));
     return '<div class="sys" style="--acc:'+sy.acc+'">'
       + '<div class="sys-h"><div class="sys-ic">'+sy.icon+'</div><div><h2>'+esc(sy.name)+'</h2><div class="k">'+esc(sy.k)+'</div></div></div>'
-      + '<div class="sys-b">'+cats+reads+note+'</div></div>';
+      + '<div class="sys-b">'+cats+reads+'</div></div>';
   }).join('');
 
   var mn = el('s-mot-n'); if (mn) mn.textContent = Object.keys(motorSet).length || '7';
