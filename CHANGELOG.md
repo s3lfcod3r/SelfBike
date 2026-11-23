@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.12 · November 2026
+- 🇬🇧 BES2 settings: the display's auto power-off time is no longer beta — confirmed on a real bike (Intuvia).
+- 🇩🇪 BES2-Einstellungen: „Automatisch ausschalten" ist nicht mehr Beta — an einem echten Rad bestätigt (Intuvia).
+
+---
+
 ## 1.10.11 · November 2026
 - 🇬🇧 Start page: a short intro above the system choice explains what SelfBike is for — reading out and maintenance settings (light, service reminder, language, unit, fault memory), no tuning.
 - 🇩🇪 Startseite: Eine kurze Einleitung über der System-Auswahl erklärt, wofür SelfBike da ist — Auslesen und Wartungs-Einstellungen (Licht, Service-Erinnerung, Sprache, Einheit, Fehlerspeicher), kein Tuning.
