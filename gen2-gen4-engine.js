@@ -317,6 +317,10 @@ window.__progOpen=progOpen; window.__progFinish=progFinish; window.__progMsg=pro
 function pick(tk,didhex,i=0){ const d=model[tk]&&model[tk].dids[didhex]; if(!d)return null; return d.dec.parts[i]||null; }
 function num(tk,didhex,i=0){ const p=pick(tk,didhex,i); return p&&p.num!=null?p.num:null; }
 function str(tk,didhex,i=0){ const p=pick(tk,didhex,i); return p?p.val:null; }
+// Ersatz-Name für Dateien/Protokolle, wenn kein Rad-Name eingetippt wurde: Motor-Typ + km-Stand.
+// NIE die Rad-Kennung (DID 0181, Rahmen-/Fahrzeugnummer) – die darf in keinem Dateinamen oder Export stehen.
+function autoBikeName(){ const t=str('M','5b7c')||''; const o=num('M','0167'); return t?(t+(o!=null?' '+Math.round(o)+' km':'')):''; }
+window.autoBikeName=autoBikeName;
 const km=m=>m==null?null:(m/1000);
 const nf=(v,d=1)=>v==null?'—':v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const ni=v=>v==null?'—':Math.round(v).toLocaleString('de-DE');
@@ -811,7 +815,7 @@ async function akku2Probe(){
   } finally { busy--; }
 }
 async function runAkku2(){
-  const bikeEl=el('bikeName'); const bike=(bikeEl&&bikeEl.value.trim())||str('M','0181')||str('M','5b7c')||'—';
+  const bikeEl=el('bikeName'); const bike=(bikeEl&&bikeEl.value.trim())||autoBikeName()||'—';
   if(!device){ try{ alert('Bitte zuerst im Tab „Mein E-Bike" auf „Verbinden" tippen und das Rad auslesen. Danach hier die Suche starten.'); }catch(e){} return; }
   progOpen('Zweiten Akku suchen …');
   try{
