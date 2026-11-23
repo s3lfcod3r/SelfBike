@@ -33,11 +33,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 .langsel{background:var(--self-bg-2);color:var(--self-text);border:1px solid var(--self-line-strong);
   border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
 .langsel option{background:var(--self-bg-2);color:var(--self-text)}
-.apk{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--self-teal);color:var(--self-teal);background:transparent;
-  border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;flex:none}
-.apk:hover,.apk:focus-visible{background:var(--self-teal);color:#04221c;outline:none}
+.apkgrp{display:inline-flex;flex:none;border:1px solid var(--self-teal);border-radius:999px;overflow:hidden}
+.apkgrp[hidden]{display:none}
+.apk,.apki{display:inline-flex;align-items:center;gap:5px;color:var(--self-teal);background:transparent;border:0;
+  font:inherit;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer}
+.apk{padding:6px 9px 6px 11px}
+.apki{padding:6px 10px 6px 8px;border-left:1px solid var(--self-teal);font-family:Georgia,serif;font-style:italic;font-size:14px}
+.apk:hover,.apk:focus-visible,.apki:hover,.apki:focus-visible{background:var(--self-teal);color:#04221c;outline:none}
 .apk svg{width:14px;height:14px}
-.apk[hidden]{display:none}
+/* Schmale Handys: Kopfzeile kompakter, damit Logo, APK/i und Sprache in eine Zeile passen */
+@media(max-width:440px){
+  .top{gap:7px;padding:14px 12px 12px}
+  .top img{width:26px;height:26px}
+  .wm{font-size:15px}
+  .apk svg{display:none}
+  .apk{padding:6px 7px 6px 10px}.apki{padding:6px 9px 6px 7px}
+  .langsel{padding:6px 8px;font-size:12px;max-width:104px}
+}
+@media(max-width:380px){.wm{display:none}}
+.mbody ul{margin:4px 0 6px;padding-left:18px}
+.mbody li{font-size:13px;color:var(--self-text-2);line-height:1.5;margin:2px 0}
+.mbody .hint{font-size:12px;color:var(--self-text-3,var(--self-text-2));margin-top:4px}
+.mbody .new{border:1px solid var(--self-teal);border-radius:12px;padding:10px 12px;margin-top:14px;background:rgba(51,167,140,.08)}
+.mbody .new h4{margin-top:0;color:var(--self-teal)}
+a.maccept{text-align:center;text-decoration:none;margin-top:16px;box-sizing:border-box}
 
 /* Intro */
 .intro{padding:18px 18px 8px}
@@ -109,7 +128,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
     <img src="brand/favicon-64.png" alt="">
     <span class="wm"><span class="a">Self</span><span class="b">Bike</span></span>
     <span class="sp"></span>
-    <a id="apkDl" class="apk" href="https://github.com/s3lfcod3r/SelfBike/releases/latest/download/SelfBike.apk" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="apkTxt">APK</span></a>
+    <span class="apkgrp" id="apkGrp"><a id="apkDl" class="apk" href="https://github.com/s3lfcod3r/SelfBike/releases/latest/download/SelfBike.apk" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="apkTxt">APK</span></a><button type="button" class="apki" id="apkInfo">i</button></span>
     <select id="lang" class="langsel" aria-label="Sprache / Language"></select>
   </div>
 
@@ -167,6 +186,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
   <div class="footnote" style="margin:14px 2px 28px;padding:0 14px;text-align:center;font-size:12px;line-height:1.5;color:var(--self-text-2,#8a9caa)">
     <p style="margin:0 0 6px"><span data-i18n="free.support"></span> <a href="mailto:info@selfcoder.de" style="color:var(--self-teal-bright,#43d3ad)">info@selfcoder.de</a></p>
     <p style="margin:0"><span data-i18n="free.kofi"></span></p>
+  </div>
+</div>
+
+<!-- Android-App: Anleitung (Inhalt kommt in der jeweiligen Sprache aus chooser.js) -->
+<div class="modal" id="apkModal" role="dialog" aria-modal="true" aria-labelledby="apkMTitle">
+  <div class="box">
+    <div class="mhead"><b id="apkMTitle"></b><button id="apkX" aria-label="X">✕</button></div>
+    <div class="mbody" id="apkBody"></div>
   </div>
 </div>
 
