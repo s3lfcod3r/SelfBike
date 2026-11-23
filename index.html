@@ -33,6 +33,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 .langsel{background:var(--self-bg-2);color:var(--self-text);border:1px solid var(--self-line-strong);
   border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
 .langsel option{background:var(--self-bg-2);color:var(--self-text)}
+.apk{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--self-teal);color:var(--self-teal);background:transparent;
+  border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;flex:none}
+.apk:hover,.apk:focus-visible{background:var(--self-teal);color:#04221c;outline:none}
+.apk svg{width:14px;height:14px}
+.apk[hidden]{display:none}
 
 /* Intro */
 .intro{padding:18px 18px 8px}
@@ -104,6 +109,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
     <img src="brand/favicon-64.png" alt="">
     <span class="wm"><span class="a">Self</span><span class="b">Bike</span></span>
     <span class="sp"></span>
+    <a id="apkDl" class="apk" href="https://github.com/s3lfcod3r/SelfBike/releases/latest/download/SelfBike.apk" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="apkTxt">APK</span></a>
     <select id="lang" class="langsel" aria-label="Sprache / Language"></select>
   </div>
 

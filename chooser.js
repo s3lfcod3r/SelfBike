@@ -39,6 +39,20 @@ const HERO = {
   fi:{t:'Sinun sähköpyöräsi. Sinun asetuksesi.',p:'SelfBike lukee Bosch-sähköpyöräsi ja säätää asiat, joiden takia joutuisit muuten korjaamolle: valot, huoltomuistutus, kieli, yksikkö, vikamuisti. Ei virityksiä, ei temppuja. Vain huoltoa.'},
 };
 
+// „APK"-Knopf oben: Android-App herunterladen (GitHub-Release). In der App selbst und auf iPhone/iPad ausgeblendet.
+const APK = {
+  de:'Android-App herunterladen (APK)', en:'Download Android app (APK)', fr:'Télécharger l’appli Android (APK)',
+  it:'Scarica l’app Android (APK)', es:'Descargar la app de Android (APK)', pt:'Transferir a app Android (APK)',
+  nl:'Android-app downloaden (APK)', pl:'Pobierz aplikację na Androida (APK)', cs:'Stáhnout aplikaci pro Android (APK)',
+  da:'Download Android-appen (APK)', sv:'Ladda ner Android-appen (APK)', fi:'Lataa Android-sovellus (APK)',
+};
+function applyApk(code){
+  const a = $('apkDl'); if (!a) return;
+  const ua = navigator.userAgent || '';
+  a.hidden = /SelfBikeApp/.test(ua) || /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const t = APK[code] || APK.de; a.title = t; a.setAttribute('aria-label', t);
+}
+
 function fillLangs(cur){
   $('lang').innerHTML = Object.entries(LANGS).map(([c,n]) => '<option value="'+c+'">'+n+'</option>').join('');
   $('lang').value = cur;
@@ -48,6 +62,7 @@ function applyCards(code){
   $('t-title').textContent = s.title;
   $('t-intro').textContent = s.intro;
   { const h = HERO[code] || HERO.de; const ht = $('t-heroT'), hp = $('t-heroP'); if (ht) ht.textContent = h.t; if (hp) hp.textContent = h.p; }
+  applyApk(code);
   $('t-bes2k').textContent = 'BES2';
   $('t-bes2f1').textContent = 'Active · Performance · Cargo';
   $('t-bes2f2').textContent = 'Purion · BDU2xx–4xx';
