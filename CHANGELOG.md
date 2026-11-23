@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.18 · November 2026
+- 🇬🇧 Older system (BES2): tapping the light tile now opens Settings → Light directly (before, nothing happened). An electronic gear hub (eShift, e.g. Alfine Di2 or Rohloff E-14) now appears with gear count and software on the drive page and as a component in the PDF report.
+- 🇩🇪 Älteres System (BES2): Die Licht-Kachel öffnet jetzt direkt Einstellungen → Licht (vorher passierte beim Antippen nichts). Eine elektronische Schaltung (eShift, z. B. Alfine Di2 oder Rohloff E-14) erscheint jetzt mit Gängen und Software auf der Antriebs-Seite und als Komponente im PDF-Bericht.
+
+---
+
 ## 1.10.17 · November 2026
 - 🇬🇧 Smart System: distance and energy per riding mode are back – in the statistics and in the PDF report, just like on the older system. Read-only: the bike's riding-mode settings stay locked. The report no longer wrongly claims that the Smart System doesn't count km per mode.
 - 🇩🇪 Smart System: Strecke und Energie je Fahrmodus sind zurück – in der Statistik und im PDF-Bericht, wie beim älteren System. Nur lesen: Die Fahrmodus-Einstellungen des Rads bleiben gesperrt. Der Bericht behauptet nicht mehr fälschlich, das Smart System zähle keine km je Modus.

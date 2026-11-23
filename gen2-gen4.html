@@ -510,6 +510,14 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   const readDone=()=>{ const m=M(); return m&&Object.keys(m).length; };
 
   /* ---------- Tabs ---------- */
+  // Anzahl Gänge der elektronischen Schaltung (DID 0223 NumberOfGears, sonst 0175 MaxNumberOfGears); 0 = keine eShift
+  function gearCount(){ const a=num('M','0223'), b=num('M','0175'); return (a>0?a:(b>0?b:0)); }
+  async function openLightSettings(){
+    showTab('settings'); try{ await ensureSettings(); }catch(e){}
+    // Die Einstellungsliste lädt im Hintergrund – auf die Zeile „Licht" warten (max. 10 s) und sie öffnen.
+    // Gibt es keine Zeile (Rad liefert keine Licht-Werte), bleibt man einfach in den Einstellungen.
+    for(let i=0;i<50;i++){ const row=document.querySelector('#settingsList [data-tip="tip.cat_licht"]'); if(row){ row.click(); return; } if(!readDone()) return; await new Promise(r=>setTimeout(r,200)); }
+  }
   function showTab(name){
     el('tab-home').classList.toggle('hidden',name!=='home');
     el('tab-settings').classList.toggle('hidden',name!=='settings');
@@ -611,6 +619,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     h+=tile('Nächster Service', '…', '', '', {id:'tService', cid:'tServiceSub'});
     h+=tile('Licht', '…', '', '', {id:'tLight', cid:'tLightSub'});
     el('tiles').innerHTML=h;
+    // Licht-Kachel führt direkt zu Einstellungen → Licht (vorher nur Anzeige – Antippen tat nichts)
+    { const lt=el('tLight'), tw=lt&&lt.closest('.tile'); if(tw){ tw.style.cursor='pointer'; tw.setAttribute('role','button'); tw.setAttribute('data-tip','tip.cat_licht'); tw.onclick=openLightSettings; } }
     enrichTiles(odo);
     // Daten für die Detail-Seiten (Aufklappen wie beim Smart System)
     const dA=M()['A']&&M()['A'].dids&&M()['A'].dids['0120']; const dpA=dA&&dA.dec&&dA.dec.parts;
@@ -636,7 +646,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     }
     window.__antriebHtml='<div class="group noico">'
       +kv(tb('frame'),esc(str('M','0181')||'—'))+kv(tb('modelId'),esc(str('M','0180')||'—'))
-      +kv(tb('motorNr'),esc(str('M','014a')||'—'))+kv(t('check.speed',{v:''}).trim(),nf(assist!=null?assist:dmax,1)+' km/h')+'</div>';
+      +kv(tb('motorNr'),esc(str('M','014a')||'—'))+kv(t('check.speed',{v:''}).trim(),nf(assist!=null?assist:dmax,1)+' km/h')
+      // Elektronische Schaltung (eShift): Gänge und Schaltungs-Software aus dem Motor – nur wenn das Rad Gänge meldet
+      +(gearCount()>0?kv(t('more.eshift')+' · '+t('more.gears'),String(gearCount()))+kv(t('more.eshift')+' · Software',esc(pdfVer('M','0221'))):'')+'</div>';
     // Fast Charger (nur wenn beim Auslesen ein Charger angesteckt war)
     window.__chargerHtml=null;
     if(M().C){
@@ -992,6 +1004,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         {t:T('cBattery'), code:akkuCode, name:bat.nominalWh!=null?nf(bat.nominalWh)+' Wh':'', rows:[[T('software'),pdfVer('A','0103')], [T('serial'),val('A','0150')], [T('built'),dates[2].v?R.ym(dates[2].v):null], [T('cyclesOnOff'),(num('A','0312')!=null&&num('A','0313')!=null)?nf(num('A','0312'),1)+' / '+nf(num('A','0313'),1):(cyc!=null?nf(cyc,1):null)], [T('kmBat'),batM!=null?nf(batM/1000)+' km':null, (match&&match.kind==='km')?(Math.abs(match.battery-match.motor)<=Math.max(5,match.motor*0.02)?'ok':'warn'):''], [T('tSoc'),soc!=null?nf(soc)+' %':null]]},
         hasA2?{t:T('battery2'), code:str('A2','5b7c'), name:num('A2','02a0')!=null?nf(num('A2','02a0'))+' Wh':'', rows:[[T('software'),pdfVer('A2','0103')], [T('serial'),val('A2','0150')], [T('built'),pdfDate('A2','0120')?R.ym(pdfDate('A2','0120')):null], [T('cyclesL'),(num('A2','0312')!=null)?nf((num('A2','0312')||0)+(num('A2','0313')||0),1):null], [T('tSoc'),num('A2','0510')!=null&&num('A2','0510')<=100?nf(num('A2','0510'))+' %':null]]}:null,
         {t:T('cDisplay'), code:dispCode, name:BES2_DISPLAY_NAMES[dispCode]||'', rows:[[T('software'),pdfVer('D','0220')], [T('hardware'),pdfVer('D','0221')], [T('serial'),val('D','0242')], [T('built'),dates[3].v?R.ym(dates[3].v):null], [T('language'),val('D','0252')||val('D','024a')], [T('unit'),val('D','0253')||val('D','024b')]]},
+        gearCount()>0?{t:T('cShift'), code:'', name:gearCount()+' '+T('gears'), rows:[[T('gears'),String(gearCount())], [T('software'),pdfVer('M','0221')], [T('startGear'),num('M','0225')>0?String(num('M','0225')):null]]}:null,
         M().C?{t:T('cCharger'), code:str('C','5b7c'), name:'', rows:[[T('software'),pdfVer('C','0103')], [T('hardware'),pdfVer('C','0104')], [T('built'),pdfDate('C','0120')?R.ym(pdfDate('C','0120')):null]]}:null,
         lightCap?{t:T('light'), code:'', name:lightCap, rows:[[T('lightAuto'),val('M','0211',0)]]}:null,
       ],
@@ -1425,7 +1438,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     M:{dids:{'0510':null,'0167':P(2140),'0181':S('WCU21A0471'),'0180':S('CBX-2021-0815'),'014a':S('••••••••'),'0143':P(27.5),'0210':P(25),'0272':P(0),'0274':P(0),'5b7c':S('BDU450CX'),
       '0271':PP(['AccelerationTuningDetected',0],['GpsTuningDetected',0],['EnergyTuningDetected',0]),
       '0172':P(2290),'0170':P(2290),'014e':P(250),'0125':P(1),'016b':P(84),'016c':P(196),'0165':P(118),'0179':P(0),'0270':P(0),
-      '0103':V(1,1,5),'0104':V(0,0,6),'0150':S('4CX7Z00042'),'014c':DT(21,3,12),'0182':DT(21,4,20),'0113':S('Licht möglich'),'0217':S('4711347'),'0211':PP(['AutoSwitching',1,'An'],['DriverSwitchingAllowed',1,'Ja']),'0225':P(0),
+      '0103':V(1,1,5),'0104':V(0,0,6),'0150':S('4CX7Z00042'),'014c':DT(21,3,12),'0182':DT(21,4,20),'0113':S('Licht möglich'),'0223':P(14),'0221':V(1,2,0),'0217':S('4711347'),'0211':PP(['AutoSwitching',1,'An'],['DriverSwitchingAllowed',1,'Ja']),'0225':P(0),
       '024d':PP(['year',2027,'2027'],['month',3,'3'],['day',1,'1'],['odometer',3000,'3000']),
       '022a':P(380000),'0226':P(820000),'0227':P(640000),'0228':P(180000),'0247':P(120000),'0229':P(0)},
       rc:[{req:[3,0x60,0],rid:'0360',dec:{parts:[{name:'year',num:2023,val:'2023'},{name:'month',num:5,val:'5'},{name:'day',num:14,val:'14'},{name:'odometer',num:1500000,val:'1500000'}]}},
