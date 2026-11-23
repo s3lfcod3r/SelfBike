@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.14 · November 2026
+- 🇬🇧 PDF report: shows the full serial numbers of motor, battery, display and control unit (useful for buyers, workshops and insurance) with a clear note not to post the report publicly. New box at the end with optional Ko-fi support.
+- 🇩🇪 PDF-Bericht: zeigt die vollständigen Seriennummern von Motor, Akku, Display und Bedieneinheit (wichtig für Käufer, Werkstatt und Versicherung), mit deutlichem Hinweis, den Bericht nicht öffentlich zu posten. Neuer Kasten am Ende zur freiwilligen Unterstützung über Ko-fi.
+
+---
+
 ## 1.10.13 · November 2026
 - 🇬🇧 New PDF report for both systems: one shared layout with a used-bike check (tampering, speed limit, wheel size, battery condition, build dates, matching parts, eBike Lock / battery lock, fault memory), six overview tiles, component cards, usage, battery health, settings and service. Values the bike doesn't provide are shown as "not checkable", never as OK. No serial numbers, no raw-data appendix; diagonal watermark with the current year.
 - 🇩🇪 Neuer PDF-Bericht für beide Systeme: ein gemeinsames Layout mit Gebrauchtrad-Check (Manipulation, Tempo-Grenze, Radumfang, Akku-Zustand, Baujahre, Teile gehören zusammen, eBike Lock / Akku-Schloss, Fehlerspeicher), sechs Übersichts-Kacheln, Komponenten-Karten, Nutzung, Akku-Gesundheit, Einstellungen und Service. Werte, die das Rad nicht liefert, stehen als „nicht prüfbar" da, nie als in Ordnung. Keine Seriennummern, kein Rohdaten-Anhang; schräges Wasserzeichen mit dem aktuellen Jahr.
