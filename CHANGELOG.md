@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.24 · November 2026
+- 🇬🇧 Start page: new "i" button next to "APK" with a guide to the Android app – installing, the OTG adapter and cables you need (example links, no affiliate links), connecting, and a call for BES2 testers.
+- 🇩🇪 Startseite: Neuer Knopf „i“ neben „APK“ mit einer Anleitung zur Android-App – Installieren, welcher OTG-Adapter und welches Kabel nötig sind (Beispiel-Links, keine Affiliate-Links), Verbinden und ein Aufruf an BES2-Tester.
+
+---
+
 ## 1.10.23 · November 2026
 - 🇬🇧 New: SelfBike Android app 1.0 (APK). It shows the same website and brings the USB connection for both systems (Smart System and BES2), plus PDF, saving files and restore. Download button at the top of the start page; most phones need a USB-C OTG adapter. Source in `android/`.
 - 🇩🇪 Neu: SelfBike-Android-App 1.0 (APK). Sie zeigt dieselbe Webseite und bringt die USB-Verbindung für beide Systeme mit (Smart System und BES2), dazu PDF, Dateien speichern und Wiederherstellen. Download-Knopf oben auf der Startseite; die meisten Handys brauchen einen USB-C-OTG-Adapter. Quellcode in `android/`.
