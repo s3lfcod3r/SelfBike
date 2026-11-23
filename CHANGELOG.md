@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.22 · November 2026
+- 🇬🇧 Smart report: torque in the riding mode settings is now correct (85 Nm instead of 8 Nm). Usage table now also lists OFF and "Other" like the Bosch report, consumption with two decimals, plus energy for accessories and total energy. Battery card shows voltage, total energy delivered and the battery key number.
+- 🇩🇪 Smart-Bericht: Das Drehmoment in den Fahrmodus-Einstellungen stimmt jetzt (85 Nm statt 8 Nm). Die Nutzungstabelle zeigt wie der Bosch-Bericht auch OFF und „Andere“, den Verbrauch mit zwei Nachkommastellen sowie Energie für Zubehör und Energie gesamt. Die Akku-Karte zeigt Spannung, abgegebene Energie gesamt und die Akku-Schlüsselnummer.
+
+---
+
 ## 1.10.21 · November 2026
 - 🇬🇧 Smart report: usage per riding mode is now a clear table (distance, energy and Wh/km per mode plus a total). New section with the current riding mode settings (assistance, dynamics, torque, power, speed, boost), read only, so you can set them again in the Flow app after an update.
 - 🇩🇪 Smart-Bericht: Die Nutzung je Fahrmodus ist jetzt eine klare Tabelle (Strecke, Energie und Wh/km pro Modus plus Summe). Neuer Abschnitt mit den aktuellen Fahrmodus-Einstellungen (Unterstützung, Dynamik, Drehmoment, Leistung, Tempo, Boost), nur gelesen, damit man sie nach einem Update in der Flow-App wieder einstellen kann.
