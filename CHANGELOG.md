@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.16 · November 2026
+- 🇬🇧 PDF report (Smart System): the power ports were wrongly labelled as "USB ports". They are now called "Power ports (accessory power)" – the power outputs on the motor for accessories such as lights.
+- 🇩🇪 PDF-Bericht (Smart System): Die Power Ports waren fälschlich als „USB-Anschlüsse" beschriftet. Sie heißen jetzt „Power Ports (Strom für Zubehör)" – die Stromausgänge am Motor für Zubehör wie Licht.
+
+---
+
 ## 1.10.15 · November 2026
 - 🇬🇧 PDF report: the manufacturer bike number stored by the bike maker now appears under "Bike", with a note to compare it with the number on the frame (not every maker enters the frame number there).
 - 🇩🇪 PDF-Bericht: Die vom Radhersteller hinterlegte Hersteller-Fahrradnummer steht jetzt unter „Fahrrad", mit dem Hinweis, sie mit der Nummer am Rahmen zu vergleichen (nicht jeder Hersteller trägt dort die Rahmennummer ein).
