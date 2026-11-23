@@ -495,6 +495,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function pick(tk,did,i){ const d=M()[tk]&&M()[tk].dids&&M()[tk].dids[did]; return d&&d.dec?d.dec.parts[i||0]:null; }
   const num=(tk,did,i)=>{ const p=pick(tk,did,i); return p&&p.num!=null?p.num:null; };
   const str=(tk,did,i)=>{ const p=pick(tk,did,i); return p?p.val:null; };
+  // Ersatz-Name für Dateien/Protokolle ohne eingetippten Rad-Namen: Motor-Typ + km-Stand.
+  // NIE die Rad-Kennung (DID 0181) – die darf in keinem Dateinamen oder Export stehen.
+  const autoBikeName=()=>{ const t=str('M','5b7c')||''; const o=num('M','0167'); return t?(t+(o!=null?' '+Math.round(o)+' km':'')):''; };
   // Ladezustand robust: manche (ältere Gen2-)Akkus liefern bei 0510 den Sentinel 255 (0xFF = nicht verfügbar) –
   // das zeigte SelfBike früher als „255 %". Nur 0..100 gilt; sonst nächste Quelle: Akku 0415, dann Display 0004.
   function batSoc(){ for(const [tk,did] of [['A','0510'],['A','0415'],['D','0004']]){ const v=num(tk,did); if(v!=null&&v>=0&&v<=100) return v; } return null; }
@@ -725,7 +728,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   const bkHex=a=>{ try{ return Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){ return ''; } };
   function makeBackup(){
     const m=M(); const NAMES={M:'Motor',A:'Akku',A2:'Akku 2',D:'Display',C:'Fast Charger'};
-    const out={ tool:'SelfBike · BES2 (Gen2–4)', version:VERSION, erstellt:new Date().toISOString(), demo:!!m.__demo, fahrrad:(str('M','5b7c')||str('M','0181')||''), systeme:{} };
+    const out={ tool:'SelfBike · BES2 (Gen2–4)', version:VERSION, erstellt:new Date().toISOString(), demo:!!m.__demo, fahrrad:(str('M','5b7c')||''), systeme:{} };
     for(const tk of ['M','A','A2','D','C']){ const tgt=m[tk]; if(!tgt)continue; const sys={ werte:{}, routinen:[] };
       for(const did in (tgt.dids||{})){ const o=tgt.dids[did]; if(!o)continue; const e={ name:(o.dec&&o.dec.n)||'', parts:((o.dec&&o.dec.parts)||[]).map(p=>({name:p.name,wert:p.val,zahl:p.num})) }; if(o.raw)e.hex=bkHex(o.raw); sys.werte[did]=e; }
       for(const r of (tgt.rc||[])){ const e={ req:(r.req?Array.from(r.req).map(x=>x.toString(16).padStart(2,'0')).join(' '):''), parts:((r.dec&&r.dec.parts)||[]).map(p=>({name:p.name,wert:p.val})) }; if(r.raw)e.hex=bkHex(r.raw); sys.routinen.push(e); }
@@ -839,7 +842,11 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   }
   function protoFiles(){ const enc=new TextEncoder(), out=[], seen={};
     for(const p of protoLoad()){ const d=(String(p.ts||'').slice(0,10))||'datum'; const sys=p.system==='smart'?'smart':'bes2';
-      let b=((String(p.bike||'rad')).replace(/[^a-z0-9]+/gi,'-').toLowerCase().replace(/^-+|-+$/g,''))||'rad';
+      // Ältere BES2-Einträge können als Namen noch die Rad-Kennung tragen. Der Name kommt nur in den Dateinamen,
+      // wenn er auch im (bereits geschwärzten) Protokolltext als „Fahrrad: …" steht – also selbst eingetippt wurde.
+      const pb=String(p.bike||'').trim();
+      const typed=p.system!=='bes2' || String(p.text||'').indexOf('Fahrrad: '+pb+'\n')>=0 || / \d+ km$/.test(pb);
+      let b=((String((typed&&p.bike)||'rad')).replace(/[^a-z0-9]+/gi,'-').toLowerCase().replace(/^-+|-+$/g,''))||'rad';
       let nm='protokolle/'+d+'_'+sys+'_'+b+'.txt'; if(seen[nm]){ nm='protokolle/'+d+'_'+sys+'_'+b+'-'+(++seen[nm])+'.txt'; } else seen[nm]=1;
       out.push({name:nm, data:enc.encode(p.text)}); }
     return out;
@@ -847,7 +854,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   window.archiveProto=archiveProto;
   // Automatisch nach jedem Auslesen archivieren (Fehlerspeicher best-effort), ohne die Oberfläche zu blockieren
   window.__afterRead=function(){ try{ if(M()&&M().__demo) return; (async()=>{ let dtc={}; try{ dtc=await api().readDTC(); }catch(e){}
-    const bike=(el('bikeName')?el('bikeName').value.trim():'')||str('M','0181')||str('M','5b7c')||'';
+    const bike=(el('bikeName')?el('bikeName').value.trim():'')||autoBikeName()||'';
     try{ if(typeof window.__buildReport==='function') archiveProto('bes2',bike,window.__buildReport(dtc)); }catch(e){} })();
     try{ window.sbReadStat&&window.sbReadStat('bes2',curLang); }catch(e){}
     // Hinweis: Zwei Akkus + Fast Charger gleichzeitig – dabei bleibt ein Akku oft unvollständig (Bosch IBD verweigert die Kombi sogar).
@@ -868,7 +875,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const enc=new TextEncoder(); const files=[];
     let dtc={}; try{ dtc=await api().readDTC(); }catch(e){}
     // aktuelles Protokoll archivieren, dann ALLE gespeicherten Protokolle (beider Systeme) beilegen
-    try{ if(!(M()&&M().__demo)){ const bike=(el('bikeName')?el('bikeName').value.trim():'')||str('M','0181')||str('M','5b7c')||''; if(typeof window.__buildReport==='function') archiveProto('bes2',bike,window.__buildReport(dtc)); } }catch(e){}
+    try{ if(!(M()&&M().__demo)){ const bike=(el('bikeName')?el('bikeName').value.trim():'')||autoBikeName()||''; if(typeof window.__buildReport==='function') archiveProto('bes2',bike,window.__buildReport(dtc)); } }catch(e){}
     for(const f of protoFiles()) files.push(f);
     files.push({name:'aenderungs-protokoll.txt', data:enc.encode(changeLogText())});
     files.push({name:'fehler-log.txt', data:enc.encode(errLogText())});
@@ -919,7 +926,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         setTimeout(()=>{ document.title=prev; },1500); };
     }
     ov._dtc=dtc; ov._svc=serviceKm;
-    try{ if(!(M()&&M().__demo)){ const bike=(el('bikeName')?el('bikeName').value.trim():'')||str('M','0181')||str('M','5b7c')||''; if(typeof window.__buildReport==='function') archiveProto('bes2',bike,window.__buildReport(dtc)); } }catch(e){}
+    try{ if(!(M()&&M().__demo)){ const bike=(el('bikeName')?el('bikeName').value.trim():'')||autoBikeName()||''; if(typeof window.__buildReport==='function') archiveProto('bes2',bike,window.__buildReport(dtc)); } }catch(e){}
     renderReport();
     ov.classList.add('open');
   }
@@ -929,7 +936,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       ? '--self-bg:#ffffff;--self-bg-2:#f4f7fa;--self-teal:#1f7763;--self-teal-deep:#1f7763;--self-text:#1a2230;--self-text-2:#5b6776;--self-line:#d6dde6'
       : '--self-bg:#0d1117;--self-bg-2:#161b22;--self-teal:#33a78c;--self-teal-deep:#43d3ad;--self-text:#eef4f7;--self-text-2:#8a9caa;--self-line:rgba(157,189,208,.18)';
     dtc=dtc||{};
-    const bike=(el('bikeName')?el('bikeName').value.trim():'')||str('M','0181')||str('M','5b7c')||'eBike';
+    const bike=(el('bikeName')?el('bikeName').value.trim():'')||autoBikeName()||'eBike';
     const now=new Date().toLocaleString(curLang);
     const odo=num('M','0167'), soc=batSoc(), cap=num('A','02a0');
     const cyc=(num('A','0312')||0)+(num('A','0313')||0);
@@ -1020,7 +1027,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   const SYSNAME={M:'Motor',A:'Akku',D:'Display'};
   let CHANGELOG=(function(){ try{ return JSON.parse(localStorage.getItem('selfbike-changelog')||'[]'); }catch(e){ return []; } })();
   function saveLog(){ try{ localStorage.setItem('selfbike-changelog', JSON.stringify(CHANGELOG.slice(-500))); }catch(e){} }
-  function logChange(sys,feld,von,nach){ CHANGELOG.push({ts:new Date().toISOString(), rad:(str('M','5b7c')||str('M','0181')||''), sys:sys||'', feld:feld||'', von:(von==null?'':String(von)), nach:(nach==null?'':String(nach))}); saveLog(); }
+  function logChange(sys,feld,von,nach){ CHANGELOG.push({ts:new Date().toISOString(), rad:(str('M','5b7c')||''), sys:sys||'', feld:feld||'', von:(von==null?'':String(von)), nach:(nach==null?'':String(nach))}); saveLog(); }
   function changeLogText(){
     const L=['SelfBike · BES2 — Änderungs-Protokoll','Erstellt: '+new Date().toLocaleString('de-DE'),''];
     if(!CHANGELOG.length) L.push('Noch keine Änderungen aufgezeichnet.');

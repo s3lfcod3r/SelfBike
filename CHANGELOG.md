@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.9 · November 2026
+- 🇬🇧 BES2 privacy fix: if no bike name was entered, the bike's ID number could end up in the file names inside a support package. File names now use the motor type and mileage instead; older stored reports are renamed when a package is built.
+- 🇩🇪 BES2-Datenschutz-Fix: War kein Rad-Name eingetragen, konnte die Rad-Kennung in den Dateinamen im Support-Paket landen. Dateinamen nutzen jetzt Motor-Typ und km-Stand; ältere gespeicherte Protokolle werden beim Erstellen des Pakets umbenannt.
+
+---
+
 ## 1.10.8 · November 2026
 - 🇬🇧 Compatibility list: the bikes are now grouped by brand in alphabetical order, with the models sorted within each brand.
 - 🇩🇪 Kompatibilitätsliste: Die Räder sind jetzt nach Marke gebündelt und alphabetisch sortiert, die Modelle innerhalb jeder Marke ebenfalls.
