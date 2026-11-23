@@ -56,13 +56,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
   border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--self-text);font-family:var(--self-font-mono)}
 .chip::before{content:"✓";color:var(--acc);font-weight:800;font-size:11px}
 .chip.plain{font-family:var(--self-font-sans)}
-/* Räder nach Marke: Markenname links, Modelle rechts */
+/* Räder nach Marke: jede Marke klappt auf (details/summary), darüber eine Suche */
 #b-chips{display:block}
-.brand{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:start;padding:10px 0;border-bottom:1px solid var(--self-line)}
+.bsearch{position:relative;margin:2px 0 10px}
+.bsearch input{width:100%;box-sizing:border-box;padding:10px 12px 10px 36px;border-radius:12px;border:1px solid var(--self-line-strong);background:var(--self-bg-3);color:var(--self-text);font:inherit;font-size:14px;outline:none}
+.bsearch input:focus{border-color:var(--self-teal)}
+.bsearch svg{position:absolute;left:11px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--self-text-3)}
+.bmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px;font-size:12px;color:var(--self-text-3)}
+.bmeta button{background:none;border:0;color:var(--self-teal-bright);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:2px 0}
+.brand{border-bottom:1px solid var(--self-line)}
 .brand:last-child{border-bottom:0}
-.brand .bn{font-size:13.5px;font-weight:700;color:var(--self-text);padding-top:5px;display:flex;align-items:baseline;gap:7px}
-.brand .bn i{font-style:normal;font-family:var(--self-font-mono);font-size:11px;font-weight:600;color:var(--self-text-3)}
-@media (max-width:560px){.brand{grid-template-columns:1fr}.brand .bn{padding-top:0}}
+.brand summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 2px;user-select:none}
+.brand summary::-webkit-details-marker{display:none}
+.brand summary:hover .bn{color:var(--self-teal-bright)}
+.brand .bn{font-size:14px;font-weight:700;color:var(--self-text);flex:1}
+.brand .cnt{font-family:var(--self-font-mono);font-size:11px;font-weight:600;color:var(--self-text-2);background:var(--self-bg-3);border:1px solid var(--self-line);border-radius:999px;padding:1px 8px}
+.brand .chev{width:16px;height:16px;color:var(--self-text-3);transition:transform .18s ease}
+.brand[open] .chev{transform:rotate(90deg);color:var(--self-teal-bright)}
+.brand .chips{padding:0 2px 12px}
+.bnone{color:var(--self-text-3);font-size:13px;padding:12px 2px;display:none}
 .reads{font-size:12.5px;color:var(--self-text-2);line-height:1.5;margin:10px 0 0}
 .foot-note{font-size:11.5px;color:var(--self-text-3);line-height:1.5;margin:8px 0 0}
 
@@ -112,7 +124,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 
   <div class="bikes">
     <p class="ct" id="b-title"></p>
-    <div class="chips" id="b-chips"></div>
+    <div class="bsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="b-search" type="search" autocomplete="off"></div>
+    <div class="bmeta"><span id="b-count"></span><button type="button" id="b-toggle"></button></div>
+    <div id="b-chips"></div>
+    <p class="bnone" id="b-none"></p>
   </div>
 
   <div class="cta"><p id="cta-text"></p></div>
@@ -217,6 +232,46 @@ function brandGroups(list){
   return out.sort(function(a,b){ return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
 }
 function chip(txt, plain){ return '<span class="chip'+(plain?' plain':'')+'">'+esc(txt)+'</span>'; }
+
+// Räder-Liste: Suche + Auf-/Zuklappen (Texte in allen 12 Sprachen)
+var SRCH = {
+  de:{ ph:'Marke oder Modell suchen …', none:'Keine Treffer.', count:'{b} Marken · {m} Räder', open:'Alle aufklappen', close:'Alle zuklappen' },
+  en:{ ph:'Search brand or model …', none:'No matches.', count:'{b} brands · {m} bikes', open:'Expand all', close:'Collapse all' },
+  fr:{ ph:'Rechercher une marque ou un modèle …', none:'Aucun résultat.', count:'{b} marques · {m} vélos', open:'Tout déplier', close:'Tout replier' },
+  it:{ ph:'Cerca marca o modello …', none:'Nessun risultato.', count:'{b} marche · {m} bici', open:'Espandi tutto', close:'Comprimi tutto' },
+  es:{ ph:'Buscar marca o modelo …', none:'Sin resultados.', count:'{b} marcas · {m} bicis', open:'Desplegar todo', close:'Plegar todo' },
+  pt:{ ph:'Procurar marca ou modelo …', none:'Sem resultados.', count:'{b} marcas · {m} bicicletas', open:'Expandir tudo', close:'Recolher tudo' },
+  nl:{ ph:'Merk of model zoeken …', none:'Geen resultaten.', count:'{b} merken · {m} fietsen', open:'Alles uitklappen', close:'Alles inklappen' },
+  pl:{ ph:'Szukaj marki lub modelu …', none:'Brak wyników.', count:'Marki: {b} · rowery: {m}', open:'Rozwiń wszystko', close:'Zwiń wszystko' },
+  cs:{ ph:'Hledat značku nebo model …', none:'Žádné výsledky.', count:'Značky: {b} · kola: {m}', open:'Rozbalit vše', close:'Sbalit vše' },
+  da:{ ph:'Søg mærke eller model …', none:'Ingen resultater.', count:'{b} mærker · {m} cykler', open:'Fold alle ud', close:'Fold alle sammen' },
+  sv:{ ph:'Sök märke eller modell …', none:'Inga träffar.', count:'{b} märken · {m} cyklar', open:'Fäll ut alla', close:'Fäll ihop alla' },
+  fi:{ ph:'Hae merkkiä tai mallia …', none:'Ei tuloksia.', count:'{b} merkkiä · {m} pyörää', open:'Avaa kaikki', close:'Sulje kaikki' }
+};
+function SR(k){ return (SRCH[cur] && SRCH[cur][k]) || SRCH.en[k]; }
+var bikesAllOpen = false;
+// Filtert nach Marke ODER Modell: passende Marken bleiben sichtbar und klappen auf, passende Modelle werden gezeigt.
+function applyBikeSearch(){
+  var q = (el('b-search').value || '').trim().toLowerCase();
+  var any = false;
+  [].forEach.call(document.querySelectorAll('#b-chips .brand'), function(d){
+    var brandHit = !q || d.getAttribute('data-brand').indexOf(q) >= 0;
+    var hits = 0;
+    [].forEach.call(d.querySelectorAll('.chip'), function(c){
+      var show = brandHit || c.getAttribute('data-m').indexOf(q) >= 0;
+      c.style.display = show ? '' : 'none'; if (show) hits++;
+    });
+    d.style.display = hits ? '' : 'none';
+    var cnt = d.querySelector('.cnt'); if (cnt) cnt.textContent = hits; // bei Suche: Treffer statt Gesamtzahl
+    if (hits) any = true;
+    d.open = q ? hits > 0 : bikesAllOpen;
+  });
+  el('b-none').style.display = any ? 'none' : 'block';
+  el('b-toggle').style.display = q ? 'none' : '';
+  el('b-toggle').textContent = bikesAllOpen ? SR('close') : SR('open');
+}
+el('b-search').addEventListener('input', applyBikeSearch);
+el('b-toggle').addEventListener('click', function(){ bikesAllOpen = !bikesAllOpen; applyBikeSearch(); });
 function el(id){ return document.getElementById(id); }
 
 function render(){
@@ -228,10 +283,17 @@ function render(){
   el('s-comp').textContent = T('sComp');
   el('s-fault').textContent = T('sFault');
   el('b-title').textContent = T('bTitle');
-  el('b-chips').innerHTML = brandGroups(union(BIKES, COMM.bikes)).map(function(g){
-    return '<div class="brand"><div class="bn">'+esc(g.name)+'<i>'+g.items.length+'</i></div><div class="chips">'
-      + g.items.map(function(b){ return chip(b, true); }).join('') + '</div></div>';
+  var groups = brandGroups(union(BIKES, COMM.bikes));
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+  el('b-chips').innerHTML = groups.map(function(g){
+    return '<details class="brand" data-brand="'+esc(g.name.toLowerCase())+'"><summary><span class="bn">'+esc(g.name)+'</span><span class="cnt">'+g.items.length+'</span>'+CHEV+'</summary><div class="chips">'
+      + g.items.map(function(b){ return '<span class="chip plain" data-m="'+esc(b.toLowerCase())+'">'+esc(b)+'</span>'; }).join('') + '</div></details>';
   }).join('');
+  var models = groups.reduce(function(n, g){ return n + g.items.length; }, 0);
+  el('b-count').textContent = SR('count').replace('{b}', groups.length).replace('{m}', models);
+  el('b-search').placeholder = SR('ph');
+  el('b-none').textContent = SR('none');
+  applyBikeSearch();
   el('cta-text').innerHTML = esc(T('cta')).replace('{a}', '<a href="mailto:info@selfcoder.de">info@selfcoder.de</a>');
   el('f-back').textContent = T('back');
   el('f-asof').textContent = T('asof');
