@@ -255,7 +255,7 @@ function modeStatsHtml() {
   if (!list.length) return head + `<p class="explain">${esc(t('ride.noModes'))}</p>`;
   const max = Math.max(...list.map((m) => m.distance));
   return head + `<div class="group noico">${list.map((m) => `<div class="row static" style="flex-direction:column;align-items:stretch;gap:5px">
-    <span style="display:flex;justify-content:space-between"><span class="t">${esc(m.name)}</span><span class="kvv" style="color:var(--self-text);font-weight:600">${esc(km(m.distance, 1))}${m.energy ? ` · ${esc(fmtNum(m.energy))} Wh` : ''}</span></span>
+    <span style="display:flex;justify-content:space-between"><span class="t">${esc(m.name)}</span><span class="kvv" style="color:var(--self-text);font-weight:600">${esc(km(m.distance, 1))}${m.energy ? ` · ${esc(fmtNum(m.energy))} Wh` : ''}${m.energy && m.distance >= 100 ? ` · ${esc(fmtNum(m.energy / (m.distance / 1000), 1))} Wh/km` : ''}</span></span>
     <span style="height:6px;border-radius:6px;background:var(--self-bg-3,#1c2333);overflow:hidden"><span style="display:block;height:100%;width:${(m.distance / max * 100).toFixed(1)}%;background:var(--self-teal)"></span></span></div>`).join('')}</div>
     <p class="explain">${esc(t('ride.modesFoot'))}</p>`;
 }
