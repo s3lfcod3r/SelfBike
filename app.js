@@ -17,7 +17,7 @@ import { withProductName } from './lib/product-names.js';
 import { VERSION, CHANGELOG_URL } from './lib/version.js';
 import { checkForUpdate } from './lib/version-check.js';
 import { loadOwnTexts } from './lib/own-fault-texts.js';
-import { buildReportHtml } from './lib/report.js';
+import { buildUnifiedReportHtml } from './lib/report.js';
 import { addSnapshot, snapshotFromRows, historyFor } from './lib/history.js';
 import { LANGS, t, setLang, detectLang, applyStatic, fmtNum, fmtDate, fmtDateTime, lang } from './lib/i18n.js';
 
@@ -1466,7 +1466,8 @@ let smartTheme = 'dark';
 let smartReport = null;
 function renderSmartReport() {
   const ov = $('reportOverlay'); if (!ov || !smartReport) return;
-  const html = buildReportHtml(smartReport.rows, { maskIds: false, name: smartReport.name, faults, theme: smartTheme }).replace(/<script[\s\S]*?<\/script>/gi, '');
+  // Einheitlicher Bericht (gleiche Vorlage wie BES2, lib/report-unified.js); Seriennummern/IDs erscheinen dort nie.
+  const html = buildUnifiedReportHtml(smartReport.rows, { name: smartReport.name, faults, theme: smartTheme }).replace(/<script[\s\S]*?<\/script>/gi, '');
   const f = $('rFrame'); if (f.dataset.url) URL.revokeObjectURL(f.dataset.url);
   const url = URL.createObjectURL(new Blob([html], { type: 'text/html' })); f.dataset.url = url; f.src = url;
   const b = $('rTheme'); if (b) b.textContent = smartTheme === 'dark' ? '☀ Hell' : '🌙 Dunkel';
