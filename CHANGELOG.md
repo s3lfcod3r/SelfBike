@@ -5,6 +5,18 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.26 · November 2026
+- 🇬🇧 Compatibility list: new motor BDU3360 (Performance Line, Smart System) from a community report, read with the Android app.
+- 🇩🇪 Kompatibilitätsliste: neuer Motor BDU3360 (Performance Line, Smart System) aus einem Community-Protokoll, ausgelesen mit der Android-App.
+
+---
+
+## 1.10.25 · November 2026
+- 🇬🇧 Android app guide: the "Download APK" button now has dark, easy-to-read text instead of teal on teal.
+- 🇩🇪 Anleitung zur Android-App: Der Knopf „APK herunterladen“ hat jetzt dunkle, gut lesbare Schrift statt Türkis auf Türkis.
+
+---
+
 ## 1.10.24 · November 2026
 - 🇬🇧 Start page: new "i" button next to "APK" with a guide to the Android app – installing, the OTG adapter and cables you need (example links, no affiliate links), connecting, and a call for BES2 testers.
 - 🇩🇪 Startseite: Neuer Knopf „i“ neben „APK“ mit einer Anleitung zur Android-App – Installieren, welcher OTG-Adapter und welches Kabel nötig sind (Beispiel-Links, keine Affiliate-Links), Verbinden und ein Aufruf an BES2-Tester.

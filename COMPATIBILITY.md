@@ -4,7 +4,7 @@
 
 🇬🇧 This list shows what **SelfBike** has already read out successfully – based on real read-out reports from the community. It grows with every report sent in. Yours missing? Send it to **info@selfcoder.de**.
 
-> Stand / As of: 22.11.2026 · Keine Seriennummern, keine persönlichen Daten. / No serial numbers, no personal data.
+> Stand / As of: 23.11.2026 · Keine Seriennummern, keine persönlichen Daten. / No serial numbers, no personal data.
 
 ---
 
@@ -51,6 +51,7 @@
 - BDU3741 (Performance Line CX / Cargo Line)
 - BDU3840 (Performance Line CX, Gen5)
 - BDU3143 (Performance Line SX)
+- BDU3360 (Performance Line)
 
 **Akkus / Batteries**
 - PowerPack 800 (BBP3580)
