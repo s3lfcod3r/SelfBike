@@ -9,18 +9,18 @@ const $ = (id) => document.getElementById(id);
 
 // Karten-Texte (nur hier, nicht in der App-i18n)
 const S = {
-  de:{title:'Welches System hast du?',intro:'Wähle dein Bosch-System. Nicht sicher? Schau in die Demo – da siehst du alles ohne Rad.',open:'Öffnen',demo:'Demo ansehen',support:'Unterstützen',disp:'Displays',year:'Baujahr',since:'ab',pcOnly:'Nur am PC / Laptop',pcPhone:'Am PC & am Handy',preSmart:'vor Smart System',compat:'Getestete Räder'},
-  en:{title:'Which system do you have?',intro:"Pick your Bosch system. Not sure? Open the demo – you'll see everything without a bike.",open:'Open',demo:'View demo',support:'Support',disp:'Displays',year:'Model year',since:'since',pcOnly:'PC / laptop only',pcPhone:'On PC & phone',preSmart:'before Smart System',compat:'Tested bikes'},
-  fr:{title:'Quel système as-tu ?',intro:'Choisis ton système Bosch. Pas sûr ? Ouvre la démo – tu vois tout sans vélo.',open:'Ouvrir',demo:'Voir la démo',support:'Soutenir',disp:'Écrans',year:'Année',since:'depuis',pcOnly:'PC / portable uniquement',pcPhone:'Sur PC & téléphone',preSmart:'avant Smart System',compat:'Vélos testés'},
-  it:{title:'Che sistema hai?',intro:'Scegli il tuo sistema Bosch. Non sei sicuro? Apri la demo – vedi tutto senza bici.',open:'Apri',demo:'Guarda la demo',support:'Sostieni',disp:'Display',year:'Anno',since:'dal',pcOnly:'Solo su PC / laptop',pcPhone:'Su PC e telefono',preSmart:'prima di Smart System',compat:'Bici testate'},
-  es:{title:'¿Qué sistema tienes?',intro:'Elige tu sistema Bosch. ¿No estás seguro? Abre la demo: lo ves todo sin bici.',open:'Abrir',demo:'Ver demo',support:'Apoyar',disp:'Pantallas',year:'Año',since:'desde',pcOnly:'Solo en PC / portátil',pcPhone:'En PC y móvil',preSmart:'antes de Smart System',compat:'Bicis probadas'},
-  pt:{title:'Que sistema tens?',intro:'Escolhe o teu sistema Bosch. Em dúvida? Abre a demo – vês tudo sem bicicleta.',open:'Abrir',demo:'Ver demo',support:'Apoiar',disp:'Ecrãs',year:'Ano',since:'desde',pcOnly:'Só em PC / portátil',pcPhone:'Em PC e telemóvel',preSmart:'antes do Smart System',compat:'Bicicletas testadas'},
-  nl:{title:'Welk systeem heb je?',intro:'Kies je Bosch-systeem. Niet zeker? Open de demo – je ziet alles zonder fiets.',open:'Openen',demo:'Demo bekijken',support:'Steunen',disp:'Displays',year:'Bouwjaar',since:'vanaf',pcOnly:'Alleen op pc / laptop',pcPhone:'Op pc & telefoon',preSmart:'vóór Smart System',compat:'Geteste fietsen'},
-  pl:{title:'Jaki masz system?',intro:'Wybierz swój system Bosch. Nie wiesz? Otwórz demo – zobaczysz wszystko bez roweru.',open:'Otwórz',demo:'Zobacz demo',support:'Wesprzyj',disp:'Wyświetlacze',year:'Rocznik',since:'od',pcOnly:'Tylko na PC / laptopie',pcPhone:'Na PC i telefonie',preSmart:'przed Smart System',compat:'Przetestowane rowery'},
-  cs:{title:'Jaký máš systém?',intro:'Vyber svůj systém Bosch. Nejste si jistí? Otevři demo – uvidíš vše bez kola.',open:'Otevřít',demo:'Zobrazit demo',support:'Podpořit',disp:'Displeje',year:'Rok',since:'od',pcOnly:'Jen na PC / notebooku',pcPhone:'Na PC i telefonu',preSmart:'před Smart System',compat:'Otestovaná kola'},
-  da:{title:'Hvilket system har du?',intro:'Vælg dit Bosch-system. Usikker? Åbn demoen – du ser alt uden cykel.',open:'Åbn',demo:'Se demo',support:'Støt',disp:'Display',year:'Årgang',since:'fra',pcOnly:'Kun på pc / laptop',pcPhone:'På pc & telefon',preSmart:'før Smart System',compat:'Testede cykler'},
-  sv:{title:'Vilket system har du?',intro:'Välj ditt Bosch-system. Osäker? Öppna demon – du ser allt utan cykel.',open:'Öppna',demo:'Visa demo',support:'Stöd',disp:'Skärmar',year:'Årsmodell',since:'från',pcOnly:'Endast på dator / laptop',pcPhone:'På dator & telefon',preSmart:'före Smart System',compat:'Testade cyklar'},
-  fi:{title:'Mikä järjestelmä sinulla on?',intro:'Valitse Bosch-järjestelmäsi. Etkö ole varma? Avaa demo – näet kaiken ilman pyörää.',open:'Avaa',demo:'Katso demo',support:'Tue',disp:'Näytöt',year:'Vuosimalli',since:'alk.',pcOnly:'Vain tietokoneella / läppärillä',pcPhone:'Tietokoneella ja puhelimella',preSmart:'ennen Smart Systemiä',compat:'Testatut pyörät'}
+  de:{title:'Welches System hast du?',intro:'Wähle dein Bosch-System. Nicht sicher? Schau in die Demo – da siehst du alles ohne Rad.',open:'Öffnen',demo:'Demo ansehen',support:'Unterstützen',disp:'Displays',year:'Baujahr',since:'ab',pcOnly:'PC/Laptop (Chrome/Edge) oder Android-App',pcPhone:'Am PC & am Handy',preSmart:'vor Smart System',compat:'Getestete Räder'},
+  en:{title:'Which system do you have?',intro:"Pick your Bosch system. Not sure? Open the demo – you'll see everything without a bike.",open:'Open',demo:'View demo',support:'Support',disp:'Displays',year:'Model year',since:'since',pcOnly:'PC/laptop (Chrome/Edge) or Android app',pcPhone:'On PC & phone',preSmart:'before Smart System',compat:'Tested bikes'},
+  fr:{title:'Quel système as-tu ?',intro:'Choisis ton système Bosch. Pas sûr ? Ouvre la démo – tu vois tout sans vélo.',open:'Ouvrir',demo:'Voir la démo',support:'Soutenir',disp:'Écrans',year:'Année',since:'depuis',pcOnly:'PC/portable (Chrome/Edge) ou appli Android',pcPhone:'Sur PC & téléphone',preSmart:'avant Smart System',compat:'Vélos testés'},
+  it:{title:'Che sistema hai?',intro:'Scegli il tuo sistema Bosch. Non sei sicuro? Apri la demo – vedi tutto senza bici.',open:'Apri',demo:'Guarda la demo',support:'Sostieni',disp:'Display',year:'Anno',since:'dal',pcOnly:'PC/laptop (Chrome/Edge) o app Android',pcPhone:'Su PC e telefono',preSmart:'prima di Smart System',compat:'Bici testate'},
+  es:{title:'¿Qué sistema tienes?',intro:'Elige tu sistema Bosch. ¿No estás seguro? Abre la demo: lo ves todo sin bici.',open:'Abrir',demo:'Ver demo',support:'Apoyar',disp:'Pantallas',year:'Año',since:'desde',pcOnly:'PC/portátil (Chrome/Edge) o app de Android',pcPhone:'En PC y móvil',preSmart:'antes de Smart System',compat:'Bicis probadas'},
+  pt:{title:'Que sistema tens?',intro:'Escolhe o teu sistema Bosch. Em dúvida? Abre a demo – vês tudo sem bicicleta.',open:'Abrir',demo:'Ver demo',support:'Apoiar',disp:'Ecrãs',year:'Ano',since:'desde',pcOnly:'PC/portátil (Chrome/Edge) ou app Android',pcPhone:'Em PC e telemóvel',preSmart:'antes do Smart System',compat:'Bicicletas testadas'},
+  nl:{title:'Welk systeem heb je?',intro:'Kies je Bosch-systeem. Niet zeker? Open de demo – je ziet alles zonder fiets.',open:'Openen',demo:'Demo bekijken',support:'Steunen',disp:'Displays',year:'Bouwjaar',since:'vanaf',pcOnly:'Pc/laptop (Chrome/Edge) of Android-app',pcPhone:'Op pc & telefoon',preSmart:'vóór Smart System',compat:'Geteste fietsen'},
+  pl:{title:'Jaki masz system?',intro:'Wybierz swój system Bosch. Nie wiesz? Otwórz demo – zobaczysz wszystko bez roweru.',open:'Otwórz',demo:'Zobacz demo',support:'Wesprzyj',disp:'Wyświetlacze',year:'Rocznik',since:'od',pcOnly:'PC/laptop (Chrome/Edge) lub aplikacja na Androida',pcPhone:'Na PC i telefonie',preSmart:'przed Smart System',compat:'Przetestowane rowery'},
+  cs:{title:'Jaký máš systém?',intro:'Vyber svůj systém Bosch. Nejste si jistí? Otevři demo – uvidíš vše bez kola.',open:'Otevřít',demo:'Zobrazit demo',support:'Podpořit',disp:'Displeje',year:'Rok',since:'od',pcOnly:'PC/notebook (Chrome/Edge) nebo aplikace pro Android',pcPhone:'Na PC i telefonu',preSmart:'před Smart System',compat:'Otestovaná kola'},
+  da:{title:'Hvilket system har du?',intro:'Vælg dit Bosch-system. Usikker? Åbn demoen – du ser alt uden cykel.',open:'Åbn',demo:'Se demo',support:'Støt',disp:'Display',year:'Årgang',since:'fra',pcOnly:'Pc/laptop (Chrome/Edge) eller Android-app',pcPhone:'På pc & telefon',preSmart:'før Smart System',compat:'Testede cykler'},
+  sv:{title:'Vilket system har du?',intro:'Välj ditt Bosch-system. Osäker? Öppna demon – du ser allt utan cykel.',open:'Öppna',demo:'Visa demo',support:'Stöd',disp:'Skärmar',year:'Årsmodell',since:'från',pcOnly:'Dator/laptop (Chrome/Edge) eller Android-app',pcPhone:'På dator & telefon',preSmart:'före Smart System',compat:'Testade cyklar'},
+  fi:{title:'Mikä järjestelmä sinulla on?',intro:'Valitse Bosch-järjestelmäsi. Etkö ole varma? Avaa demo – näet kaiken ilman pyörää.',open:'Avaa',demo:'Katso demo',support:'Tue',disp:'Näytöt',year:'Vuosimalli',since:'alk.',pcOnly:'Tietokone/läppäri (Chrome/Edge) tai Android-sovellus',pcPhone:'Tietokoneella ja puhelimella',preSmart:'ennen Smart Systemiä',compat:'Testatut pyörät'}
 };
 
 // Kopfzeile über der System-Auswahl: worum es bei SelfBike geht (Wartung, kein Tuning).
@@ -57,7 +57,6 @@ const APKI = {
     otg:'OTG-Adapter USB-C auf USB-A (für beide Systeme)',b2:'Kabel USB-A auf Micro-USB für BES2 (Kiox, Nyon, Intuvia)',b3:'Kabel USB-A auf USB-C für das Smart System (BES3)',
     noaff:'Keine Affiliate-Links – ich verdiene daran nichts. Wer so etwas schon hat, kann es einfach nehmen.',
     s3t:'3. Verbinden',s3:'Rad einschalten, Handy → OTG-Adapter → Kabel → Display bzw. Bedieneinheit. App öffnen, dein System wählen und „Verbinden“ tippen. Android fragt einmal, ob die App auf das USB-Gerät zugreifen darf.',
-    nt:'Neu: BES2 am Handy – bitte testen',np:'Damit BES2 am Handy funktioniert, bringt die App die dafür nötige USB-Schnittstelle (WebHID) selbst mit – Chrome auf dem Handy kann das meist noch nicht. Ich habe gerade kein BES2-Rad zum Testen. Wenn du eins hast: Probier es bitte aus und schreib mir, ob die Verbindung klappt – am besten mit Handy-Modell, Display und dem Protokoll an',
     btn:'APK herunterladen'},
   en:{info:'Android app guide',t:'SelfBike for Android',
     intro:'The app shows the same website as the browser and also brings the USB connection for both systems – including older bikes with BES2 (Kiox, Nyon, Intuvia). New SelfBike versions arrive automatically; an internet connection is needed.',
@@ -66,7 +65,6 @@ const APKI = {
     otg:'OTG adapter USB-C to USB-A (for both systems)',b2:'Cable USB-A to Micro-USB for BES2 (Kiox, Nyon, Intuvia)',b3:'Cable USB-A to USB-C for the Smart System (BES3)',
     noaff:'No affiliate links – I earn nothing from them. If you already have these, just use them.',
     s3t:'3. Connect',s3:'Turn on the bike, phone → OTG adapter → cable → display or control unit. Open the app, pick your system and tap “Connect”. Android asks once whether the app may access the USB device.',
-    nt:'New: BES2 on the phone – please test',np:'To make BES2 work on the phone, the app brings the required USB interface (WebHID) itself – Chrome on phones mostly cannot do this yet. I have no BES2 bike to test with right now. If you have one: please try it and tell me whether it connects – ideally with phone model, display and the log, to',
     btn:'Download APK'},
   fr:{info:'Guide de l’appli Android',t:'SelfBike pour Android',
     intro:'L’appli affiche le même site que le navigateur et apporte en plus la connexion USB pour les deux systèmes – y compris les vélos plus anciens en BES2 (Kiox, Nyon, Intuvia). Les nouvelles versions de SelfBike arrivent automatiquement ; une connexion Internet est nécessaire.',
@@ -75,7 +73,6 @@ const APKI = {
     otg:'Adaptateur OTG USB-C vers USB-A (pour les deux systèmes)',b2:'Câble USB-A vers Micro-USB pour BES2 (Kiox, Nyon, Intuvia)',b3:'Câble USB-A vers USB-C pour le Smart System (BES3)',
     noaff:'Pas de liens d’affiliation – je ne gagne rien. Si tu as déjà ce matériel, utilise-le simplement.',
     s3t:'3. Connecter',s3:'Allume le vélo, téléphone → adaptateur OTG → câble → écran ou unité de commande. Ouvre l’appli, choisis ton système et touche « Connecter ». Android demande une fois l’accès à l’appareil USB.',
-    nt:'Nouveau : BES2 sur téléphone – merci de tester',np:'Pour que BES2 fonctionne sur téléphone, l’appli apporte elle-même l’interface USB nécessaire (WebHID) – Chrome sur mobile ne le sait pas encore faire la plupart du temps. Je n’ai pas de vélo BES2 pour tester en ce moment. Si tu en as un : essaie et dis-moi si la connexion fonctionne – idéalement avec le modèle de téléphone, l’écran et le journal, à',
     btn:'Télécharger l’APK'},
   it:{info:'Guida all’app Android',t:'SelfBike per Android',
     intro:'L’app mostra lo stesso sito del browser e in più porta la connessione USB per entrambi i sistemi – anche per le bici più vecchie con BES2 (Kiox, Nyon, Intuvia). Le nuove versioni di SelfBike arrivano automaticamente; serve una connessione Internet.',
@@ -84,7 +81,6 @@ const APKI = {
     otg:'Adattatore OTG USB-C su USB-A (per entrambi i sistemi)',b2:'Cavo USB-A su Micro-USB per BES2 (Kiox, Nyon, Intuvia)',b3:'Cavo USB-A su USB-C per lo Smart System (BES3)',
     noaff:'Nessun link di affiliazione – non ci guadagno nulla. Se hai già questi pezzi, usali pure.',
     s3t:'3. Collegare',s3:'Accendi la bici, telefono → adattatore OTG → cavo → display o unità di comando. Apri l’app, scegli il tuo sistema e tocca «Connetti». Android chiede una volta l’accesso al dispositivo USB.',
-    nt:'Novità: BES2 sul telefono – per favore prova',np:'Perché BES2 funzioni sul telefono, l’app porta con sé l’interfaccia USB necessaria (WebHID) – Chrome sul telefono di solito non la supporta ancora. Al momento non ho una bici BES2 per i test. Se ne hai una: provala e scrivimi se la connessione funziona – meglio con modello di telefono, display e protocollo, a',
     btn:'Scarica l’APK'},
   es:{info:'Guía de la app de Android',t:'SelfBike para Android',
     intro:'La app muestra la misma web que el navegador y además trae la conexión USB para ambos sistemas – también para bicis más antiguas con BES2 (Kiox, Nyon, Intuvia). Las nuevas versiones de SelfBike llegan automáticamente; hace falta conexión a Internet.',
@@ -93,7 +89,6 @@ const APKI = {
     otg:'Adaptador OTG USB-C a USB-A (para ambos sistemas)',b2:'Cable USB-A a Micro-USB para BES2 (Kiox, Nyon, Intuvia)',b3:'Cable USB-A a USB-C para el Smart System (BES3)',
     noaff:'Sin enlaces de afiliado – no gano nada con ellos. Si ya tienes esto, úsalo sin más.',
     s3t:'3. Conectar',s3:'Enciende la bici, móvil → adaptador OTG → cable → pantalla o unidad de mando. Abre la app, elige tu sistema y toca «Conectar». Android pregunta una vez si la app puede acceder al dispositivo USB.',
-    nt:'Novedad: BES2 en el móvil – por favor, prueba',np:'Para que BES2 funcione en el móvil, la app trae ella misma la interfaz USB necesaria (WebHID) – Chrome en el móvil normalmente aún no puede. Ahora mismo no tengo una bici BES2 para probar. Si tienes una: pruébala y dime si conecta – mejor con modelo de móvil, pantalla y el registro, a',
     btn:'Descargar APK'},
   pt:{info:'Guia da app Android',t:'SelfBike para Android',
     intro:'A app mostra o mesmo site do navegador e traz ainda a ligação USB para ambos os sistemas – também para bicicletas mais antigas com BES2 (Kiox, Nyon, Intuvia). As novas versões do SelfBike chegam automaticamente; é necessária ligação à Internet.',
@@ -102,7 +97,6 @@ const APKI = {
     otg:'Adaptador OTG USB-C para USB-A (para ambos os sistemas)',b2:'Cabo USB-A para Micro-USB para BES2 (Kiox, Nyon, Intuvia)',b3:'Cabo USB-A para USB-C para o Smart System (BES3)',
     noaff:'Sem links de afiliado – não ganho nada com isto. Se já tens este material, usa-o.',
     s3t:'3. Ligar',s3:'Liga a bicicleta, telemóvel → adaptador OTG → cabo → ecrã ou unidade de comando. Abre a app, escolhe o teu sistema e toca em «Ligar». O Android pergunta uma vez se a app pode aceder ao dispositivo USB.',
-    nt:'Novo: BES2 no telemóvel – por favor testa',np:'Para o BES2 funcionar no telemóvel, a app traz ela própria a interface USB necessária (WebHID) – o Chrome no telemóvel ainda não a suporta na maioria dos casos. Neste momento não tenho uma bicicleta BES2 para testar. Se tens uma: experimenta e diz-me se a ligação funciona – de preferência com modelo do telemóvel, ecrã e o registo, para',
     btn:'Transferir APK'},
   nl:{info:'Handleiding Android-app',t:'SelfBike voor Android',
     intro:'De app toont dezelfde website als de browser en brengt daarnaast de USB-verbinding voor beide systemen mee – ook voor oudere fietsen met BES2 (Kiox, Nyon, Intuvia). Nieuwe SelfBike-versies komen automatisch; een internetverbinding is nodig.',
@@ -111,7 +105,6 @@ const APKI = {
     otg:'OTG-adapter USB-C naar USB-A (voor beide systemen)',b2:'Kabel USB-A naar Micro-USB voor BES2 (Kiox, Nyon, Intuvia)',b3:'Kabel USB-A naar USB-C voor het Smart System (BES3)',
     noaff:'Geen affiliate-links – ik verdien er niets aan. Heb je dit al, gebruik het dan gewoon.',
     s3t:'3. Verbinden',s3:'Fiets aanzetten, telefoon → OTG-adapter → kabel → display of bedieningseenheid. App openen, je systeem kiezen en op „Verbinden” tikken. Android vraagt één keer of de app het USB-apparaat mag gebruiken.',
-    nt:'Nieuw: BES2 op de telefoon – graag testen',np:'Om BES2 op de telefoon te laten werken, brengt de app de benodigde USB-interface (WebHID) zelf mee – Chrome op de telefoon kan dat meestal nog niet. Ik heb op dit moment geen BES2-fiets om te testen. Heb jij er een: probeer het en laat me weten of de verbinding lukt – het liefst met telefoonmodel, display en het logboek, naar',
     btn:'APK downloaden'},
   pl:{info:'Instrukcja aplikacji na Androida',t:'SelfBike na Androida',
     intro:'Aplikacja pokazuje tę samą stronę co przeglądarka i dodatkowo zapewnia połączenie USB dla obu systemów – także dla starszych rowerów z BES2 (Kiox, Nyon, Intuvia). Nowe wersje SelfBike przychodzą automatycznie; potrzebne jest połączenie z internetem.',
@@ -120,7 +113,6 @@ const APKI = {
     otg:'Adapter OTG USB-C na USB-A (dla obu systemów)',b2:'Kabel USB-A na Micro-USB dla BES2 (Kiox, Nyon, Intuvia)',b3:'Kabel USB-A na USB-C dla Smart System (BES3)',
     noaff:'To nie są linki afiliacyjne – nic na nich nie zarabiam. Jeśli już to masz, po prostu użyj.',
     s3t:'3. Połączenie',s3:'Włącz rower, telefon → adapter OTG → kabel → wyświetlacz lub jednostka sterująca. Otwórz aplikację, wybierz system i stuknij „Połącz”. Android raz zapyta, czy aplikacja może korzystać z urządzenia USB.',
-    nt:'Nowość: BES2 na telefonie – prośba o testy',np:'Aby BES2 działał na telefonie, aplikacja sama zapewnia potrzebny interfejs USB (WebHID) – Chrome na telefonie zwykle jeszcze tego nie potrafi. Nie mam teraz roweru BES2 do testów. Jeśli masz: wypróbuj i napisz, czy połączenie działa – najlepiej z modelem telefonu, wyświetlaczem i protokołem, na adres',
     btn:'Pobierz APK'},
   cs:{info:'Návod k aplikaci pro Android',t:'SelfBike pro Android',
     intro:'Aplikace zobrazuje stejný web jako prohlížeč a navíc přináší USB připojení pro oba systémy – i pro starší kola s BES2 (Kiox, Nyon, Intuvia). Nové verze SelfBike přicházejí automaticky; je potřeba připojení k internetu.',
@@ -129,7 +121,6 @@ const APKI = {
     otg:'OTG adaptér USB-C na USB-A (pro oba systémy)',b2:'Kabel USB-A na Micro-USB pro BES2 (Kiox, Nyon, Intuvia)',b3:'Kabel USB-A na USB-C pro Smart System (BES3)',
     noaff:'Žádné affiliate odkazy – nic na tom nevydělávám. Kdo to už má, použije prostě své.',
     s3t:'3. Připojení',s3:'Zapni kolo, telefon → OTG adaptér → kabel → displej nebo ovládací jednotka. Otevři aplikaci, vyber svůj systém a klepni na „Připojit“. Android se jednou zeptá, zda aplikace smí používat USB zařízení.',
-    nt:'Novinka: BES2 na telefonu – prosím otestuj',np:'Aby BES2 fungoval na telefonu, přináší aplikace potřebné USB rozhraní (WebHID) sama – Chrome v telefonu to většinou ještě neumí. Momentálně nemám kolo s BES2 na testování. Pokud ho máš: vyzkoušej to a napiš mi, zda se připojení podaří – nejlépe s modelem telefonu, displejem a protokolem, na',
     btn:'Stáhnout APK'},
   da:{info:'Vejledning til Android-appen',t:'SelfBike til Android',
     intro:'Appen viser den samme hjemmeside som browseren og har desuden USB-forbindelsen til begge systemer med – også til ældre cykler med BES2 (Kiox, Nyon, Intuvia). Nye SelfBike-versioner kommer automatisk; der skal være internetforbindelse.',
@@ -138,7 +129,6 @@ const APKI = {
     otg:'OTG-adapter USB-C til USB-A (til begge systemer)',b2:'Kabel USB-A til Micro-USB til BES2 (Kiox, Nyon, Intuvia)',b3:'Kabel USB-A til USB-C til Smart System (BES3)',
     noaff:'Ingen affiliate-links – jeg tjener ikke noget på dem. Har du det allerede, så brug bare det.',
     s3t:'3. Forbind',s3:'Tænd cyklen, telefon → OTG-adapter → kabel → display eller betjeningsenhed. Åbn appen, vælg dit system og tryk „Forbind“. Android spørger én gang, om appen må bruge USB-enheden.',
-    nt:'Nyt: BES2 på telefonen – test gerne',np:'For at BES2 virker på telefonen, har appen selv den nødvendige USB-grænseflade (WebHID) med – Chrome på telefonen kan det som regel ikke endnu. Jeg har ingen BES2-cykel at teste med lige nu. Har du en: prøv det og skriv, om forbindelsen virker – helst med telefonmodel, display og loggen, til',
     btn:'Download APK'},
   sv:{info:'Guide till Android-appen',t:'SelfBike för Android',
     intro:'Appen visar samma webbplats som webbläsaren och har dessutom USB-anslutningen för båda systemen – även för äldre cyklar med BES2 (Kiox, Nyon, Intuvia). Nya SelfBike-versioner kommer automatiskt; en internetanslutning behövs.',
@@ -147,7 +137,6 @@ const APKI = {
     otg:'OTG-adapter USB-C till USB-A (för båda systemen)',b2:'Kabel USB-A till Micro-USB för BES2 (Kiox, Nyon, Intuvia)',b3:'Kabel USB-A till USB-C för Smart System (BES3)',
     noaff:'Inga affiliatelänkar – jag tjänar inget på dem. Har du redan sådant, använd det.',
     s3t:'3. Anslut',s3:'Slå på cykeln, telefon → OTG-adapter → kabel → display eller styrenhet. Öppna appen, välj ditt system och tryck på ”Anslut”. Android frågar en gång om appen får använda USB-enheten.',
-    nt:'Nytt: BES2 i telefonen – testa gärna',np:'För att BES2 ska fungera i telefonen har appen själv med det USB-gränssnitt som behövs (WebHID) – Chrome i telefonen klarar det oftast inte än. Jag har ingen BES2-cykel att testa med just nu. Har du en: prova och skriv om anslutningen fungerar – helst med telefonmodell, display och loggen, till',
     btn:'Ladda ner APK'},
   fi:{info:'Android-sovelluksen ohje',t:'SelfBike Androidille',
     intro:'Sovellus näyttää saman sivuston kuin selain ja tuo lisäksi USB-yhteyden molemmille järjestelmille – myös vanhemmille BES2-pyörille (Kiox, Nyon, Intuvia). Uudet SelfBike-versiot tulevat automaattisesti; internetyhteys tarvitaan.',
@@ -156,7 +145,6 @@ const APKI = {
     otg:'OTG-sovitin USB-C – USB-A (molemmille järjestelmille)',b2:'Kaapeli USB-A – Micro-USB BES2:lle (Kiox, Nyon, Intuvia)',b3:'Kaapeli USB-A – USB-C Smart Systemille (BES3)',
     noaff:'Ei kumppanilinkkejä – en ansaitse niistä mitään. Jos sinulla on nämä jo, käytä niitä.',
     s3t:'3. Yhdistäminen',s3:'Kytke pyörä päälle, puhelin → OTG-sovitin → kaapeli → näyttö tai ohjausyksikkö. Avaa sovellus, valitse järjestelmäsi ja napauta ”Yhdistä”. Android kysyy kerran, saako sovellus käyttää USB-laitetta.',
-    nt:'Uutta: BES2 puhelimessa – testaa, kiitos',np:'Jotta BES2 toimisi puhelimessa, sovellus tuo itse tarvittavan USB-rajapinnan (WebHID) – puhelimen Chrome ei yleensä vielä osaa sitä. Minulla ei ole juuri nyt BES2-pyörää testattavaksi. Jos sinulla on: kokeile ja kerro, toimiiko yhteys – mieluiten puhelinmallin, näytön ja lokin kanssa, osoitteeseen',
     btn:'Lataa APK'},
 };
 const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -169,7 +157,6 @@ function renderApkInfo(code){
     `<h4>${escH(x.s1t)}</h4><p>${escH(x.s1)}</p>` +
     `<h4>${escH(x.s2t)}</h4><p>${escH(x.s2)}</p><ul>${li(SHOP.otg, x.otg)}${li(SHOP.bes2, x.b2)}${li(SHOP.bes3, x.b3)}</ul><p class="hint">${escH(x.noaff)}</p>` +
     `<h4>${escH(x.s3t)}</h4><p>${escH(x.s3)}</p>` +
-    `<div class="new"><h4>${escH(x.nt)}</h4><p>${escH(x.np)} <a href="mailto:info@selfcoder.de?subject=SelfBike%20App%20BES2%20Test">info@selfcoder.de</a>.</p></div>` +
     `<a class="maccept" href="${APK_URL}" rel="noopener">${escH(x.btn)}</a>`;
 }
 function applyApk(code){
@@ -195,7 +182,7 @@ function applyCards(code){
   $('t-bes2f1').textContent = 'Active · Performance · Cargo';
   $('t-bes2f2').textContent = 'Purion · BDU2xx–4xx';
   $('t-bes2f3').textContent = s.year + ' ~2014–2021';
-  $('t-bes2f4').textContent = s.pcOnly + ' (Chrome/Edge)';
+  $('t-bes2f4').textContent = s.pcOnly;
   $('t-ssk').textContent = 'BES3';
   $('t-ssf1').textContent = s.disp + ': Kiox 300 / 500';
   $('t-ssf2').textContent = 'Controller & LED-Remote';
