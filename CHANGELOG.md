@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.30 · November 2026
+- 🇬🇧 BES2 and Smart pages: on narrow phones the page title (e.g. "My e-bike") is no longer cut off – back button shows only the arrow, connection only the dot, smaller logo.
+- 🇩🇪 BES2- und Smart-Seite: Auf schmalen Handys wird der Seitentitel (z. B. „Mein E-Bike“) nicht mehr abgeschnitten – Zurück nur als Pfeil, Verbindung nur als Punkt, kleineres Logo.
+
+---
+
 ## 1.10.29 · November 2026
 - 🇬🇧 BES2 page: the yellow hint now says clearly that BES2 also works on an Android phone with the SelfBike app (APK) via an OTG adapter.
 - 🇩🇪 BES2-Seite: Der gelbe Hinweis sagt jetzt klar, dass BES2 auch am Android-Handy mit der SelfBike-App (APK) über einen OTG-Adapter funktioniert.

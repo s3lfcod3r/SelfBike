@@ -33,6 +33,10 @@
   .hright { display: flex; align-items: center; gap: 8px; flex: none; font-size: 13px; color: var(--self-text-3); }
   .hright .langsel { margin-left: 4px; }
   @media (max-width: 380px) { .hright #connText { display: none; } }
+  /* Schmale Handys: Platz für den Seitentitel – Zurück nur als Pfeil, Verbindung nur als Punkt, kleineres Logo */
+  @media (max-width: 520px) { .backbtn span { display: none; } .backbtn { padding: 6px 8px; } header.big { gap: 8px; }
+    .hlogo { width: 32px; height: 32px; } .hright { gap: 6px; } .hright #connText { display: none; } }
+  @media (max-width: 400px) { .htext h1 { font-size: 19px; } .hlogo { width: 28px; height: 28px; } }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
   .conn.on { color: var(--self-green); } .conn.busy { color: var(--self-yellow); }
   .langsel { margin-left: auto; background: var(--self-bg-2); color: var(--self-text); border: 1px solid var(--self-line-strong);
