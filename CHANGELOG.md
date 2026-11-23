@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.23 · November 2026
+- 🇬🇧 New: SelfBike Android app 1.0 (APK). It shows the same website and brings the USB connection for both systems (Smart System and BES2), plus PDF, saving files and restore. Download button at the top of the start page; most phones need a USB-C OTG adapter. Source in `android/`.
+- 🇩🇪 Neu: SelfBike-Android-App 1.0 (APK). Sie zeigt dieselbe Webseite und bringt die USB-Verbindung für beide Systeme mit (Smart System und BES2), dazu PDF, Dateien speichern und Wiederherstellen. Download-Knopf oben auf der Startseite; die meisten Handys brauchen einen USB-C-OTG-Adapter. Quellcode in `android/`.
+
+---
+
 ## 1.10.22 · November 2026
 - 🇬🇧 Smart report: torque in the riding mode settings is now correct (85 Nm instead of 8 Nm). Usage table now also lists OFF and "Other" like the Bosch report, consumption with two decimals, plus energy for accessories and total energy. Battery card shows voltage, total energy delivered and the battery key number.
 - 🇩🇪 Smart-Bericht: Das Drehmoment in den Fahrmodus-Einstellungen stimmt jetzt (85 Nm statt 8 Nm). Die Nutzungstabelle zeigt wie der Bosch-Bericht auch OFF und „Andere“, den Verbrauch mit zwei Nachkommastellen sowie Energie für Zubehör und Energie gesamt. Die Akku-Karte zeigt Spannung, abgegebene Energie gesamt und die Akku-Schlüsselnummer.

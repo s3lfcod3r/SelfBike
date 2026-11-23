@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Robert Bosch GmbH (eBike): VID 0x108C = 4236 -->
+    <usb-device vendor-id="4236" />
+</resources>

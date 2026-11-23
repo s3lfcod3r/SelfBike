@@ -1,0 +1,210 @@
+package de.selfcoder.selfbike
+
+import android.annotation.SuppressLint
+import android.app.AlertDialog
+import android.content.ActivityNotFoundException
+import android.content.ContentValues
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.print.PrintAttributes
+import android.print.PrintManager
+import android.provider.MediaStore
+import android.util.Base64
+import android.view.WindowManager
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.webkit.JavaScriptReplyProxy
+import androidx.webkit.WebMessageCompat
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
+import org.json.JSONObject
+
+class MainActivity : ComponentActivity() {
+
+    companion object {
+        /** Nur diese Seite bekommt die USB-Brücke. */
+        private val ALLOWED_ORIGINS = setOf("https://bike.selfcoder.de")
+        private const val SITE_HOST = "bike.selfcoder.de"
+    }
+
+    private lateinit var web: WebView
+    private lateinit var bridge: UsbBridge
+    private val main = Handler(Looper.getMainLooper())
+
+    /** Antwortkanal zur Hauptseite (für Ereignisse wie HID-Daten oder „Kabel abgezogen"). */
+    private var mainProxy: JavaScriptReplyProxy? = null
+
+    private var printView: WebView? = null
+    private var fileCallback: ValueCallback<Array<Uri>>? = null
+    private var pendingSave: Pair<ByteArray, () -> Unit>? = null
+
+    private val pickFile = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        fileCallback?.onReceiveValue(if (uri != null) arrayOf(uri) else null)
+        fileCallback = null
+    }
+
+    // Android 8–9: Speicherort wählen lassen (dort gibt es den Downloads-Weg ohne Zusatzrecht nicht)
+    private val createDoc = registerForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
+        val p = pendingSave; pendingSave = null
+        if (uri != null && p != null) {
+            try { contentResolver.openOutputStream(uri)?.use { it.write(p.first) }; toast("Gespeichert") } catch (e: Exception) { toast("Speichern fehlgeschlagen") }
+        }
+        p?.second?.invoke()
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Während Auslesen/Einstellen soll das Handy nicht in den Ruhezustand gehen
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+
+        web = WebView(this)
+        setContentView(web)
+        web.setBackgroundColor(0xFF080C11.toInt())
+
+        web.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            databaseEnabled = true
+            allowFileAccess = false
+            allowContentAccess = true
+            mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            mediaPlaybackRequiresUserGesture = true
+            userAgentString = "$userAgentString SelfBikeApp/${BuildConfig.VERSION_NAME}"
+        }
+
+        bridge = UsbBridge(this) { json -> main.post { mainProxy?.postMessage(json) } }
+        bridge.start()
+
+        if (!installBridge()) {
+            AlertDialog.Builder(this)
+                .setTitle("WebView zu alt")
+                .setMessage("Bitte „Android System WebView“ und Chrome im Play Store aktualisieren. Ohne Update kann die App nicht per USB mit dem Rad sprechen.")
+                .setPositiveButton("OK", null)
+                .show()
+        }
+
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
+                val u = req.url
+                if ((u.scheme == "https" || u.scheme == "http") && u.host == SITE_HOST) return false
+                if (u.scheme == "blob" || u.scheme == "data" || u.scheme == "about") return false
+                openExternal(u)
+                return true
+            }
+        }
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(view: WebView, cb: ValueCallback<Array<Uri>>, params: FileChooserParams): Boolean {
+                fileCallback?.onReceiveValue(null)
+                fileCallback = cb
+                val type = params.acceptTypes?.firstOrNull { it.contains("/") } ?: "*/*"
+                try { pickFile.launch(type) } catch (_: Exception) { fileCallback = null; return false }
+                return true
+            }
+        }
+        web.setDownloadListener { url, _, _, _, _ -> if (url.startsWith("http")) openExternal(Uri.parse(url)) }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() { if (web.canGoBack()) web.goBack() else finish() }
+        })
+
+        if (savedInstanceState != null) web.restoreState(savedInstanceState) else web.loadUrl(BuildConfig.START_URL)
+    }
+
+    /** Spielt sb-bridge.js vor jedem Seitenstart ein und öffnet den Nachrichtenkanal – nur für die eigene Seite. */
+    private fun installBridge(): Boolean {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return false
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return false
+        WebViewCompat.addWebMessageListener(web, "SBNative", ALLOWED_ORIGINS) { _, message: WebMessageCompat, _, isMainFrame, reply ->
+            if (isMainFrame) mainProxy = reply
+            val text = message.data ?: return@addWebMessageListener
+            val msg = try { JSONObject(text) } catch (_: Exception) { return@addWebMessageListener }
+            when (msg.optString("op")) {
+                "print" -> { printHtml(msg.optString("html"), msg.optString("name", "SelfBike")); reply.postMessage(ok(msg)) }
+                "save" -> saveFile(msg.optString("name"), msg.optString("mime"), msg.optString("data")) { reply.postMessage(ok(msg)) }
+                else -> bridge.handle(msg) { r -> reply.postMessage(r) }
+            }
+        }
+        val js = assets.open("sb-bridge.js").bufferedReader().use { it.readText() }
+        WebViewCompat.addDocumentStartJavaScript(web, js, ALLOWED_ORIGINS)
+        return true
+    }
+
+    private fun ok(msg: JSONObject) = JSONObject().put("id", msg.optInt("id")).put("ok", true).put("result", JSONObject.NULL).toString()
+
+    // ---------------- PDF / Drucken ----------------
+    private fun printHtml(html: String, name: String) {
+        val wv = WebView(this)
+        wv.settings.javaScriptEnabled = false
+        wv.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String?) {
+                // kurz warten, bis Schriften/Bilder gezeichnet sind (sonst leere Seiten)
+                main.postDelayed({
+                    val pm = getSystemService(Context.PRINT_SERVICE) as PrintManager
+                    val job = name.ifBlank { "SelfBike" }
+                    pm.print(job, view.createPrintDocumentAdapter(job),
+                        PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).build())
+                    printView = null
+                }, 500)
+            }
+        }
+        printView = wv // Referenz halten, bis der Druckauftrag steht
+        wv.loadDataWithBaseURL(BuildConfig.START_URL, html, "text/html", "utf-8", null)
+    }
+
+    // ---------------- Dateien speichern ----------------
+    private fun saveFile(rawName: String, mime: String, data: String, done: () -> Unit) {
+        val bytes = try { Base64.decode(data, Base64.DEFAULT) } catch (_: Exception) { ByteArray(0) }
+        val name = rawName.replace(Regex("[\\\\/:*?\"<>|]"), "_").ifBlank { "SelfBike-Datei" }
+        val type = mime.ifBlank { "application/octet-stream" }
+        if (Build.VERSION.SDK_INT >= 29) {
+            try {
+                val values = ContentValues().apply {
+                    put(MediaStore.Downloads.DISPLAY_NAME, name)
+                    put(MediaStore.Downloads.MIME_TYPE, type)
+                    put(MediaStore.Downloads.RELATIVE_PATH, "Download/SelfBike")
+                }
+                val uri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                    ?: throw IllegalStateException("kein Speicherplatz")
+                contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+                toast("Gespeichert in Downloads/SelfBike: $name")
+            } catch (e: Exception) {
+                toast("Speichern fehlgeschlagen")
+            }
+            done()
+        } else {
+            pendingSave = bytes to done
+            try { createDoc.launch(name) } catch (_: Exception) { pendingSave = null; done() }
+        }
+    }
+
+    private fun openExternal(u: Uri) {
+        try { startActivity(Intent(Intent.ACTION_VIEW, u)) } catch (_: ActivityNotFoundException) { toast("Kein Programm zum Öffnen gefunden") }
+    }
+
+    private fun toast(t: String) = main.post { Toast.makeText(this, t, Toast.LENGTH_LONG).show() }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        web.saveState(outState)
+    }
+
+    override fun onDestroy() {
+        bridge.stop()
+        web.destroy()
+        super.onDestroy()
+    }
+}

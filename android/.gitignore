@@ -1,0 +1,9 @@
+# Lokale Dateien – nie einchecken
+local.properties
+keystore.properties
+*.jks
+*.keystore
+.gradle/
+build/
+app/build/
+.kotlin/
