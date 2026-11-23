@@ -986,7 +986,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       sys:'bes2', bike:typed||null, created:new Date(), km, motorHours:num('M','016b'),
       manip, speed, wheel, bat, dates, match, theft, faults:{list, unread:readable===0}, service:{km:serviceKm>0?serviceKm:null},
       bikeL:[[T('brandModel'), typed||'—'], [T('built'), dates[0].v?R.ym(dates[0].v):null], gen?[T('motorGen'), gen]:null, [T('assistTo'), speed.assist!=null?nf(speed.assist,speed.assist%1?1:0)+' km/h':null]],
-      bikeR:[[T('wheel'), (wheel.oem&&wheel.user)?nf(wheel.oem)+' / '+nf(wheel.user)+' mm':null, (wheel.oem&&wheel.user&&wheel.user<wheel.oem*0.995)?'warn':''], [T('powerNom'), num('M','014e')!=null?nf(num('M','014e'))+' W':null], [T('walk'), num('M','0125')!=null?(num('M','0125')?T('on'):T('off')):null]],
+      bikeR:[[T('wheel'), (wheel.oem&&wheel.user)?nf(wheel.oem)+' / '+nf(wheel.user)+' mm':null, (wheel.oem&&wheel.user&&wheel.user<wheel.oem*0.995)?'warn':''], [T('powerNom'), num('M','014e')!=null?nf(num('M','014e'))+' W':null], [T('walk'), num('M','0125')!=null?(num('M','0125')?T('on'):T('off')):null], [T('bikeNo'), val('M','0181')]],
       comps:[
         {t:T('cMotor'), code:motorCode, name:gen||'', rows:[[T('software'),pdfVer('M','0103')], [T('hardware'),pdfVer('M','0104')], [T('serial'),val('M','0150')], [T('built'),dates[1].v?R.ym(dates[1].v):null], [T('kmL'),km!=null?nf(km)+' km':null], [T('runtime'),(num('M','016b')!=null&&num('M','016c')!=null)?nf(num('M','016b'))+' / '+nf(num('M','016c'))+' h':null]]},
         {t:T('cBattery'), code:akkuCode, name:bat.nominalWh!=null?nf(bat.nominalWh)+' Wh':'', rows:[[T('software'),pdfVer('A','0103')], [T('serial'),val('A','0150')], [T('built'),dates[2].v?R.ym(dates[2].v):null], [T('cyclesOnOff'),(num('A','0312')!=null&&num('A','0313')!=null)?nf(num('A','0312'),1)+' / '+nf(num('A','0313'),1):(cyc!=null?nf(cyc,1):null)], [T('kmBat'),batM!=null?nf(batM/1000)+' km':null, (match&&match.kind==='km')?(Math.abs(match.battery-match.motor)<=Math.max(5,match.motor*0.02)?'ok':'warn'):''], [T('tSoc'),soc!=null?nf(soc)+' %':null]]},
@@ -1422,7 +1422,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function DT(y,m,d){ return {dec:{parts:[{name:'Manufacturing_year',num:y,val:String(y)},{name:'Manufacturing_month',num:m,val:String(m)},{name:'Manufacturing_day',num:d,val:String(d)}]}}; }
   function PP(...a){ return {dec:{parts:a.map(([name,num,val])=>({name,num,val:val!=null?val:String(num)}))}}; }
   function DEMO(){ return { __demo:true,
-    M:{dids:{'0510':null,'0167':P(2140),'0181':S('Cube Stereo Hybrid 160'),'0180':S('CBX-2021-0815'),'014a':S('••••••••'),'0143':P(27.5),'0210':P(25),'0272':P(0),'0274':P(0),'5b7c':S('BDU450CX'),
+    M:{dids:{'0510':null,'0167':P(2140),'0181':S('WCU21A0471'),'0180':S('CBX-2021-0815'),'014a':S('••••••••'),'0143':P(27.5),'0210':P(25),'0272':P(0),'0274':P(0),'5b7c':S('BDU450CX'),
       '0271':PP(['AccelerationTuningDetected',0],['GpsTuningDetected',0],['EnergyTuningDetected',0]),
       '0172':P(2290),'0170':P(2290),'014e':P(250),'0125':P(1),'016b':P(84),'016c':P(196),'0165':P(118),'0179':P(0),'0270':P(0),
       '0103':V(1,1,5),'0104':V(0,0,6),'0150':S('4CX7Z00042'),'014c':DT(21,3,12),'0182':DT(21,4,20),'0113':S('Licht möglich'),'0217':S('4711347'),'0211':PP(['AutoSwitching',1,'An'],['DriverSwitchingAllowed',1,'Ja']),'0225':P(0),
