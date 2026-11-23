@@ -1088,7 +1088,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     odometer:              {t:'Service fällig bei',      d:'Bei welchem Kilometerstand die nächste Service-Erinnerung kommt.', c:'step', u:'km', min:0, max:100000, step:100},
   };
   // Anzeige-Einstellungen, die an einem echten Rad bestätigt wurden – alle anderen tragen noch „Beta".
-  const CONFIRMED_FIELDS=['language'];
+  const CONFIRMED_FIELDS=['language','DistanceUnit','ClockDisplayFormat'];
   const metaOf=(f,label)=>META[f.name]||{t:label||f.name, d:'', c:(f.type==='enum'?'choice':'step'), u:'', min:0, max:255};
   let SPECS=null, settingsBuilt=false;
   // Kategorien, die nur erscheinen, wenn das Rad die Werte wirklich liefert

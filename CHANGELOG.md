@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.10 · November 2026
+- 🇬🇧 BES2 settings: distance unit and clock format are no longer beta — both confirmed on a real bike (Performance Line with Intuvia).
+- 🇩🇪 BES2-Einstellungen: Einheit und Uhrzeit-Format sind nicht mehr Beta — beide an einem echten Rad bestätigt (Performance Line mit Intuvia).
+
+---
+
 ## 1.10.9 · November 2026
 - 🇬🇧 BES2 privacy fix: if no bike name was entered, the bike's ID number could end up in the file names inside a support package. File names now use the motor type and mileage instead; older stored reports are renamed when a package is built.
 - 🇩🇪 BES2-Datenschutz-Fix: War kein Rad-Name eingetragen, konnte die Rad-Kennung in den Dateinamen im Support-Paket landen. Dateinamen nutzen jetzt Motor-Typ und km-Stand; ältere gespeicherte Protokolle werden beim Erstellen des Pakets umbenannt.
