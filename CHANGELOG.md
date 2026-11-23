@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.8 · November 2026
+- 🇬🇧 Compatibility list: the bikes are now grouped by brand in alphabetical order, with the models sorted within each brand.
+- 🇩🇪 Kompatibilitätsliste: Die Räder sind jetzt nach Marke gebündelt und alphabetisch sortiert, die Modelle innerhalb jeder Marke ebenfalls.
+
+---
+
 ## 1.10.7 · November 2026
 - 🇬🇧 BES2: the "Beta" badge on the settings tab is gone. Only the individual, still untested display settings keep their beta mark.
 - 🇩🇪 BES2: Das „Beta"-Schild am Reiter „Einstellungen" ist weg. Nur die einzelnen, noch ungetesteten Anzeige-Einstellungen behalten ihre Beta-Markierung.

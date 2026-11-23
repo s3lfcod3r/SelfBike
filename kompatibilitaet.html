@@ -56,6 +56,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
   border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--self-text);font-family:var(--self-font-mono)}
 .chip::before{content:"✓";color:var(--acc);font-weight:800;font-size:11px}
 .chip.plain{font-family:var(--self-font-sans)}
+/* Räder nach Marke: Markenname links, Modelle rechts */
+#b-chips{display:block}
+.brand{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;align-items:start;padding:10px 0;border-bottom:1px solid var(--self-line)}
+.brand:last-child{border-bottom:0}
+.brand .bn{font-size:13.5px;font-weight:700;color:var(--self-text);padding-top:5px;display:flex;align-items:baseline;gap:7px}
+.brand .bn i{font-style:normal;font-family:var(--self-font-mono);font-size:11px;font-weight:600;color:var(--self-text-3)}
+@media (max-width:560px){.brand{grid-template-columns:1fr}.brand .bn{padding-top:0}}
 .reads{font-size:12.5px;color:var(--self-text-2);line-height:1.5;margin:10px 0 0}
 .foot-note{font-size:11.5px;color:var(--self-text-3);line-height:1.5;margin:8px 0 0}
 
@@ -183,6 +190,32 @@ var BIKES = ['Cube Reaction Hybrid Pro 2021','Cube Nutrail Hybrid 2016','Radon Z
 var cur = detectLang(); if (!TR[cur]) cur = 'en';
 function T(k){ return (TR[cur] && TR[cur][k]) || TR.en[k] || TR.de[k] || k; }
 function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+// Räder nach Marke bündeln. Die Marke steht vorn im Namen; mehrteilige Marken und Schreibweisen stehen in BRANDS.
+var BRANDS = { 'riese & müller':'Riese & Müller', 'riese&müller':'Riese & Müller', 'riese und müller':'Riese & Müller',
+  'santa cruz':'Santa Cruz', 'urban arrow':'Urban Arrow', 'rock machine':'Rock Machine', 'moustache bikes':'Moustache',
+  'cube':'Cube', 'ktm':'KTM', 'hnf':'HNF', 'bmc':'BMC', 'qio':'QIO', 'hsd':'HSD', 'bulls':'Bulls', 'haibike':'Haibike',
+  'pegasus':'Pegasus', 'velodeville':'VELOdeVILLE', 'fatbike':'FatBike', 'scott':'Scott' };
+var BRAND_KEYS = Object.keys(BRANDS).sort(function(a,b){ return b.length - a.length; });
+function splitBrand(name){
+  var s = String(name).replace(/\s+/g,' ').trim(), low = s.toLowerCase();
+  for (var i = 0; i < BRAND_KEYS.length; i++) {
+    var k = BRAND_KEYS[i];
+    if (low === k || low.indexOf(k + ' ') === 0) return { brand: BRANDS[k], rest: s.slice(k.length).trim() };
+  }
+  var sp = s.indexOf(' '), first = sp < 0 ? s : s.slice(0, sp);
+  return { brand: first.charAt(0).toUpperCase() + first.slice(1), rest: sp < 0 ? '' : s.slice(sp + 1).trim() };
+}
+function brandGroups(list){
+  var map = {}, out = [];
+  list.forEach(function(b){
+    var p = splitBrand(b), key = p.brand.toLowerCase();
+    if (!map[key]) { map[key] = { name: p.brand, items: [], seen: {} }; out.push(map[key]); }
+    var label = p.rest || p.brand, lk = label.toLowerCase();
+    if (!map[key].seen[lk]) { map[key].seen[lk] = 1; map[key].items.push(label); }
+  });
+  out.forEach(function(g){ g.items.sort(function(a,b){ return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }); }); });
+  return out.sort(function(a,b){ return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
+}
 function chip(txt, plain){ return '<span class="chip'+(plain?' plain':'')+'">'+esc(txt)+'</span>'; }
 function el(id){ return document.getElementById(id); }
 
@@ -195,7 +228,10 @@ function render(){
   el('s-comp').textContent = T('sComp');
   el('s-fault').textContent = T('sFault');
   el('b-title').textContent = T('bTitle');
-  el('b-chips').innerHTML = union(BIKES, COMM.bikes).map(function(b){ return chip(b, true); }).join('');
+  el('b-chips').innerHTML = brandGroups(union(BIKES, COMM.bikes)).map(function(g){
+    return '<div class="brand"><div class="bn">'+esc(g.name)+'<i>'+g.items.length+'</i></div><div class="chips">'
+      + g.items.map(function(b){ return chip(b, true); }).join('') + '</div></div>';
+  }).join('');
   el('cta-text').innerHTML = esc(T('cta')).replace('{a}', '<a href="mailto:info@selfcoder.de">info@selfcoder.de</a>');
   el('f-back').textContent = T('back');
   el('f-asof').textContent = T('asof');
