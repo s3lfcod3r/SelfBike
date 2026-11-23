@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.21 · November 2026
+- 🇬🇧 Smart report: usage per riding mode is now a clear table (distance, energy and Wh/km per mode plus a total). New section with the current riding mode settings (assistance, dynamics, torque, power, speed, boost), read only, so you can set them again in the Flow app after an update.
+- 🇩🇪 Smart-Bericht: Die Nutzung je Fahrmodus ist jetzt eine klare Tabelle (Strecke, Energie und Wh/km pro Modus plus Summe). Neuer Abschnitt mit den aktuellen Fahrmodus-Einstellungen (Unterstützung, Dynamik, Drehmoment, Leistung, Tempo, Boost), nur gelesen, damit man sie nach einem Update in der Flow-App wieder einstellen kann.
+
+---
+
 ## 1.10.20 · November 2026
 - 🇬🇧 Compatibility list: motors, batteries, displays and "What is read" now fold open one by one for both systems, each with its count. Slimmer layout; the older system is simply called "BES2".
 - 🇩🇪 Kompatibilitätsliste: Motoren, Akkus, Displays und „Was gelesen wird" klappen jetzt bei beiden Systemen einzeln auf, jeweils mit Anzahl. Schmaleres Layout; das ältere System heißt nur noch „BES2".
