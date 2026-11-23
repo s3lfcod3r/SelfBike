@@ -23,6 +23,22 @@ const S = {
   fi:{title:'Mikä järjestelmä sinulla on?',intro:'Valitse Bosch-järjestelmäsi. Etkö ole varma? Avaa demo – näet kaiken ilman pyörää.',open:'Avaa',demo:'Katso demo',support:'Tue',disp:'Näytöt',year:'Vuosimalli',since:'alk.',pcOnly:'Vain tietokoneella / läppärillä',pcPhone:'Tietokoneella ja puhelimella',preSmart:'ennen Smart Systemiä',compat:'Testatut pyörät'}
 };
 
+// Kopfzeile über der System-Auswahl: worum es bei SelfBike geht (Wartung, kein Tuning).
+const HERO = {
+  de:{t:'Dein E-Bike. Deine Einstellungen.',p:'SelfBike liest dein Bosch-E-Bike aus und stellt die Dinge ein, für die du sonst in die Werkstatt müsstest: Licht, Service-Erinnerung, Sprache, Einheit, Fehlerspeicher. Kein Tuning, keine Tricks. Nur Wartung.'},
+  en:{t:'Your e-bike. Your settings.',p:'SelfBike reads your Bosch e-bike and changes the things you would otherwise need a workshop for: light, service reminder, language, unit, fault memory. No tuning, no tricks. Just maintenance.'},
+  fr:{t:'Ton vélo électrique. Tes réglages.',p:'SelfBike lit ton vélo électrique Bosch et règle ce pour quoi tu devrais sinon aller à l’atelier : éclairage, rappel d’entretien, langue, unité, mémoire des défauts. Pas de tuning, pas d’astuces. Juste l’entretien.'},
+  it:{t:'La tua e-bike. Le tue impostazioni.',p:'SelfBike legge la tua e-bike Bosch e imposta ciò per cui altrimenti dovresti andare in officina: luci, promemoria di manutenzione, lingua, unità, memoria errori. Niente tuning, niente trucchi. Solo manutenzione.'},
+  es:{t:'Tu e-bike. Tus ajustes.',p:'SelfBike lee tu e-bike Bosch y ajusta lo que de otro modo tendrías que llevar al taller: luces, aviso de mantenimiento, idioma, unidad, memoria de fallos. Sin tuning, sin trucos. Solo mantenimiento.'},
+  pt:{t:'A tua e-bike. As tuas definições.',p:'O SelfBike lê a tua e-bike Bosch e ajusta aquilo para que, de outra forma, terias de ir à oficina: luzes, lembrete de manutenção, idioma, unidade, memória de erros. Sem tuning, sem truques. Só manutenção.'},
+  nl:{t:'Jouw e-bike. Jouw instellingen.',p:'SelfBike leest je Bosch-e-bike uit en stelt in waarvoor je anders naar de werkplaats zou moeten: verlichting, onderhoudsherinnering, taal, eenheid, foutgeheugen. Geen tuning, geen trucjes. Alleen onderhoud.'},
+  pl:{t:'Twój e-rower. Twoje ustawienia.',p:'SelfBike odczytuje Twój e-rower Bosch i ustawia to, z czym inaczej musiałbyś jechać do serwisu: światło, przypomnienie o serwisie, język, jednostkę, pamięć błędów. Bez tuningu, bez sztuczek. Tylko serwis.'},
+  cs:{t:'Tvoje elektrokolo. Tvoje nastavení.',p:'SelfBike načte tvoje elektrokolo Bosch a nastaví to, kvůli čemu bys jinak musel do servisu: světla, připomínku servisu, jazyk, jednotky, paměť chyb. Žádný tuning, žádné triky. Jen údržba.'},
+  da:{t:'Din elcykel. Dine indstillinger.',p:'SelfBike læser din Bosch-elcykel og indstiller det, du ellers skulle på værksted for: lys, servicepåmindelse, sprog, enhed, fejlhukommelse. Ingen tuning, ingen tricks. Kun vedligeholdelse.'},
+  sv:{t:'Din elcykel. Dina inställningar.',p:'SelfBike läser av din Bosch-elcykel och ställer in det du annars hade behövt verkstaden för: ljus, servicepåminnelse, språk, enhet, felminne. Ingen trimning, inga knep. Bara underhåll.'},
+  fi:{t:'Sinun sähköpyöräsi. Sinun asetuksesi.',p:'SelfBike lukee Bosch-sähköpyöräsi ja säätää asiat, joiden takia joutuisit muuten korjaamolle: valot, huoltomuistutus, kieli, yksikkö, vikamuisti. Ei virityksiä, ei temppuja. Vain huoltoa.'},
+};
+
 function fillLangs(cur){
   $('lang').innerHTML = Object.entries(LANGS).map(([c,n]) => '<option value="'+c+'">'+n+'</option>').join('');
   $('lang').value = cur;
@@ -31,6 +47,7 @@ function applyCards(code){
   const s = S[code] || S.de;
   $('t-title').textContent = s.title;
   $('t-intro').textContent = s.intro;
+  { const h = HERO[code] || HERO.de; const ht = $('t-heroT'), hp = $('t-heroP'); if (ht) ht.textContent = h.t; if (hp) hp.textContent = h.p; }
   $('t-bes2k').textContent = 'BES2';
   $('t-bes2f1').textContent = 'Active · Performance · Cargo';
   $('t-bes2f2').textContent = 'Purion · BDU2xx–4xx';

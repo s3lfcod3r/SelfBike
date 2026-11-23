@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.11 · November 2026
+- 🇬🇧 Start page: a short intro above the system choice explains what SelfBike is for — reading out and maintenance settings (light, service reminder, language, unit, fault memory), no tuning.
+- 🇩🇪 Startseite: Eine kurze Einleitung über der System-Auswahl erklärt, wofür SelfBike da ist — Auslesen und Wartungs-Einstellungen (Licht, Service-Erinnerung, Sprache, Einheit, Fehlerspeicher), kein Tuning.
+
+---
+
 ## 1.10.10 · November 2026
 - 🇬🇧 BES2 settings: distance unit and clock format are no longer beta — both confirmed on a real bike (Performance Line with Intuvia).
 - 🇩🇪 BES2-Einstellungen: Einheit und Uhrzeit-Format sind nicht mehr Beta — beide an einem echten Rad bestätigt (Performance Line mit Intuvia).
