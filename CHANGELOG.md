@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.27 · November 2026
+- 🇬🇧 BES2: new setting "Battery key" – enter the key number of the battery lock in the motor (as in the dealer tool). Information only, it unlocks nothing; letters, digits, spaces and hyphens, up to 30 characters. Read back after saving (beta).
+- 🇩🇪 BES2: neue Einstellung „Akku-Schlüssel“ – die Schlüsselnummer des Akkuschlosses im Motor eintragen (wie im Händler-Werkzeug). Nur Info, entsperrt nichts; Buchstaben, Ziffern, Leerzeichen und Bindestrich, höchstens 30 Zeichen. Wird nach dem Speichern zurückgelesen (Beta).
+
+---
+
 ## 1.10.26 · November 2026
 - 🇬🇧 Compatibility list: new motor BDU3360 (Performance Line, Smart System) from a community report, read with the Android app.
 - 🇩🇪 Kompatibilitätsliste: neuer Motor BDU3360 (Performance Line, Smart System) aus einem Community-Protokoll, ausgelesen mit der Android-App.

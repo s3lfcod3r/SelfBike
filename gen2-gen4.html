@@ -305,6 +305,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   const DEMO_RAW={
     M0113:[1], M0211:[1,1], M0301:[2],                 // Licht: möglich, auto an, von Hand erlaubt, 12 V
     M0225:[2],                                          // Schaltung: Start-Gang 2
+    M0217:[...'4711347'].map(c=>c.charCodeAt(0)).concat(Array(24).fill(0)), // Schlüsselnummer Akkuschloss (31 Byte, Rest 0)
     M024d:[26,6,1,0x00,0x2d,0xc6,0xc0],                 // Service fällig: 01.06.2026, bei 3000 km
     D024d:[0,5], D024f:[0,2], D024b:[0], D024a:[0], D024c:[80], D0250:[30], D0251:[50], D0243:[2], D0244:[2], D0252:[0], D0253:[0] // Anzeige
   };
@@ -405,6 +406,11 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     'st.svcHistT': L('Service-Historie','Service history','Historique d\'entretien','Storico degli interventi','Historial de servicio','Histórico de manutenção','Servicegeschiedenis','Historia serwisowa','Historie servisu','Servicehistorik','Servicehistorik','Huoltohistoria'),
     'st.svcHistS': L('Vergangene Wartungen','Past maintenance','Entretiens passés','Manutenzioni passate','Mantenimientos anteriores','Manutenções anteriores','Eerdere onderhoudsbeurten','Poprzednie przeglądy','Minulé údržby','Tidligere eftersyn','Tidigare underhåll','Aiemmat huollot'),
     'st.catLicht': L('Licht','Light','Éclairage','Luce','Luz','Luz','Licht','Światło','Světlo','Lys','Ljus','Valo'),
+    'st.catKey': L('Akku-Schlüssel','Battery key','Clé de batterie','Chiave della batteria','Llave de la batería','Chave da bateria','Accusleutel','Klucz akumulatora','Klíč akumulátoru','Batterinøgle','Batterinyckel','Akun avain'),
+    'st.catKeyS': L('Schlüsselnummer des Akkuschlosses','Key number of the battery lock','Numéro de clé de la serrure de batterie','Numero della chiave del blocco batteria','Número de llave de la cerradura de la batería','Número da chave da fechadura da bateria','Sleutelnummer van het accuslot','Numer klucza zamka akumulatora','Číslo klíče zámku akumulátoru','Nøglenummer til batterilåsen','Nyckelnummer till batterilåset','Akkulukon avaimen numero'),
+    'st.keyQ': L('Schlüsselnummer Akkuschloss','Battery lock key number','Numéro de clé de la serrure de batterie','Numero chiave blocco batteria','Número de llave de la cerradura','Número da chave da fechadura','Sleutelnummer accuslot','Numer klucza zamka akumulatora','Číslo klíče zámku akumulátoru','Nøglenummer batterilås','Nyckelnummer batterilås','Akkulukon avaimen numero'),
+    'st.keyDesc': L('Die Nummer, die auf deinem Akku-Schlüssel eingraviert ist. Sie wird nur als Info im Motor gespeichert (z. B. für einen Ersatzschlüssel) und entsperrt nichts. Erlaubt: Buchstaben, Ziffern, Leerzeichen und Bindestrich, höchstens 30 Zeichen.','The number engraved on your battery key. It is only stored as information in the motor (e.g. for a spare key) and does not unlock anything. Allowed: letters, digits, spaces and hyphens, up to 30 characters.','Le numéro gravé sur ta clé de batterie. Il est seulement enregistré comme information dans le moteur (p. ex. pour une clé de rechange) et ne déverrouille rien. Autorisé : lettres, chiffres, espaces et tirets, 30 caractères max.','Il numero inciso sulla chiave della batteria. Viene solo memorizzato come informazione nel motore (ad es. per una chiave di ricambio) e non sblocca nulla. Consentiti: lettere, cifre, spazi e trattini, max 30 caratteri.','El número grabado en tu llave de la batería. Solo se guarda como información en el motor (p. ej., para una llave de repuesto) y no desbloquea nada. Permitido: letras, cifras, espacios y guiones, máx. 30 caracteres.','O número gravado na chave da bateria. Fica apenas guardado como informação no motor (p. ex. para uma chave suplente) e não desbloqueia nada. Permitido: letras, algarismos, espaços e hífenes, até 30 caracteres.','Het nummer dat in je accusleutel is gegraveerd. Het wordt alleen als info in de motor opgeslagen (bijv. voor een reservesleutel) en ontgrendelt niets. Toegestaan: letters, cijfers, spaties en streepjes, max. 30 tekens.','Numer wygrawerowany na kluczu akumulatora. Jest tylko zapisywany jako informacja w silniku (np. do klucza zapasowego) i niczego nie odblokowuje. Dozwolone: litery, cyfry, spacje i myślniki, maks. 30 znaków.','Číslo vyryté na klíči od akumulátoru. Ukládá se jen jako informace v motoru (např. pro náhradní klíč) a nic neodemyká. Povoleno: písmena, číslice, mezery a pomlčky, max. 30 znaků.','Nummeret, der er indgraveret på din batterinøgle. Det gemmes kun som information i motoren (f.eks. til en reservenøgle) og låser ikke noget op. Tilladt: bogstaver, tal, mellemrum og bindestreg, højst 30 tegn.','Numret som är ingraverat på din batterinyckel. Det sparas bara som information i motorn (t.ex. för en reservnyckel) och låser inte upp något. Tillåtet: bokstäver, siffror, mellanslag och bindestreck, högst 30 tecken.','Akun avaimeen kaiverrettu numero. Se tallennetaan moottoriin vain tiedoksi (esim. vara-avainta varten), eikä se avaa mitään. Sallittu: kirjaimet, numerot, välilyönnit ja yhdysmerkit, enintään 30 merkkiä.'),
+    'st.keyBad': L('Bitte nur Buchstaben, Ziffern, Leerzeichen oder Bindestrich (1–30 Zeichen).','Please use only letters, digits, spaces or hyphens (1–30 characters).','Uniquement lettres, chiffres, espaces ou tirets (1–30 caractères).','Solo lettere, cifre, spazi o trattini (1–30 caratteri).','Solo letras, cifras, espacios o guiones (1–30 caracteres).','Apenas letras, algarismos, espaços ou hífenes (1–30 caracteres).','Alleen letters, cijfers, spaties of streepjes (1–30 tekens).','Tylko litery, cyfry, spacje lub myślniki (1–30 znaków).','Jen písmena, číslice, mezery nebo pomlčky (1–30 znaků).','Kun bogstaver, tal, mellemrum eller bindestreg (1–30 tegn).','Endast bokstäver, siffror, mellanslag eller bindestreck (1–30 tecken).','Vain kirjaimia, numeroita, välilyöntejä tai yhdysmerkkejä (1–30 merkkiä).'),
     'st.catLichtS': L('Lichtverhalten und Lampen','Light behaviour and lamps','Comportement de l\'éclairage et lampes','Comportamento della luce e lampade','Comportamiento de la luz y lámparas','Comportamento da luz e lâmpadas','Lichtgedrag en lampen','Zachowanie światła i lampy','Chování světla a lampy','Lysets opførsel og lygter','Ljusets beteende och lampor','Valon toiminta ja lamput'),
     'st.catService': L('Service-Erinnerung','Service reminder','Rappel d\'entretien','Promemoria di servizio','Recordatorio de servicio','Lembrete de manutenção','Serviceherinnering','Przypomnienie o serwisie','Připomínka servisu','Servicepåmindelse','Servicepåminnelse','Huoltomuistutus'),
     'st.catServiceS': L('Nächsten Service festlegen','Set the next service','Définir le prochain entretien','Imposta il prossimo servizio','Fijar el próximo servicio','Definir a próxima manutenção','Volgende service instellen','Ustaw następny serwis','Nastavit příští servis','Angiv næste service','Ange nästa service','Aseta seuraava huolto'),
@@ -1056,6 +1062,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     {key:'service', ic:'🔧', bg:'rgba(124,92,236,.95)',   tk:'st.catService', sk:'st.catServiceS'},
     {key:'anzeige', ic:'📱', bg:'rgba(99,120,150,1)',     tk:'st.catAnzeige', sk:'st.catAnzeigeS'},
     {key:'schaltung',ic:'⚙️', bg:'rgba(45,170,120,.95)',  tk:'st.catSchaltung', sk:'st.catSchaltungS'},
+    {key:'schluessel',ic:'🔑', bg:'rgba(51,167,140,.95)',  tk:'st.catKey',     sk:'st.catKeyS'},
     {key:'fehler',  ic:'⚠️', bg:'rgba(248,81,73,.95)',    tk:'st.catFehler',  sk:'st.catFehlerS'},
   ];
   // Felder, die eigentlich zur Schaltung (eShift) gehören, nicht zur Anzeige
@@ -1097,6 +1104,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       for(const {s} of fieldsForCat(key)){ const id=s.t+s.did; if(seen.has(id)) continue; seen.add(id);
         try{ await api().readFieldRaw(s.t,s.did); catAvail[key]=true; break; }catch(e){} }
     }
+    // Akku-Schlüssel: nur zeigen, wenn der Motor die Schlüsselnummer (0217) wirklich liefert
+    catAvail.schluessel=false;
+    try{ const r=await api().readFieldRaw('M','0217'); catAvail.schluessel=Array.isArray(r)&&r.length>0; }catch(e){}
   }
   async function loadSpecs(){ if(SPECS)return SPECS; const r=await fetch(DECODE_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'spec'})}); const j=await r.json().catch(()=>({})); SPECS=j.specs||[]; return SPECS; }
   function decodeField(f,raw){ const seg=raw.slice(f.pos,f.pos+(f.len||1)); const c=beInt(seg); if(f.type==='enum'){ const o=(f.options||[]).find(o=>o.v===c); return {coded:c,label:o?o.label:('0x'+c.toString(16))}; } const phys=(c+(f.off||0))*(f.mult||1); return {coded:c,phys,label:String(Math.round(phys*1000)/1000)}; }
@@ -1107,6 +1117,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       if(c.key==='fehler'){}
       else if(c.key==='service'){ if(!(SPECS||[]).some(s=>s.cat==='service')) return; }
       else if(GATED_CATS.includes(c.key)){ if(!catAvail[c.key]) return; }
+      else if(c.key==='schluessel'){ if(!catAvail.schluessel) return; }
       else if(fieldsForCat(c.key).length===0) return;
       const row=document.createElement('button'); row.className='row'; row.setAttribute('data-tip','tip.cat_'+c.key);
       row.innerHTML='<span class="ico" style="background:'+c.bg+'">'+c.ic+'</span>'
@@ -1244,6 +1255,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const body=el('sheetBody');
     if(c.key==='fehler'){ renderFehler(body); return; }
     if(c.key==='service'){ renderService(body); return; }
+    if(c.key==='schluessel'){ renderKey(body); return; }
     body.innerHTML='<p class="desc" style="text-align:center">'+tb('st.reading')+'</p>';
     const items=fieldsForCat(c.key), blocks=[], frag=document.createDocumentFragment();
     // Manche Einstellungen gibt es als mehrere DIDs mit gleichem Feldnamen (z. B. Sprache 024A+0252,
@@ -1260,6 +1272,44 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const btn=document.createElement('button'); btn.className='btn-big'; btn.textContent=tb('st.saveToBike'); btn.setAttribute('data-tip','tip.saveToBike');
     const res=document.createElement('p'); res.className='desc'; res.style.textAlign='center';
     btn.onclick=()=>saveBlocks(blocks,btn,res); body.appendChild(btn); body.appendChild(res);
+  }
+  // Schlüsselnummer Akkuschloss (Motor 0217): freier Text, fest 31 Byte. Nur Buchstaben/Ziffern/Leerzeichen/Bindestrich,
+  // max. 30 Zeichen. Rest wird mit dem Füllbyte aufgefüllt, das der Motor selbst benutzt (sonst 0x00).
+  const KEY_RE=/^[A-Za-z0-9 \-]{1,30}$/;
+  const keyText=(raw)=>{ let s=''; for(const b of raw){ if(b===0||b===0xff) break; s+=String.fromCharCode(b); } return s.trim(); };
+  async function renderKey(body){
+    body.innerHTML='<p class="desc" style="text-align:center">'+tb('st.reading')+'</p>';
+    let raw; try{ raw=Uint8Array.from(await api().readFieldRaw('M','0217')); }catch(e){ body.innerHTML='<p class="desc" style="text-align:center">'+tb('st.nothingHere')+'</p>'; return; }
+    const cur=keyText(raw);
+    body.innerHTML='';
+    const wrap=document.createElement('div'); wrap.className='setblock';
+    wrap.innerHTML='<p class="q">'+esc(tb('st.keyQ'))+'<span class="beta-pill">Beta</span></p>'
+      +'<div class="group"><div class="steprow"><input id="keyIn" type="text" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1;min-width:0;background:transparent;border:0;color:var(--self-text);font:inherit;font-size:16px;padding:6px 4px;outline:none"></div></div>'
+      +'<p class="desc">'+esc(tb('st.keyDesc'))+'</p>'
+      +'<p class="desc" style="margin:8px 4px 0">aktuell: <b id="keyCur"></b></p>';
+    body.appendChild(wrap);
+    const inp=wrap.querySelector('#keyIn'); inp.value=cur; wrap.querySelector('#keyCur').textContent=cur||'—';
+    const btn=document.createElement('button'); btn.className='btn-big'; btn.textContent=tb('st.saveToBike'); btn.setAttribute('data-tip','tip.saveToBike');
+    const res=document.createElement('p'); res.className='desc'; res.style.textAlign='center';
+    body.appendChild(btn); body.appendChild(res);
+    btn.onclick=async()=>{
+      const want=inp.value.trim();
+      if(!KEY_RE.test(want)){ toast(tb('st.keyBad'),'err'); return; }
+      if(want===cur){ toast(tb('st.nothingChanged')); return; }
+      if(!confirm(tb('st.confirmWrite'))) return;
+      btn.disabled=true; res.textContent=tb('st.writing');
+      try{
+        // Füllbyte vom Motor übernehmen: das Byte direkt hinter dem bisherigen Text (falls vorhanden), sonst 0x00
+        const fill=(raw.length>cur.length && (raw[cur.length]===0||raw[cur.length]===0x20||raw[cur.length]===0xff))?raw[cur.length]:0;
+        const bytes=Array.from({length:raw.length},(_,i)=>i<want.length?want.charCodeAt(i):fill);
+        const r=await api().writeField('M','0217',0,bytes);
+        const after=keyText(Uint8Array.from((r&&r.after)||await api().readFieldRaw('M','0217')));
+        if(after!==want) throw new Error('Rad hat den Wert nicht übernommen');
+        logChange(SYSNAME.M||'M', tb('st.keyQ'), cur||'—', want);
+        doneKofi(tb('st.savedN',{n:1}),tb('st.savedBikeNote'));
+        renderKey(body);
+      }catch(e){ toast(tb('st.errPrefix')+': '+e.message,'err'); btn.disabled=false; res.textContent=''; }
+    };
   }
   async function saveBlocks(blocks,btn,res){
     if(!confirm(tb('st.confirmWrite'))) return;
