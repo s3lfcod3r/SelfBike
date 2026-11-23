@@ -5,7 +5,7 @@
 **Read out your Bosch e-bike in the browser — the Smart System (BES3) and the older BES2 (Gen 2–4) — and change a few settings safely. WebUSB, no install, no account.**<br>
 *Dein Bosch-E-Bike im Browser auslesen — Smart System (BES3) und das ältere BES2 (Gen 2–4) — und wenige Einstellungen sicher ändern. WebUSB, ohne Installation, ohne Konto.*
 
-![Version](https://img.shields.io/badge/version-1.10.22-33A78C)
+![Version](https://img.shields.io/badge/version-1.10.23-33A78C)
 [![Live](https://img.shields.io/badge/live-bike.selfcoder.de-33A78C?logo=githubpages&logoColor=white)](https://bike.selfcoder.de)
 [![License](https://img.shields.io/badge/license-All%20rights%20reserved-8A9CAA)](LICENSE)
 ![Web](https://img.shields.io/badge/web-HTML%20%2B%20JS-43D3AD)
@@ -111,6 +111,8 @@ Reads are allowed for any address; every **write** (Smart System only) goes thro
 ### 🚀 Quick start
 
 Open **[bike.selfcoder.de](https://bike.selfcoder.de)** in Chrome or Edge → connect → done.
+
+**Android app:** [download the APK](https://github.com/s3lfcod3r/SelfBike/releases/latest/download/SelfBike.apk) (also linked at the top of the start page). It shows the same website and adds the USB connection for both systems. Most phones need a USB-C OTG adapter. Source: [`android/`](android/). Not available for iPhone.
 
 To run it yourself: plain HTML/JS, no build — WebUSB needs `localhost` or HTTPS, so serve the folder:
 
@@ -278,6 +280,8 @@ Lesen ist für jede Adresse erlaubt; jedes **Schreiben** (nur Smart System) läu
 ### 🚀 Schnellstart
 
 **[bike.selfcoder.de](https://bike.selfcoder.de)** in Chrome oder Edge öffnen → verbinden → fertig.
+
+**Android-App:** [APK herunterladen](https://github.com/s3lfcod3r/SelfBike/releases/latest/download/SelfBike.apk) (auch oben auf der Startseite verlinkt). Sie zeigt dieselbe Webseite und bringt die USB-Verbindung für beide Systeme mit. Die meisten Handys brauchen einen USB-C-OTG-Adapter. Quellcode: [`android/`](android/). Für das iPhone nicht verfügbar.
 
 Selbst betreiben: reines HTML/JS, kein Build — WebUSB braucht `localhost` oder HTTPS, also den Ordner ausliefern:
 
