@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.13 · November 2026
+- 🇬🇧 New PDF report for both systems: one shared layout with a used-bike check (tampering, speed limit, wheel size, battery condition, build dates, matching parts, eBike Lock / battery lock, fault memory), six overview tiles, component cards, usage, battery health, settings and service. Values the bike doesn't provide are shown as "not checkable", never as OK. No serial numbers, no raw-data appendix; diagonal watermark with the current year.
+- 🇩🇪 Neuer PDF-Bericht für beide Systeme: ein gemeinsames Layout mit Gebrauchtrad-Check (Manipulation, Tempo-Grenze, Radumfang, Akku-Zustand, Baujahre, Teile gehören zusammen, eBike Lock / Akku-Schloss, Fehlerspeicher), sechs Übersichts-Kacheln, Komponenten-Karten, Nutzung, Akku-Gesundheit, Einstellungen und Service. Werte, die das Rad nicht liefert, stehen als „nicht prüfbar" da, nie als in Ordnung. Keine Seriennummern, kein Rohdaten-Anhang; schräges Wasserzeichen mit dem aktuellen Jahr.
+
+---
+
 ## 1.10.12 · November 2026
 - 🇬🇧 BES2 settings: the display's auto power-off time is no longer beta — confirmed on a real bike (Intuvia).
 - 🇩🇪 BES2-Einstellungen: „Automatisch ausschalten" ist nicht mehr Beta — an einem echten Rad bestätigt (Intuvia).
