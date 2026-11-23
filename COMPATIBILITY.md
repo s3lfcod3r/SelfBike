@@ -8,7 +8,7 @@
 
 ---
 
-## 🔧 BES2 (Gen 2–4) · Kiox · Nyon · Intuvia · Purion
+## 🔧 BES2 · Kiox · Nyon · Intuvia · Purion
 
 🇩🇪 Das ältere Bosch-System (ca. 2014–2021), Motoren mit **drei Ziffern** (BDU2xx–4xx).
 🇬🇧 The older Bosch system (approx. 2014–2021), motors with **three digits** (BDU2xx–4xx).
