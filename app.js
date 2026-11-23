@@ -18,6 +18,7 @@ import { VERSION, CHANGELOG_URL } from './lib/version.js';
 import { checkForUpdate } from './lib/version-check.js';
 import { loadOwnTexts } from './lib/own-fault-texts.js';
 import { buildUnifiedReportHtml } from './lib/report.js';
+import { readModeStats } from './lib/mode-stats.js';
 import { addSnapshot, snapshotFromRows, historyFor } from './lib/history.js';
 import { LANGS, t, setLang, detectLang, applyStatic, fmtNum, fmtDate, fmtDateTime, lang } from './lib/i18n.js';
 
@@ -227,9 +228,36 @@ function statsHtml() {
   if (hours != null) stats.push([t('ride.hours'), `${fmtNum(hours)} h`, motorHours != null ? t('ride.hoursMotor', { h: fmtNum(motorHours) }) : '']);
   if (ok('cadence')) stats.push([t('ride.cadence'), txt('cadence'), t('ride.cadenceHint')]);
 
-  return stats.length ? `<div class="group noico">${stats.map(([k, v, hint]) =>
+  const base = stats.length ? `<div class="group noico">${stats.map(([k, v, hint]) =>
     `<div class="row static"><span class="t">${esc(k)}${hint ? `<small>${esc(hint)}</small>` : ''}</span><span class="kvv" style="color:var(--self-text);font-weight:600">${esc(v)}</span></div>`).join('')}</div>`
     : `<p class="explain">${esc(t('ride.noStats'))}</p>`;
+  return base + modeStatsHtml();
+}
+
+// Strecke je Fahrmodus (Smart System) – reine Lese-Abfrage, wird beim Öffnen der Statistik nachgeladen
+let modeStats = null;
+let modeStatsP = null;
+function ensureModeStats() {
+  if (modeStats || !reader) return Promise.resolve();
+  if (!modeStatsP) {
+    modeStatsP = ensureLazy(['activeModes', 'modeNames'])
+      .then(() => readModeStats(reader, val('activeModes') ?? [], val('modeNames') ?? []))
+      .then((m) => { modeStats = m; })
+      .catch((e) => { log(`modeStats: ${e.message}`); modeStats = []; })
+      .finally(() => { modeStatsP = null; });
+  }
+  return modeStatsP;
+}
+function modeStatsHtml() {
+  const head = `<p class="section-title" style="margin:18px 4px 6px;font-weight:700">${esc(t('ride.modesTitle'))}</p>`;
+  if (modeStats == null) return head + `<p class="explain">${esc(t('msg.readingModes'))}</p>`;
+  const list = modeStats.filter((m) => m.distance > 0);
+  if (!list.length) return head + `<p class="explain">${esc(t('ride.noModes'))}</p>`;
+  const max = Math.max(...list.map((m) => m.distance));
+  return head + `<div class="group noico">${list.map((m) => `<div class="row static" style="flex-direction:column;align-items:stretch;gap:5px">
+    <span style="display:flex;justify-content:space-between"><span class="t">${esc(m.name)}</span><span class="kvv" style="color:var(--self-text);font-weight:600">${esc(km(m.distance, 1))}${m.energy ? ` · ${esc(fmtNum(m.energy))} Wh` : ''}</span></span>
+    <span style="height:6px;border-radius:6px;background:var(--self-bg-3,#1c2333);overflow:hidden"><span style="display:block;height:100%;width:${(m.distance / max * 100).toFixed(1)}%;background:var(--self-teal)"></span></span></div>`).join('')}</div>
+    <p class="explain">${esc(t('ride.modesFoot'))}</p>`;
 }
 
 // Unterbrochene Änderung (Kabel/Browser weg): zeigen, welcher Schritt im Rad angekommen ist
@@ -391,6 +419,7 @@ async function ensureLazy(keys) {
 }
 // Nachladen für die zuletzt geöffnete Seite auslösen und sie danach neu zeichnen (nicht blockierend; Cache: zweiter Aufruf liest nicht neu).
 function triggerLazy(name) {
+  if (name === 'stats' && reader && !modeStats) ensureModeStats().then(() => { if (stack.length && stack[stack.length - 1].name === name) drawPage(); });
   const keys = PAGE_LAZY[name];
   if (!keys || !reader || !keys.some((k) => S[k] === undefined)) return;
   ensureLazy(keys).then(() => { if (stack.length && stack[stack.length - 1].name === name) drawPage(); });
@@ -1467,7 +1496,7 @@ let smartReport = null;
 function renderSmartReport() {
   const ov = $('reportOverlay'); if (!ov || !smartReport) return;
   // Einheitlicher Bericht (gleiche Vorlage wie BES2, lib/report-unified.js); Seriennummern/IDs erscheinen dort nie.
-  const html = buildUnifiedReportHtml(smartReport.rows, { name: smartReport.name, faults, theme: smartTheme }).replace(/<script[\s\S]*?<\/script>/gi, '');
+  const html = buildUnifiedReportHtml(smartReport.rows, { name: smartReport.name, faults, theme: smartTheme, modeStats: smartReport.modeStats }).replace(/<script[\s\S]*?<\/script>/gi, '');
   const f = $('rFrame'); if (f.dataset.url) URL.revokeObjectURL(f.dataset.url);
   const url = URL.createObjectURL(new Blob([html], { type: 'text/html' })); f.dataset.url = url; f.src = url;
   const b = $('rTheme'); if (b) b.textContent = smartTheme === 'dark' ? '☀ Hell' : '🌙 Dunkel';
@@ -1510,7 +1539,8 @@ async function openContributeSmart(opts) {
 
 async function openReportSmart() {
   if (reader && ALL_LAZY.some((k) => S[k] === undefined)) { toast(t('ui.loadingDetails')); await ensureLazy(ALL_LAZY); }
-  smartReport = { rows: READ_PLAN.map((p) => S[p.key]).filter(Boolean), name: [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim() };
+  try { await ensureModeStats(); } catch { /* ohne Fahrmodus-Statistik */ }
+  smartReport = { rows: READ_PLAN.map((p) => S[p.key]).filter(Boolean), name: [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim(), modeStats };
   let ov = $('reportOverlay');
   if (!ov) {
     const st = document.createElement('style'); st.textContent =
@@ -1695,6 +1725,7 @@ async function connectWith(u, isDemo) {
     usb = u;
     await usb.open();
     reader = new BikeReader(usb);
+    modeStats = null; // neues Rad → Fahrmodus-Statistik neu lesen
     await refresh();
     blocked = false;
     startHeartbeat();
@@ -1753,6 +1784,7 @@ async function disconnect() {
   const u = usb;
   usb = null;
   reader = null;
+  modeStats = null;
   pending = null;
   $('confirmSheet').classList.remove('open');
   if (u) await u.close();

@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.17 · November 2026
+- 🇬🇧 Smart System: distance and energy per riding mode are back – in the statistics and in the PDF report, just like on the older system. Read-only: the bike's riding-mode settings stay locked. The report no longer wrongly claims that the Smart System doesn't count km per mode.
+- 🇩🇪 Smart System: Strecke und Energie je Fahrmodus sind zurück – in der Statistik und im PDF-Bericht, wie beim älteren System. Nur lesen: Die Fahrmodus-Einstellungen des Rads bleiben gesperrt. Der Bericht behauptet nicht mehr fälschlich, das Smart System zähle keine km je Modus.
+
+---
+
 ## 1.10.16 · November 2026
 - 🇬🇧 PDF report (Smart System): the power ports were wrongly labelled as "USB ports". They are now called "Power ports (accessory power)" – the power outputs on the motor for accessories such as lights.
 - 🇩🇪 PDF-Bericht (Smart System): Die Power Ports waren fälschlich als „USB-Anschlüsse" beschriftet. Sie heißen jetzt „Power Ports (Strom für Zubehör)" – die Stromausgänge am Motor für Zubehör wie Licht.
