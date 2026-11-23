@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.15 · November 2026
+- 🇬🇧 PDF report: the manufacturer bike number stored by the bike maker now appears under "Bike", with a note to compare it with the number on the frame (not every maker enters the frame number there).
+- 🇩🇪 PDF-Bericht: Die vom Radhersteller hinterlegte Hersteller-Fahrradnummer steht jetzt unter „Fahrrad", mit dem Hinweis, sie mit der Nummer am Rahmen zu vergleichen (nicht jeder Hersteller trägt dort die Rahmennummer ein).
+
+---
+
 ## 1.10.14 · November 2026
 - 🇬🇧 PDF report: shows the full serial numbers of motor, battery, display and control unit (useful for buyers, workshops and insurance) with a clear note not to post the report publicly. New box at the end with optional Ko-fi support.
 - 🇩🇪 PDF-Bericht: zeigt die vollständigen Seriennummern von Motor, Akku, Display und Bedieneinheit (wichtig für Käufer, Werkstatt und Versicherung), mit deutlichem Hinweis, den Bericht nicht öffentlich zu posten. Neuer Kasten am Ende zur freiwilligen Unterstützung über Ko-fi.
