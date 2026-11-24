@@ -605,11 +605,12 @@ async function clearFaults(onLog){
   return out;
 }
 // Engine-Allowlist (doppelter Boden – unabhängig vom Worker): nur diese DIDs dürfen geschrieben werden. KEIN Tuning/BMS.
-const WRITE_OK={ D:['024d','024f','024b','024a','024c','0250','0251','0243','0244','0252','0253'], M:['0225','0113','0211','0301','024d','0217','0280'] }; // 0217 = Schlüsselnummer Akkuschloss (reiner Info-Text, entsperrt nichts); 0280 = Licht-Leistung für die Akkureserve
+const WRITE_OK={ D:['024d','024f','024b','024a','024c','0250','0251','0243','0244','0252','0253'], M:['0225','0113','0211','0301','024d','0217','0280','01a8'] }; // 0217 = Schlüsselnummer Akkuschloss (reiner Info-Text, entsperrt nichts); 0280 = Licht-Leistung für die Akkureserve; 01a8 = Power Port (12 V) an/aus
 function writeAllowed(tk,didHex){ return !!(WRITE_OK[tk] && WRITE_OK[tk].includes(didHex)); }
 // Zusätzliche Bereichsprüfung: Licht-Leistung nur 3,0–18,0 W (Rohwert 30–180, 2 Byte Big-Endian), wie im Händler-Werkzeug
 function valueAllowed(tk,didHex,pos,bytes){
   if(tk==='M'&&didHex==='0280'){ if(pos!==0||bytes.length!==2) return false; const v=(bytes[0]<<8)|bytes[1]; return v>=30&&v<=180; }
+  if(tk==='M'&&didHex==='01a8'){ return pos===0&&bytes.length===1&&(bytes[0]===0||bytes[0]===1); }
   return true;
 }
 function tgtOf(tk){ const t=TARGETS.find(x=>x.key===tk); if(!t)throw new Error('Ziel unbekannt'); return t; }
@@ -630,6 +631,10 @@ async function writeField(tk,didHex,pos,bytes){
   const t=tgtOf(tk), did=didArr(didHex); busy++;
   try{
     await openSession(t); await precheck(t); await ensureUnlock(t);
+    // Power Port (12 V): Daran kann das eBike-ABS hängen → bei aktivem ABS niemals schalten.
+    // Lässt sich der ABS-Status nicht lesen, wird ebenfalls nicht geschrieben.
+    if(tk==='M'&&didHex==='01a8'){ let abs; try{ abs=(await readRaw(t,[0x02,0x66]))[0]; }catch(_){ abs=null; }
+      if(abs!==0) throw new Error('Power Port gesperrt: Das Rad meldet ABS oder der ABS-Status ist unbekannt.'); }
     const before=await readRaw(t,did); const buf=Uint8Array.from(before);
     for(let i=0;i<bytes.length;i++){ if(pos+i<buf.length) buf[pos+i]=bytes[i]&0xff; }
     await writeRawPdu(t,did,buf);
