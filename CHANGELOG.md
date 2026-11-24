@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.36 · November 2026
+- 🇬🇧 BES2: battery health is now shown in percent (full capacity ÷ nominal capacity, both read from the battery) – on the battery tile, in the battery details and in the PDF report, also for a second battery. Idea and calculation from the forum (Zimmi999).
+- 🇩🇪 BES2: Die Akku-Gesundheit wird jetzt in Prozent angezeigt (volle Kapazität ÷ Nennkapazität, beides vom Akku gelesen) – in der Akku-Kachel, im Akku-Detail und im PDF-Bericht, auch für einen zweiten Akku. Idee und Rechnung aus dem Forum (Zimmi999).
+
+---
+
 ## 1.10.35 · November 2026
 - 🇬🇧 BES2 (e.g. BDU450 CX): new setting "Power Port (12 V)" – switch the 12 V accessory connector at the motor on or off (beta, found by comparing two real-bike scans). Blocked when the bike reports eBike ABS or the ABS status cannot be read.
 - 🇩🇪 BES2 (z. B. BDU450 CX): neue Einstellung „Power Port (12 V)“ – den 12-V-Zubehöranschluss am Motor ein- oder ausschalten (Beta, durch Vergleich von zwei echten Rad-Scans gefunden). Gesperrt, wenn das Rad eBike-ABS meldet oder der ABS-Status nicht lesbar ist.
