@@ -230,6 +230,12 @@ function brandGroups(list){
     var label = p.rest || p.brand, lk = label.toLowerCase();
     if (!map[key].seen[lk]) { map[key].seen[lk] = 1; map[key].items.push(label); }
   });
+  // Hat eine Marke echte Modellnamen, werden ihre Einträge mit nur einem Baujahr („2023") ausgeblendet.
+  // Gibt es bei einer Marke nur Baujahre, bleiben diese stehen, damit die Marke sichtbar bleibt.
+  out.forEach(function(g){
+    var yearOnly = function(x){ return /^(19|20)\d{2}$/.test(x) || x.toLowerCase() === g.name.toLowerCase(); };
+    if (g.items.some(function(x){ return !yearOnly(x); })) g.items = g.items.filter(function(x){ return !yearOnly(x); });
+  });
   out.forEach(function(g){ g.items.sort(function(a,b){ return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }); }); });
   return out.sort(function(a,b){ return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
 }

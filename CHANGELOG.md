@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.32 · November 2026
+- 🇬🇧 Compatibility list: if a brand has real model names, entries with only a model year (e.g. "Cube 2023") are hidden. Brands that only have years keep them, so the brand stays visible.
+- 🇩🇪 Kompatibilitätsliste: Hat eine Marke echte Modellnamen, werden Einträge mit nur einem Baujahr (z. B. „Cube 2023“) ausgeblendet. Marken, die nur Baujahre haben, behalten diese, damit die Marke sichtbar bleibt.
+
+---
+
 ## 1.10.31 · November 2026
 - 🇬🇧 Smart System, second battery: the battery page now also shows charges used and the highest/lowest temperature for the second battery, and the PDF report shows "Charges used" for it too.
 - 🇩🇪 Smart System, Zweitakku: Die Akku-Seite zeigt beim Zweitakku jetzt auch die verbrauchten Ladungen und die höchste/niedrigste Temperatur, und im PDF-Bericht steht beim Zweitakku ebenfalls „Ladungen verbraucht“.
