@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.34 · November 2026
+- 🇬🇧 Compatibility list: new battery BBP3770 (PowerTube 750) from a community report.
+- 🇩🇪 Kompatibilitätsliste: neuer Akku BBP3770 (PowerTube 750) aus einem Community-Protokoll.
+
+---
+
 ## 1.10.33 · November 2026
 - 🇬🇧 BES2: new setting "Lighting power" (3–18 W) under Light, as in the dealer tool – the system keeps enough battery back for the light based on it (beta, value checked against a real bike: raw value ÷ 10 = watts).
 - 🇩🇪 BES2: neue Einstellung „Leistung der Beleuchtung“ (3–18 W) unter Licht, wie im Händler-Werkzeug – danach hält das System genug Akku für das Licht zurück (Beta, Wert am echten Rad abgeglichen: Rohwert ÷ 10 = Watt).
