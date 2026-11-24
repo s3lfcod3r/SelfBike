@@ -8,7 +8,7 @@ import {
   readAll, byKey, heartbeat, planLight, planService, planDisplay, planPorts, planRestore, startModeOptions, applyPlan, guardedKeys, LIGHT_MODES,
 } from './lib/bike-writer.js';
 import { DemoUsb } from './lib/demo-usb.js';
-import { savePending, loadPending, clearPending, checkPending, batteryChecks, rangeEstimate } from './lib/care.js';
+import { savePending, loadPending, clearPending, checkPending, batteryChecks, rangeEstimate, fullCycles } from './lib/care.js';
 import { createBackup, backupFileName, pickBackupFile, writeBackupFile, parseBackup, recordOutcome, storedBackups } from './lib/backup.js';
 import { readFaults, readFaultSource, FAULT_SOURCES, decodeFaultReply } from './lib/diagnostics.js';
 import { loadCatalog, lookupIssue } from './lib/issue-catalog.js';
@@ -793,6 +793,10 @@ const PAGES = {
       ])}${hasBat2 ? `<p class="gh">${esc(t('comp.battery2'))}</p>${infoGroup([
         ok('battery2Soc') && [t('bat.soc'), txt('battery2Soc'), ''],
         ok('battery2Soh') && [t('bat.soh'), txt('battery2Soh'), ''],
+        ...(() => { const c2 = fullCycles(val, { energy: 'battery2Energy', ah: 'battery2Capacity' });
+          return [c2 && [t('bc.usage'), t('bc.usage.value', { n: fmtNum(c2.n, 1) }), t('bc.cycles.calc', { used: fmtNum(c2.used, 0), size: fmtNum(c2.size, 0), n: fmtNum(c2.n, 1) })]]; })(),
+        ok('battery2TempMax') && [t('bc.hot'), txt('battery2TempMax'), ''],
+        ok('battery2TempMin') && [t('bc.cold'), txt('battery2TempMin'), ''],
         ok('battery2Capacity') && [t('more.capacity'), txt('battery2Capacity'), ok('battery2DeliveredAh') ? t('more.delivered', { ah: txt('battery2DeliveredAh'), wh: txt('battery2Energy') }) : ''],
         ok('battery2Voltage') && [t('more.voltage'), txt('battery2Voltage'), ok('battery2MaxCurrent') ? t('more.maxCurrent', { a: txt('battery2MaxCurrent') }) : ''],
         ok('battery2TempNow') && [t('more.tempNow'), ok('battery2FetTemp') ? `${txt('battery2TempNow')} · ${txt('battery2FetTemp')}` : txt('battery2TempNow'), ''],

@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.31 · November 2026
+- 🇬🇧 Smart System, second battery: the battery page now also shows charges used and the highest/lowest temperature for the second battery, and the PDF report shows "Charges used" for it too.
+- 🇩🇪 Smart System, Zweitakku: Die Akku-Seite zeigt beim Zweitakku jetzt auch die verbrauchten Ladungen und die höchste/niedrigste Temperatur, und im PDF-Bericht steht beim Zweitakku ebenfalls „Ladungen verbraucht“.
+
+---
+
 ## 1.10.30 · November 2026
 - 🇬🇧 BES2 and Smart pages: on narrow phones the page title (e.g. "My e-bike") is no longer cut off – back button shows only the arrow, connection only the dot, smaller logo.
 - 🇩🇪 BES2- und Smart-Seite: Auf schmalen Handys wird der Seitentitel (z. B. „Mein E-Bike“) nicht mehr abgeschnitten – Zurück nur als Pfeil, Verbindung nur als Punkt, kleineres Logo.
