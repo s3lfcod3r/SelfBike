@@ -522,6 +522,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   const autoBikeName=()=>{ const t=str('M','5b7c')||''; const o=num('M','0167'); return t?(t+(o!=null?' '+Math.round(o)+' km':'')):''; };
   // Ladezustand robust: manche (ältere Gen2-)Akkus liefern bei 0510 den Sentinel 255 (0xFF = nicht verfügbar) –
   // das zeigte SelfBike früher als „255 %". Nur 0..100 gilt; sonst nächste Quelle: Akku 0415, dann Display 0004.
+  // Akku-Gesundheit in %: volle Kapazität (0250) ÷ Nennkapazität (0227). 0250 ist die Vollkapazität, nicht die aktuelle Ladung.
+  function batSoh(tk){ const r=num(tk||'A','0250'), n=num(tk||'A','0227'); if(!(r>0&&n>0)) return null; const p=r/n*100; return p>120?null:Math.min(100,p); }
   function batSoc(){ for(const [tk,did] of [['A','0510'],['A','0415'],['D','0004']]){ const v=num(tk,did); if(v!=null&&v>=0&&v<=100) return v; } return null; }
   const nf=(v,d=1)=>v==null?'—':v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
   const ni=v=>v==null?'—':Math.round(v).toLocaleString('de-DE');
@@ -629,11 +631,11 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const ok=(manip===0||manip==null);
     let h='';
     const rest=(soc!=null&&cap)?soc/100*cap:null;
-    const zust=(cyc!=null)?(cyc<300?'sehr gut':cyc<600?'gut':'mäßig'):null;
+    const zust=(cyc!=null)?(cyc<300?'sehr gut':cyc<600?'gut':'mäßig'):null; const soh=batSoh('A');
     // Zweiter Akku (DualBattery) in die Akku-Kachel falten („Zusatz X %", wie bei Smart), damit die
     // Kachel-Anordnung bei beiden Systemen identisch bleibt. Volle Werte stehen unter „Akku im Detail".
     let bat2=null; if(M()['A2']){ let s2=num('A2','0510'); if(s2!=null&&s2<255) bat2=t('tile.extra',{soc:Math.round(s2)}); }
-    h+=tile(t('tile.battery')+' · '+t('bat.soc'), soc==null?'—':Math.round(soc), '%', soc>50?'good':soc>20?'warn':'bad', {meter:soc, c:[zust?'Zustand '+zust:null, rest!=null?'Rest '+ni(rest)+' Wh':null, bat2, cyc?t('tile.cycles',{n:Math.round(cyc)}):null].filter(Boolean).join(' · ')});
+    h+=tile(t('tile.battery')+' · '+t('bat.soc'), soc==null?'—':Math.round(soc), '%', soc>50?'good':soc>20?'warn':'bad', {meter:soc, c:[soh!=null?t('tile.health',{health:Math.round(soh)+' %'}):(zust?'Zustand '+zust:null), rest!=null?'Rest '+ni(rest)+' Wh':null, bat2, cyc?t('tile.cycles',{n:Math.round(cyc)}):null].filter(Boolean).join(' · ')});
     h+=tile(t('tile.check'), ok?t('check.ok'):t('check.warn'), '', ok?'good':'bad', {c:[t('check.speed',{v:nf(assist!=null?assist:dmax,1)+' km/h'}).trim(), dmax!=null?'Anzeige '+nf(dmax,1)+' km/h':null, ok?t('tuning.none'):'Manipulation!'].filter(Boolean).join(' · ')});
     h+=tile(t('ui.km'), odo==null?'—':nf(odo,0), ' km');
     h+=tile(t('ui.faults'), '…', '', '', {id:'tFaults'});
@@ -648,7 +650,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const dateA=(dpA&&dpA.length>=3&&dpA[2].num!=null)?(String(dpA[0].num).padStart(2,'0')+'.'+String(dpA[1].num).padStart(2,'0')+'.'+dpA[2].num):null;
     window.__akkuHtml='<div class="group noico">'
       +kv(t('more.voltage'),nf(volt,2)+' V')+kv(tb('temp'),nf(temp,1)+' °C')+kv(t('more.capacity'),ni(cap)+' Wh')
-      +kv(t('bat.cycles'),nf(cyc,1))+kv(tb('minCell'),nf(mcell,2)+' V')+kv(tb('maxCell'),nf(mcellMax,2)+' V')
+      +(soh!=null?kv(t('bat.soh'),Math.round(soh)+' %'):'')+kv(t('bat.cycles'),nf(cyc,1))+kv(tb('minCell'),nf(mcell,2)+' V')+kv(tb('maxCell'),nf(mcellMax,2)+' V')
       +(dateA?kv('Baujahr',esc(dateA)):'')+'</div>';
     // Zweiter Akku (DualBattery) – nur wenn ein zweiter Akku-Knoten gelesen wurde.
     if(M()['A2']){
@@ -660,6 +662,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         +kv('Modell',esc(str('A2','5b7c')||'—'))
         +(cap2?kv(t('more.capacity'),ni(cap2)+' Wh'):'')
         +(soc2!=null?kv(t('bat.soc'),Math.round(soc2)+' %'):'')
+        +(batSoh('A2')!=null?kv(t('bat.soh'),Math.round(batSoh('A2'))+' %'):'')
         +(volt2!=null?kv(t('more.voltage'),nf(volt2,2)+' V'):'')
         +(cyc2?kv(t('bat.cycles'),nf(cyc2,1)):'')
         +(date2?kv('Baujahr',esc(date2)):'')
@@ -995,7 +998,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     // 4 Akku
     const sohRaw=num('A','027c'); const cyc=(num('A','0312')!=null||num('A','0313')!=null)?(num('A','0312')||0)+(num('A','0313')||0):null;
     const soc=batSoc();
-    const bat={sohOk:sohRaw==null?null:sohRaw===1, soc, cycles:cyc, nominalWh:num('A','02a0')};
+    const sohP=batSoh('A'); const bat={sohOk:sohRaw==null?null:sohRaw===1, sohPct:sohP!=null?Math.round(sohP):null, soc, cycles:cyc, nominalWh:num('A','02a0')};
     // 5 Baujahre
     const dates=[{k:'cBike',v:pdfDate('M','0182')},{k:'cMotor',v:pdfDate('M','014c')},{k:'cBattery',v:pdfDate('A','0120')},{k:'cDisplay',v:pdfDate('D','0222')}];
     // 6 Akku-km gegen Motor-km (nur mit genau einem Akku aussagekräftig)
@@ -1023,7 +1026,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       comps:[
         {t:T('cMotor'), code:motorCode, name:gen||'', rows:[[T('software'),pdfVer('M','0103')], [T('hardware'),pdfVer('M','0104')], [T('serial'),val('M','0150')], [T('built'),dates[1].v?R.ym(dates[1].v):null], [T('kmL'),km!=null?nf(km)+' km':null], [T('runtime'),(num('M','016b')!=null&&num('M','016c')!=null)?nf(num('M','016b'))+' / '+nf(num('M','016c'))+' h':null]]},
         {t:T('cBattery'), code:akkuCode, name:bat.nominalWh!=null?nf(bat.nominalWh)+' Wh':'', rows:[[T('software'),pdfVer('A','0103')], [T('serial'),val('A','0150')], [T('built'),dates[2].v?R.ym(dates[2].v):null], [T('cyclesOnOff'),(num('A','0312')!=null&&num('A','0313')!=null)?nf(num('A','0312'),1)+' / '+nf(num('A','0313'),1):(cyc!=null?nf(cyc,1):null)], [T('kmBat'),batM!=null?nf(batM/1000)+' km':null, (match&&match.kind==='km')?(Math.abs(match.battery-match.motor)<=Math.max(5,match.motor*0.02)?'ok':'warn'):''], [T('tSoc'),soc!=null?nf(soc)+' %':null]]},
-        hasA2?{t:T('battery2'), code:str('A2','5b7c'), name:num('A2','02a0')!=null?nf(num('A2','02a0'))+' Wh':'', rows:[[T('software'),pdfVer('A2','0103')], [T('serial'),val('A2','0150')], [T('built'),pdfDate('A2','0120')?R.ym(pdfDate('A2','0120')):null], [T('cyclesL'),(num('A2','0312')!=null)?nf((num('A2','0312')||0)+(num('A2','0313')||0),1):null], [T('tSoc'),num('A2','0510')!=null&&num('A2','0510')<=100?nf(num('A2','0510'))+' %':null]]}:null,
+        hasA2?{t:T('battery2'), code:str('A2','5b7c'), name:num('A2','02a0')!=null?nf(num('A2','02a0'))+' Wh':'', rows:[[T('software'),pdfVer('A2','0103')], [T('serial'),val('A2','0150')], [T('built'),pdfDate('A2','0120')?R.ym(pdfDate('A2','0120')):null], [T('tBat'),batSoh('A2')!=null?nf(Math.round(batSoh('A2')))+' %':null], [T('cyclesL'),(num('A2','0312')!=null)?nf((num('A2','0312')||0)+(num('A2','0313')||0),1):null], [T('tSoc'),num('A2','0510')!=null&&num('A2','0510')<=100?nf(num('A2','0510'))+' %':null]]}:null,
         {t:T('cDisplay'), code:dispCode, name:BES2_DISPLAY_NAMES[dispCode]||'', rows:[[T('software'),pdfVer('D','0220')], [T('hardware'),pdfVer('D','0221')], [T('serial'),val('D','0242')], [T('built'),dates[3].v?R.ym(dates[3].v):null], [T('language'),val('D','0252')||val('D','024a')], [T('unit'),val('D','0253')||val('D','024b')]]},
         gearCount()>0?{t:T('cShift'), code:'', name:gearCount()+' '+T('gears'), rows:[[T('gears'),String(gearCount())], [T('software'),pdfVer('M','0221')], [T('startGear'),num('M','0225')>0?String(num('M','0225')):null]]}:null,
         M().C?{t:T('cCharger'), code:str('C','5b7c'), name:'', rows:[[T('software'),pdfVer('C','0103')], [T('hardware'),pdfVer('C','0104')], [T('built'),pdfDate('C','0120')?R.ym(pdfDate('C','0120')):null]]}:null,
@@ -1031,7 +1034,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       ],
       usage:{note:T('useModes'), bars:[['Off','022a'],['Eco','0226'],['Tour','0227'],['Sport/eMTB','0228'],['Turbo','0247'],['User 1','0229'],['User 2','0240'],['User 3','0241'],['User 4','0242']].map(([l,d])=>[l,(num('M',d)||0)/1000]).filter(x=>x[1]>=0.5),
         rows:[[T('runtime'),(num('M','016b')!=null&&num('M','016c')!=null)?nf(num('M','016b'))+' / '+nf(num('M','016c'))+' h':null], [T('maxTorque'),num('M','0165')!=null?nf(num('M','0165'))+' Nm':null], [T('emergency'),num('M','0179')!=null?nf(num('M','0179'))+' h':null], [T('derate'),num('M','0270')!=null?nf(num('M','0270'))+' h':null]]},
-      batRows:[[T('tBat'),bat.sohOk==null?null:(bat.sohOk?T('okWord'):T('notOk')),bat.sohOk==null?'':(bat.sohOk?'ok':'bad')], [T('cyclesL'),cyc!=null?nf(cyc,1):null], [T('tempMM'),(num('A','0224')!=null&&num('A','0222')!=null)?nf(num('A','0224'))+' / '+nf(num('A','0222'))+' °C':null], [T('minCell'),num('A','07a0')!=null?nf(num('A','07a0'),2)+' V':null], [T('cellDiff'),num('A','da10')!=null?nf(num('A','da10'),3)+' V':null], [T('capacity'),bat.nominalWh!=null?nf(bat.nominalWh)+' Wh':null]],
+      batRows:[bat.sohPct!=null?[T('tBat'),nf(bat.sohPct)+' %',bat.sohPct>=80?'ok':bat.sohPct>=70?'warn':'bad']:[T('tBat'),bat.sohOk==null?null:(bat.sohOk?T('okWord'):T('notOk')),bat.sohOk==null?'':(bat.sohOk?'ok':'bad')], [T('cyclesL'),cyc!=null?nf(cyc,1):null], [T('tempMM'),(num('A','0224')!=null&&num('A','0222')!=null)?nf(num('A','0224'))+' / '+nf(num('A','0222'))+' °C':null], [T('minCell'),num('A','07a0')!=null?nf(num('A','07a0'),2)+' V':null], [T('cellDiff'),num('A','da10')!=null?nf(num('A','da10'),3)+' V':null], [T('capacity'),bat.nominalWh!=null?nf(bat.nominalWh)+' Wh':null]],
       setRows:[[T('light'),lightCap], [T('lightAuto'),val('M','0211',0)], [T('language'),val('D','0252')||val('D','024a')], [T('unit'),val('D','0253')||val('D','024b')], [T('clock'),val('D','0243')], [T('autoOff'),num('D','024d')!=null?nf(num('D','024d'))+' min':null], [T('startGear'),num('M','0225')?nf(num('M','0225')):null]],
       svcRows:[[T('svcNext'),serviceKm>0?T('svcAt',{k:nf(serviceKm)})+(svcDate?' · '+T('svcOn',{d:svcDate}):''):T('tSvcNoneSub')], [T('svcHist'),hist?T('svcHistN',{n:hist}):T('svcHistNone')]],
     };
@@ -1516,9 +1519,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       '022a':P(380000),'0226':P(820000),'0227':P(640000),'0228':P(180000),'0247':P(120000),'0229':P(0)},
       rc:[{req:[3,0x60,0],rid:'0360',dec:{parts:[{name:'year',num:2023,val:'2023'},{name:'month',num:5,val:'5'},{name:'day',num:14,val:'14'},{name:'odometer',num:1500000,val:'1500000'}]}},
           {req:[3,0x60,1],rid:'0360',dec:{parts:[{name:'year',num:2021,val:'2021'},{name:'month',num:4,val:'4'},{name:'day',num:3,val:'3'},{name:'odometer',num:600000,val:'600000'}]}}]},
-    A:{dids:{'0510':P(81),'0413':P(36.2),'0433':P(24),'02a0':P(597),'0312':P(120),'0313':P(8),'07a1':P(3.78),'0610':P(3.81),'5b7c':S('PowerPack 400'),
+    A:{dids:{'0227':P(13.8),'0250':P(12.8),'0510':P(81),'0413':P(36.2),'0433':P(24),'02a0':P(597),'0312':P(120),'0313':P(8),'07a1':P(3.78),'0610':P(3.81),'5b7c':S('PowerPack 400'),
       '027c':P(1),'0120':PP(['Day',9,'9'],['Month',2,'2'],['Year',2021,'2021']),'0103':V(1,10,0),'0150':S('4PT1B00815'),'0520':P(2139500),'0224':P(-3),'0222':P(41),'07a0':P(2.95),'da10':P(0.018)}, rc:[]},
-    A2:{dids:{'02a0':P(500),'0510':P(64),'0413':P(39.0),'0433':P(22),'0121':P(5),'0312':P(60),'0313':P(5),'5b7c':S('PowerPack 500'),
+    A2:{dids:{'0227':P(11.0),'0250':P(10.6),'02a0':P(500),'0510':P(64),'0413':P(39.0),'0433':P(22),'0121':P(5),'0312':P(60),'0313':P(5),'5b7c':S('PowerPack 500'),
       '0120':{dec:{parts:[{name:'Tag',num:11,val:'11'},{name:'Monat',num:9,val:'9'},{name:'Jahr',num:2021,val:'2021'}]}},
       '0103':{dec:{parts:[{name:'Major',num:1,val:'1'},{name:'Minor',num:8,val:'8'},{name:'Bugfix',num:0,val:'0'},{name:'Internal',num:0,val:'0'}]}},
       '0110':P(151338680)}, rc:[]},
