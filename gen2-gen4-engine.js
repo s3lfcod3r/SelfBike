@@ -605,8 +605,13 @@ async function clearFaults(onLog){
   return out;
 }
 // Engine-Allowlist (doppelter Boden – unabhängig vom Worker): nur diese DIDs dürfen geschrieben werden. KEIN Tuning/BMS.
-const WRITE_OK={ D:['024d','024f','024b','024a','024c','0250','0251','0243','0244','0252','0253'], M:['0225','0113','0211','0301','024d','0217'] }; // 0217 = Schlüsselnummer Akkuschloss (reiner Info-Text, entsperrt nichts)
+const WRITE_OK={ D:['024d','024f','024b','024a','024c','0250','0251','0243','0244','0252','0253'], M:['0225','0113','0211','0301','024d','0217','0280'] }; // 0217 = Schlüsselnummer Akkuschloss (reiner Info-Text, entsperrt nichts); 0280 = Licht-Leistung für die Akkureserve
 function writeAllowed(tk,didHex){ return !!(WRITE_OK[tk] && WRITE_OK[tk].includes(didHex)); }
+// Zusätzliche Bereichsprüfung: Licht-Leistung nur 3,0–18,0 W (Rohwert 30–180, 2 Byte Big-Endian), wie im Händler-Werkzeug
+function valueAllowed(tk,didHex,pos,bytes){
+  if(tk==='M'&&didHex==='0280'){ if(pos!==0||bytes.length!==2) return false; const v=(bytes[0]<<8)|bytes[1]; return v>=30&&v<=180; }
+  return true;
+}
 function tgtOf(tk){ const t=TARGETS.find(x=>x.key===tk); if(!t)throw new Error('Ziel unbekannt'); return t; }
 function didArr(h){ return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16)]; }
 async function readRaw(t,did){ const r=await request(t,Uint8Array.of(0x22,did[0],did[1])); if(r[0]!==0x62){ const e=new Error('Lesen abgelehnt ('+hex(r)+')'); if(r[0]===0x7f) e.nrc=r[2]; throw e; } return r.subarray(3); }
@@ -620,6 +625,7 @@ async function readFieldRaw(tk,didHex){ const t=tgtOf(tk); const did=didArr(didH
 } finally{ busy--; } }
 async function writeField(tk,didHex,pos,bytes){
   if(!writeAllowed(tk,didHex)) throw new Error('Diese Einstellung ist gesperrt (kein Tuning/BMS).');
+  if(!valueAllowed(tk,didHex,pos,bytes)) throw new Error('Wert außerhalb des erlaubten Bereichs.');
   if(!device) throw new Error('Nicht verbunden – bitte zuerst „Verbinden & Auslesen".');
   const t=tgtOf(tk), did=didArr(didHex); busy++;
   try{

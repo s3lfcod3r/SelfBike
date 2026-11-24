@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.33 · November 2026
+- 🇬🇧 BES2: new setting "Lighting power" (3–18 W) under Light, as in the dealer tool – the system keeps enough battery back for the light based on it (beta, value checked against a real bike: raw value ÷ 10 = watts).
+- 🇩🇪 BES2: neue Einstellung „Leistung der Beleuchtung“ (3–18 W) unter Licht, wie im Händler-Werkzeug – danach hält das System genug Akku für das Licht zurück (Beta, Wert am echten Rad abgeglichen: Rohwert ÷ 10 = Watt).
+
+---
+
 ## 1.10.32 · November 2026
 - 🇬🇧 Compatibility list: if a brand has real model names, entries with only a model year (e.g. "Cube 2023") are hidden. Brands that only have years keep them, so the brand stays visible.
 - 🇩🇪 Kompatibilitätsliste: Hat eine Marke echte Modellnamen, werden Einträge mit nur einem Baujahr (z. B. „Cube 2023“) ausgeblendet. Marken, die nur Baujahre haben, behalten diese, damit die Marke sichtbar bleibt.
