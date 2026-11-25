@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.37 · November 2026
+- 🇬🇧 BES2: fault tips no longer point to the Flow app (it is only for the Smart System) – now: switch the bike off and on, otherwise see a dealer, who can also install a software update. The settings tab is now called "Bike settings" with a highlighted icon, so it is not mistaken for app settings (Smart and BES2).
+- 🇩🇪 BES2: Die Fehler-Tipps verweisen nicht mehr auf die Flow-App (die gibt es nur für das Smart System) – jetzt: Rad aus- und einschalten, sonst zum Fachhändler, der auch ein Software-Update aufspielen kann. Der Einstellungs-Reiter heißt jetzt „Rad-Einstellungen“ mit hervorgehobenem Symbol, damit man ihn nicht für App-Einstellungen hält (Smart und BES2).
+
+---
+
 ## 1.10.36 · November 2026
 - 🇬🇧 BES2: battery health is now shown in percent (full capacity ÷ nominal capacity, both read from the battery) – on the battery tile, in the battery details and in the PDF report, also for a second battery. Idea and calculation from the forum (Zimmi999).
 - 🇩🇪 BES2: Die Akku-Gesundheit wird jetzt in Prozent angezeigt (volle Kapazität ÷ Nennkapazität, beides vom Akku gelesen) – in der Akku-Kachel, im Akku-Detail und im PDF-Bericht, auch für einen zweiten Akku. Idee und Rechnung aus dem Forum (Zimmi999).
