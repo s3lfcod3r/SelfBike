@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.45 · November 2026
+- 🇬🇧 Android app 1.0.1: offline-safe. After the first open with internet it starts without a connection, and the Smart System (BES3) is fully usable offline. Tested on a real device. App users on an older version now see an update hint on the start page.
+- 🇩🇪 Android-App 1.0.1: offline-sicher. Nach dem ersten Öffnen mit Internet startet sie auch ohne Verbindung, und das Smart System (BES3) ist komplett offline nutzbar. Am echten Gerät getestet. App-Nutzer mit älterer Version sehen jetzt oben einen Update-Hinweis.
+
+---
+
 ## 1.10.44 · November 2026
 - 🇬🇧 Offline mode: after the first open with internet, SelfBike is cached and starts without a connection; it updates itself in the background when online again. The Smart System (BES3) is fully usable offline (it decodes locally); BES2 still needs internet to translate values.
 - 🇩🇪 Offline-Modus: Nach dem ersten Öffnen mit Internet wird SelfBike zwischengespeichert und startet ohne Verbindung; bei Internet aktualisiert es sich im Hintergrund. Das Smart System (BES3) ist komplett offline nutzbar (lokale Dekodierung); BES2 braucht fürs Übersetzen weiter Internet.
