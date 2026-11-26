@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.46 · November 2026
+- 🇬🇧 APK download and the update button now fetch the file with the version in its name (SelfBike-1.0.1.apk), so versions are distinguishable on the device.
+- 🇩🇪 APK-Download und der Update-Knopf laden jetzt die Datei mit Version im Namen (SelfBike-1.0.1.apk), damit man die Versionen am Gerät unterscheiden kann.
+
+---
+
 ## 1.10.45 · November 2026
 - 🇬🇧 Android app 1.0.1: offline-safe. After the first open with internet it starts without a connection, and the Smart System (BES3) is fully usable offline. Tested on a real device. App users on an older version now see an update hint on the start page.
 - 🇩🇪 Android-App 1.0.1: offline-sicher. Nach dem ersten Öffnen mit Internet startet sie auch ohne Verbindung, und das Smart System (BES3) ist komplett offline nutzbar. Am echten Gerät getestet. App-Nutzer mit älterer Version sehen jetzt oben einen Update-Hinweis.
