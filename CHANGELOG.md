@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.53 · November 2026
+- 🇬🇧 README: banner and badge for the current campaign (AI server for the Self projects), and the Sponsor button on GitHub is now switched on for SelfBike too.
+- 🇩🇪 README: Banner und Badge für die aktuelle Aktion (KI-Server für die Self-Projekte), außerdem ist der Sponsor-Knopf auf GitHub jetzt auch bei SelfBike eingeschaltet.
+
+---
+
 ## 1.10.52 · November 2026
 - 🇬🇧 The "Done" window now shows the current campaign: an AI server for the Self projects, with a progress bar (amount raised of €4,600). Voluntary – SelfBike stays free and fully usable.
 - 🇩🇪 Im „Erledigt“-Fenster steht jetzt die aktuelle Aktion: ein KI-Server für die Self-Projekte, mit Fortschrittsbalken (Stand von 4.600 €). Freiwillig – SelfBike bleibt kostenlos und voll nutzbar.
