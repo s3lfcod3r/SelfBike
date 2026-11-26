@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.47 · November 2026
+- 🇬🇧 Fix: the start page could show up empty (a duplicate variable broke the script) – fixed. The offline cache now always loads the newest version when online, and the app updates itself without getting stuck on an old copy.
+- 🇩🇪 Fix: Die Startseite konnte leer erscheinen (eine doppelte Variable brach das Skript ab) – behoben. Der Offline-Cache lädt mit Internet jetzt immer die neueste Version, die App bleibt nicht mehr auf einer alten Fassung hängen.
+
+---
+
 ## 1.10.46 · November 2026
 - 🇬🇧 APK download and the update button now fetch the file with the version in its name (SelfBike-1.0.1.apk), so versions are distinguishable on the device.
 - 🇩🇪 APK-Download und der Update-Knopf laden jetzt die Datei mit Version im Namen (SelfBike-1.0.1.apk), damit man die Versionen am Gerät unterscheiden kann.

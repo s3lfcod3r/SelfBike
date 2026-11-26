@@ -7,9 +7,6 @@ const DISC  = 'selfbike-disclaimer';
 // Neueste veröffentlichte Android-App-Version. Bei jedem APK-Release hier hochsetzen,
 // dann sehen App-Nutzer mit älterer Version oben einen Update-Hinweis.
 const APK_LATEST = '1.0.1';
-// Download mit Version im Dateinamen (SelfBike-<version>.apk), damit man Versionen am Gerät unterscheidet.
-// Bei jedem APK-Release muss es zum Tag app-v<APK_LATEST> das Asset SelfBike-<APK_LATEST>.apk geben.
-const APK_URL = 'https://github.com/s3lfcod3r/SelfBike/releases/download/app-v' + APK_LATEST + '/SelfBike-' + APK_LATEST + '.apk';
 const $ = (id) => document.getElementById(id);
 // Läuft die Seite in der SelfBike-App und ist die App älter als APK_LATEST?
 function appUpdateNeeded() {
@@ -61,7 +58,9 @@ const APK = {
   da:'Download Android-appen (APK)', sv:'Ladda ner Android-appen (APK)', fi:'Lataa Android-sovellus (APK)',
 };
 // Anleitung zur Android-App (Info-Knopf „i" neben „APK"). Links sind Beispiele, keine Affiliate-Links.
-const APK_URL = 'https://github.com/s3lfcod3r/SelfBike/releases/latest/download/SelfBike.apk';
+// Download mit Version im Dateinamen (SelfBike-<version>.apk), damit man Versionen am Gerät unterscheidet.
+// Bei jedem APK-Release muss es zum Tag app-v<APK_LATEST> das Asset SelfBike-<APK_LATEST>.apk geben.
+const APK_URL = 'https://github.com/s3lfcod3r/SelfBike/releases/download/app-v' + APK_LATEST + '/SelfBike-' + APK_LATEST + '.apk';
 const SHOP = { otg: 'https://www.amazon.de/dp/B0872VN39L', bes2: 'https://www.amazon.de/dp/B08HSBZW75', bes3: 'https://www.amazon.de/dp/B07DD5YHMH' };
 const APKI = {
   de:{info:'Anleitung zur Android-App',t:'SelfBike für Android',
