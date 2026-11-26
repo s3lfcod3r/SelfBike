@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.42 · November 2026
+- 🇬🇧 Start-page header: Help is now a proper oval button (icon + “Help”) like the APK button; the language selector shows the short code (DE, EN …) to keep the row tidy.
+- 🇩🇪 Startseiten-Kopfzeile: Hilfe ist jetzt ein richtiger ovaler Button (Symbol + „Hilfe“) wie der APK-Button; das Sprachfeld zeigt das Kürzel (DE, EN …), damit die Zeile aufgeräumt bleibt.
+
+---
+
 ## 1.10.41 · November 2026
 - 🇬🇧 Help & FAQ now reachable from a “?” button in the start-page header (more visible than the footer link).
 - 🇩🇪 Hilfe & FAQ jetzt über einen „?“-Button oben in der Kopfzeile der Startseite erreichbar (sichtbarer als der Fußzeilen-Link).
