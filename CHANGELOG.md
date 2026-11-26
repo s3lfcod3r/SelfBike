@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.56 · November 2026
+- 🇬🇧 The campaign bar in the "Done" window and the README badge now update automatically with every Ko-fi contribution – no new version needed for each new total.
+- 🇩🇪 Der Aktionsbalken im „Erledigt“-Fenster und das README-Badge aktualisieren sich jetzt automatisch bei jedem Ko-fi-Beitrag – kein neues Update mehr für jeden neuen Stand.
+
+---
+
 ## 1.10.55 · November 2026
 - 🇬🇧 Smart System: you can now reset the ride statistics per assist mode (distance and energy) — the total odometer and operating hours stay untouched. Still a beta that needs confirming on a real Smart System bike. The BES2 button of the same name is confirmed working and no longer marked beta.
 - 🇩🇪 Smart System: Die Fahrstatistik je Fahrmodus (Strecke und Energie) lässt sich jetzt zurücksetzen — Gesamt-Kilometerstand und Betriebsstunden bleiben unberührt. Noch Beta, muss auf einem echten Smart-System-Rad bestätigt werden. Der gleichnamige BES2-Knopf ist bestätigt und nicht mehr als Beta markiert.
