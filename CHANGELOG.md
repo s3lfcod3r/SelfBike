@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.61 · November 2026
+- 🇬🇧 Contribute to the list: you can only submit with a real model name now — brand + year alone (e.g. "Cube 2022") or just the internal number (e.g. "KTM 023310103") no longer goes through. The send button stays off and a hint asks for the real name, so the list needs far less cleanup.
+- 🇩🇪 Beitragen zur Liste: Abschicken geht jetzt nur noch mit echtem Modellnamen — nur Marke + Jahr (z. B. „Cube 2022") oder die interne Nummer (z. B. „KTM 023310103") wird nicht mehr durchgelassen. Der Senden-Knopf bleibt aus und ein Hinweis bittet um den echten Namen, das spart viel Aufräumen.
+
+---
+
 ## 1.10.60 · November 2026
 - 🇬🇧 Compatibility list: added the Scor 6080Z GX (Smart System) from a reader's readout, and the Connect Module BCM3100 now shows its name.
 - 🇩🇪 Kompatibilitätsliste: Scor 6080Z GX (Smart System) aus einem Leser-Protokoll ergänzt, und das Connect Module BCM3100 wird jetzt mit Namen angezeigt.
