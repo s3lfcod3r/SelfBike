@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.41 · November 2026
+- 🇬🇧 Help & FAQ now reachable from a “?” button in the start-page header (more visible than the footer link).
+- 🇩🇪 Hilfe & FAQ jetzt über einen „?“-Button oben in der Kopfzeile der Startseite erreichbar (sichtbarer als der Fußzeilen-Link).
+
+---
+
 ## 1.10.40 · November 2026
 - 🇬🇧 New Help & FAQ page (hilfe.html) with the most common questions and fixes, especially connection problems (wrong cable, charger instead of OTG, Micro-USB vs USB-C, Android permission). Linked from the start page and the connect screen, all 12 languages.
 - 🇩🇪 Neue Hilfe- & FAQ-Seite (hilfe.html) mit den häufigsten Fragen und Lösungen, vor allem zu Verbindungsproblemen (falsches Kabel, Netzteil statt OTG, Micro-USB vs. USB-C, Android-Erlaubnis). Verlinkt von der Startseite und vom Verbinden-Bildschirm, in allen 12 Sprachen.

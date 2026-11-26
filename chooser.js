@@ -192,7 +192,7 @@ function applyCards(code){
   $('t-open2').textContent = s.open; $('t-demo2').textContent = s.demo;
   $('t-support').textContent = s.support;
   { const cc = $('t-compat'); if (cc) cc.textContent = s.compat; }
-  { const hc = $('t-help'); if (hc) hc.textContent = s.help; }
+  { const ht = $('helpTop'); if (ht) { ht.setAttribute('aria-label', s.help); ht.setAttribute('title', s.help); } }
 }
 
 // Rechtshinweis-Fenster
