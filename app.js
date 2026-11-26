@@ -582,7 +582,9 @@ async function deleteSelectedFaults(items) {
     if (encErr) toast(t('clr.encErr'), 'err');
     else if (!deleted && gate) toast(t('clr.denied'), 'err');
     else if (!deleted) toast(t('clr.none'), 'warn');
-    else toast(reappeared ? t('clr.doneActive', { n: deleted, a: reappeared }) : t('clr.selDone', { n: deleted }), 'ok');
+    else if (reappeared) toast(t('clr.doneActive', { n: deleted, a: reappeared }), 'warn');
+    // Sauber gelöscht: Erfolgs-Fenster mit Ko-fi-Ziel (gleiche Karte wie beim Speichern); die Fehlerliste bleibt offen.
+    else showSuccessKofi(t('clr.doneOk'), t('clr.selDone', { n: deleted }), { closeOnDone: false });
   } catch (e) {
     toast(t('msg.readError', { error: e.message }), 'err');
   } finally {
@@ -1151,7 +1153,30 @@ function progDone(kind) {
   $('progKofi').classList.toggle('hidden', kind !== 'ok');
   $('progDone').classList.remove('hidden');
 }
-$('progDone').onclick = () => { $('progSheet').classList.remove('open'); closePage(); };
+// „Fertig" schließt das Fortschritts-Fenster. Beim Verbinden/Speichern danach die Seite schließen (closePage),
+// beim Fehler-Löschen nur das Fenster (die Fehlerliste bleibt offen). progOnDone = optionaler Folgeschritt.
+let progCloseOnDone = true;
+let progOnDone = null;
+$('progDone').onclick = () => {
+  $('progSheet').classList.remove('open');
+  if (progCloseOnDone) closePage();
+  const after = progOnDone; progOnDone = null;
+  if (after) { try { after(); } catch (e) { /* egal */ } }
+};
+// Erfolgs-Fenster mit Ko-fi-Ziel (gleiche Karte wie beim Speichern): 100 %-Ring, Statuszeile, Spenden-Balken, „Fertig".
+function showSuccessKofi(title, statusText, { closeOnDone = true, onDone = null } = {}) {
+  $('progTitle').textContent = title;
+  $('progLog').textContent = '';
+  $('progLog').classList.add('hidden');
+  $('progNudge')?.classList.add('hidden');
+  $('progStop')?.classList.add('hidden');
+  progCloseOnDone = closeOnDone;
+  progOnDone = onDone;
+  ring(1);
+  progStatus(statusText, 'ok');
+  progDone('ok'); // zeigt die Ko-fi-Karte (Danke + Live-Goal-Balken + Ko-fi-Knopf) und den „Fertig"-Knopf
+  $('progSheet').classList.add('open');
+}
 
 // onStatus: Fortschritt für die Anzeige (Speicherort wählen, dann „lese n/gesamt“)
 async function saveBackup(change, onStatus = () => {}) {
@@ -1196,6 +1221,7 @@ $('confirmGo').onclick = async () => {
   $('progDone').classList.add('hidden');
   progStatus(t('msg.backupReading'));
   ring(0);
+  progCloseOnDone = true; progOnDone = null; // „Fertig" schließt nach dem Speichern die Seite (Standard)
   $('progSheet').classList.add('open');
   const total = plan.steps.length || 1;
   let done = 0;
@@ -1383,6 +1409,7 @@ function diagRingStart(title) {
   const stop = $('progStop'); if (stop) { stop.classList.remove('hidden'); stop.onclick = () => { diag.stop = true; }; }
   ring(0); progStatus('');
   acquireWake();
+  progCloseOnDone = true; progOnDone = null; // „Fertig" schließt nach dem Scan die Seite (Standard)
   $('progSheet').classList.add('open');
 }
 function diagRing(frac, text) { ring(frac); if (text != null) progStatus(text); }
@@ -1760,12 +1787,15 @@ async function refresh() {
   if (!demo) { try { window.sbReadStat && window.sbReadStat('smart', lang()); } catch (e) {} }
   renderAll();
   if (stack.length) drawPage();
-  // kurz „Verbunden“ zeigen, dann automatisch schließen (kein OK-Klick nötig) – das Beitragen-Angebot
-  // kommt erst danach, damit es sich nicht über das Verbunden-Fenster schiebt.
-  setTimeout(() => {
-    $('progSheet').classList.remove('open'); $('progLog').classList.remove('hidden');
-    if (!demo) setTimeout(() => { try { openContributeSmart({ auto: true }); } catch (e) {} }, 300);
-  }, 800);
+  // Erfolgreich ausgelesen (100 %): bestätigen und dezent zum Unterstützen einladen – gleiche Ko-fi-Karte wie beim
+  // Speichern. Das Beitragen-Angebot (Rad in die Liste) kommt erst nach „Fertig", damit sich nichts überlagert.
+  showSuccessKofi(t('msg.connectTitle'), t('msg.readOk'), {
+    closeOnDone: true,
+    onDone: () => {
+      $('progLog').classList.remove('hidden');
+      if (!demo) setTimeout(() => { try { openContributeSmart({ auto: true }); } catch (e) {} }, 300);
+    },
+  });
 }
 
 async function connectWith(u, isDemo) {
