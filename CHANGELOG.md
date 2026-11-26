@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.52 · November 2026
+- 🇬🇧 The "Done" window now shows the current campaign: an AI server for the Self projects, with a progress bar (amount raised of €4,600). Voluntary – SelfBike stays free and fully usable.
+- 🇩🇪 Im „Erledigt“-Fenster steht jetzt die aktuelle Aktion: ein KI-Server für die Self-Projekte, mit Fortschrittsbalken (Stand von 4.600 €). Freiwillig – SelfBike bleibt kostenlos und voll nutzbar.
+
+---
+
 ## 1.10.51 · November 2026
 - 🇬🇧 BES2: reset ride statistics (beta) via the Bosch routine 0x0352 – clears only the per-mode statistics (distance/energy), NOT the total odometer or operating hours (the app verifies they stay unchanged). In the ride-data window.
 - 🇩🇪 BES2: Fahrstatistik zurücksetzen (Beta) über die Bosch-Routine 0x0352 – setzt nur die Statistik je Fahrmodus (Strecke/Energie) zurück, NICHT den Gesamt-km-Stand oder die Betriebsstunden (die App prüft, dass sie gleich bleiben). Im Fahrdaten-Fenster.
