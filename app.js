@@ -1,6 +1,6 @@
 // SelfBike – Startseite (index.html). Eigene Datei statt Inline-Skript, damit die CSP kein 'unsafe-inline' braucht.
 import { McspUsb } from './lib/mcsp-usb.js';
-import { BikeReader, DISPLAY_LANGUAGES } from './lib/bike-reader.js';
+import { BikeReader, DISPLAY_LANGUAGES, RESET_RIDE_STATS } from './lib/bike-reader.js';
 import { READ_PLAN, CORE_PLAN, DIAG_PLAN } from './lib/datapoints.js';
 import { hex, pbSummary, RPC } from './lib/messagebus.js';
 import { CLEAR_TARGETS, CMD, enableClear, disableClear, clearPayload, deleteIssuePayload, isClearable } from './lib/fault-actions.js';
@@ -258,6 +258,47 @@ function modeStatsHtml() {
     <span style="display:flex;justify-content:space-between"><span class="t">${esc(m.name)}</span><span class="kvv" style="color:var(--self-text);font-weight:600">${esc(km(m.distance, 1))}${m.energy ? ` · ${esc(fmtNum(m.energy))} Wh` : ''}${m.energy && m.distance >= 100 ? ` · ${esc(fmtNum(m.energy / (m.distance / 1000), 2))} Wh/km` : ''}</span></span>
     <span style="height:6px;border-radius:6px;background:var(--self-bg-3,#1c2333);overflow:hidden"><span style="display:block;height:100%;width:${(m.distance / max * 100).toFixed(1)}%;background:var(--self-teal)"></span></span></div>`).join('')}</div>
     <p class="explain">${esc(t('ride.modesFoot'))}</p>`;
+}
+
+// Fahrstatistik je Fahrmodus zurücksetzen (Beta, Smart System). Parameterloser Callable am Antrieb (4237).
+// Tacho-Schutz: Gesamt-Kilometerstand (6168) vor und nach dem Reset vergleichen – ändert er sich, wird gewarnt.
+// Noch nicht auf einem echten Smart-System bestätigt; in der Demo nur simuliert.
+function bindStatsReset() {
+  const b = $('smartStatsResetBtn');
+  if (b) b.onclick = () => smartResetRideStats();
+}
+async function smartResetRideStats() {
+  const b = $('smartStatsResetBtn');
+  const res = $('smartStatsResetRes');
+  if (!reader || busy) return;
+  if (!confirm(t('ride.statsResetConfirm'))) return;
+  if (b) b.disabled = true;
+  if (res) res.textContent = t('ride.statsResetDoing');
+  busy = true;
+  try {
+    if (demo) { await sleep(500); if (res) res.textContent = t('ride.statsResetOkKept'); toast(t('ride.statsResetOk'), 'ok'); return; }
+    // Gesamt-Kilometerstand vor dem Reset merken (roh), um danach gegenzuprüfen, dass der Tacho nicht angefasst wurde.
+    let odoBefore = null;
+    try { const r = await reader.read(6168); if (r.status === 0) odoBefore = hex(r.payload); } catch (e) { /* kein Tacho lesbar */ }
+    const r = await reader.request(RESET_RIDE_STATS, RPC, []);
+    if (r.status !== 0) { if (res) res.textContent = t('ride.statsResetFail'); toast(t('ride.statsResetFail'), 'err'); return; }
+    let odoKept = true;
+    try { if (odoBefore != null) { const a = await reader.read(6168); if (a.status === 0) odoKept = hex(a.payload) === odoBefore; } } catch (e) { /* egal */ }
+    if (res) res.textContent = odoKept ? t('ride.statsResetOkKept') : t('ride.statsResetWarnOdo');
+    toast(t(odoKept ? 'ride.statsResetOk' : 'ride.statsResetWarnOdo'), odoKept ? 'ok' : 'warn');
+    // Statistik frisch lesen, damit die genullten Werte sichtbar werden.
+    modeStats = null;
+    const dp = DIAG_BY_KEY.get('rideStats');
+    if (dp) { try { S.rideStats = await reader.readPoint(dp); } catch (e) { /* bleibt alt */ } }
+    try { await ensureModeStats(); } catch (e) { /* ohne Fahrmodus-Statistik */ }
+    if (stack.length && stack[stack.length - 1].name === 'stats') drawPage();
+  } catch (e) {
+    if (res) res.textContent = e.message;
+    toast(t('msg.readError', { error: e.message }), 'err');
+  } finally {
+    busy = false;
+    const bb = $('smartStatsResetBtn'); if (bb) bb.disabled = false;
+  }
 }
 
 // Unterbrochene Änderung (Kabel/Browser weg): zeigen, welcher Schritt im Rad angekommen ist
@@ -1028,7 +1069,15 @@ const PAGES = {
     };
   },
 
-  stats() { return { title: t('ride.statsTitle'), html: statsHtml() }; },
+  stats() {
+    const resetBlock = reader
+      ? `<div class="group noico" style="margin-top:16px">
+          <p class="explain" style="margin:0 0 10px">${esc(t('ride.statsResetNote'))}</p>
+          <button class="btn-big" id="smartStatsResetBtn" data-tip="tip.saveToBike">${esc(t('ride.statsReset'))}</button>
+          <p class="desc" id="smartStatsResetRes" style="text-align:center;margin-top:8px"></p>
+        </div>` : '';
+    return { title: t('ride.statsTitle'), html: statsHtml() + resetBlock, bind: bindStatsReset };
+  },
   diagnose() {
     const n = diag.map.size;
     const btn = (id, label, cls = '') => `<button class="row${cls ? ' ' + cls : ''}" id="${id}"><span class="t">${esc(label)}</span></button>`;
