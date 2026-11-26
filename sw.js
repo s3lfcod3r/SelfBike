@@ -1,26 +1,28 @@
-/* SelfBike Service Worker – immer aktuell mit Internet, offline aus dem Cache.
+/* SelfBike Service Worker – immer aktuell mit Internet, komplett offline danach.
  *
- * Mit Internet: App-Dateien (Seiten, JS, CSS) werden IMMER frisch vom Server geholt
- * (mit Revalidierung), damit man automatisch die neueste Version benutzt. Ohne Netz
- * kommen sie aus dem Cache, den der letzte Online-Besuch gefüllt hat.
+ * Beim ersten Online-Besuch werden ALLE App-Dateien aus sw-precache.json vorgeladen
+ * (Seiten, Skripte, Sprachen, Bilder, Schriften). Danach läuft die App auch ohne Netz
+ * vollständig – egal, welche Seite man zuerst geöffnet hat. Mit Internet wird App-Logik
+ * immer frisch geholt (Revalidierung), damit man automatisch die neueste Version benutzt.
  *
  * Smart System (BES3) wird im Browser übersetzt → offline voll nutzbar.
  * BES2 schickt die Werte zum Übersetzen an einen Server (andere Origin) – das wird hier
  * NICHT abgefangen und braucht Internet. Zähl-Ping und Beitragen (fremde Origin) laufen
  * offline einfach ins Leere, ohne die App zu stören.
  */
-const CACHE = 'selfbike-offline-v2';
-
-const CORE = [
-  './', './index.html', './smart.html', './gen2-gen4.html',
-  './kompatibilitaet.html', './hilfe.html',
-  './app.js', './chooser.js', './lib/version.js', './lib/i18n.js',
-];
+const CACHE = 'selfbike-offline-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => Promise.allSettled(CORE.map((u) => cache.add(u))))
+    fetch('sw-precache.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) =>
+        caches.open(CACHE).then((c) =>
+          // Jede Datei einzeln (allSettled) laden, damit eine fehlende nicht alles stoppt.
+          Promise.allSettled(['./', ...list].map((u) => c.add(new Request(u, { cache: 'reload' }))))
+        )
+      )
+      .catch(() => {})
       .then(() => self.skipWaiting())
   );
 });
@@ -50,7 +52,6 @@ self.addEventListener('fetch', (event) => {
 
   if (isAppLogic) {
     event.respondWith(
-      // „no-cache": beim Server nachfragen (ETag) – schnell bei unverändert, frisch bei Änderung.
       fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (cacheable(res)) {
