@@ -6,8 +6,8 @@ Neueste Version zuerst.
 ---
 
 ## 1.10.66 · November 2026
-- 🇬🇧 Start page: the BES2 card now leads with a big "BES2" (instead of "Kiox · Nyon · Intuvia"), and both cards use an icon of the real connector face in SelfBike colors — round connector for BES2, rectangular connector for BES3 / Smart System.
-- 🇩🇪 Startseite: Die BES2-Karte zeigt jetzt groß „BES2" (statt „Kiox · Nyon · Intuvia"), und beide Karten nutzen als Icon die echte Stecker-Front in SelfBike-Farben — runder Stecker für BES2, eckiger Stecker für BES3 / Smart System.
+- 🇬🇧 Start page: both system cards now lead with the big code name — "BES2" (instead of "Kiox · Nyon · Intuvia") and "BES3" (instead of "Smart System") — and use an icon of the real connector face in SelfBike colors (round connector for BES2, rectangular for BES3).
+- 🇩🇪 Startseite: Beide System-Karten zeigen jetzt groß den Code — „BES2" (statt „Kiox · Nyon · Intuvia") und „BES3" (statt „Smart System") — und nutzen als Icon die echte Stecker-Front in SelfBike-Farben (runder Stecker für BES2, eckiger für BES3).
 
 ---
 

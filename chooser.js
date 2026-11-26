@@ -196,7 +196,7 @@ function applyCards(code){
   $('t-bes2f2').textContent = 'Purion · BDU2xx–4xx';
   $('t-bes2f3').textContent = s.year + ' ' + s.since + ' ~2014';
   $('t-bes2f4').textContent = s.pcOnly;
-  $('t-ssk').textContent = 'BES3';
+  $('t-ssk').textContent = '';
   $('t-ssf1').textContent = s.disp + ': Kiox 300 / 500';
   $('t-ssf2').textContent = 'Controller & LED-Remote';
   $('t-ssf3').textContent = s.year + ' ' + s.since + ' ~2022';
