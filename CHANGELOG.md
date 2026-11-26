@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.65 · November 2026
+- 🇬🇧 Support: the contact note now clearly asks for the support package (the "Support" button creates it) instead of a vague "read-out log" — on the start page and the help page — so it's obvious what to send.
+- 🇩🇪 Support: Der Kontakt-Hinweis bittet jetzt klar um das Support-Paket (erstellt der „Support"-Knopf) statt um ein vages „Auslese-Protokoll" — auf Start- und Hilfe-Seite — damit klar ist, was zu schicken ist.
+
+---
+
 ## 1.10.64 · November 2026
 - 🇬🇧 Support: the help page now asks you to include your read-out log, and the "Support package" dialog is finally translated into all 12 languages (it used to be German-only) — so everyone gets the hint to send the diagnostic file.
 - 🇩🇪 Support: Die Hilfe-Seite bittet jetzt darum, das Auslese-Protokoll mitzuschicken, und der „Support-Paket"-Dialog ist endlich in alle 12 Sprachen übersetzt (vorher nur Deutsch) — so bekommt jeder den Hinweis, die Diagnose-Datei zu senden.
