@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.57 · November 2026
+- 🇬🇧 After a successful read ("Read successful", 100%) and after clearing faults, SelfBike now shows the same friendly confirmation with the campaign goal — the gentle "the project is free, support it if you like" note, just like the window after saving a change.
+- 🇩🇪 Nach erfolgreichem Auslesen („Auslesen erfolgreich", 100 %) und nach dem Fehler-Löschen zeigt SelfBike jetzt dieselbe freundliche Bestätigung mit dem Aktions-Ziel — der dezente „Das Projekt ist kostenlos, unterstütze es, wenn du magst"-Hinweis, genau wie im Fenster nach einer Änderung.
+
+---
+
 ## 1.10.56 · November 2026
 - 🇬🇧 The campaign bar in the "Done" window and the README badge now update automatically with every Ko-fi contribution – no new version needed for each new total.
 - 🇩🇪 Der Aktionsbalken im „Erledigt“-Fenster und das README-Badge aktualisieren sich jetzt automatisch bei jedem Ko-fi-Beitrag – kein neues Update mehr für jeden neuen Stand.
