@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.38 · November 2026
+- 🇬🇧 Contribute to list: when the bike name is only an internal code (e.g. „Focus D644518402“), a hint now asks you to enter the real model name before sending – so the list stays readable (12 languages).
+- 🇩🇪 Zur-Liste-beitragen: Wenn der Rad-Name nur ein interner Code ist (z. B. „Focus D644518402“), bittet dich jetzt ein Hinweis, vor dem Senden den echten Modellnamen einzutragen – damit die Liste lesbar bleibt (12 Sprachen).
+
+---
+
 ## 1.10.37 · November 2026
 - 🇬🇧 BES2: fault tips no longer point to the Flow app (it is only for the Smart System) – now: switch the bike off and on, otherwise see a dealer, who can also install a software update. The settings tab is now called "Bike settings" with a highlighted icon, so it is not mistaken for app settings (Smart and BES2).
 - 🇩🇪 BES2: Die Fehler-Tipps verweisen nicht mehr auf die Flow-App (die gibt es nur für das Smart System) – jetzt: Rad aus- und einschalten, sonst zum Fachhändler, der auch ein Software-Update aufspielen kann. Der Einstellungs-Reiter heißt jetzt „Rad-Einstellungen“ mit hervorgehobenem Symbol, damit man ihn nicht für App-Einstellungen hält (Smart und BES2).
