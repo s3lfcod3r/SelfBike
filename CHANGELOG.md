@@ -11,6 +11,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.52 · November 2026
+- 🇬🇧 Offline fix: the demo (smart.html?demo=1 / gen2-gen4.html?demo=1) now also loads offline – the cache now ignores the query, so a page opened with ?demo=1 matches the preloaded page.
+- 🇩🇪 Offline-Fix: Auch die Demo (smart.html?demo=1 / gen2-gen4.html?demo=1) lädt jetzt offline – der Cache ignoriert die Query, sodass eine mit ?demo=1 geöffnete Seite die vorgeladene Seite trifft.
+
+---
+
 ## 1.10.51 · November 2026
 - 🇬🇧 BES2: reset ride statistics (beta) via the Bosch routine 0x0352 – clears only the per-mode statistics (distance/energy), NOT the total odometer or operating hours (the app verifies they stay unchanged). In the ride-data window.
 - 🇩🇪 BES2: Fahrstatistik zurücksetzen (Beta) über die Bosch-Routine 0x0352 – setzt nur die Statistik je Fahrmodus (Strecke/Energie) zurück, NICHT den Gesamt-km-Stand oder die Betriebsstunden (die App prüft, dass sie gleich bleiben). Im Fahrdaten-Fenster.

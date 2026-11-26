@@ -60,7 +60,8 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        // Offline: Query ignorieren, damit z. B. smart.html?demo=1 die vorgeladene smart.html trifft.
+        .catch(() => caches.match(req, { ignoreSearch: true }))
     );
     return;
   }
@@ -68,7 +69,7 @@ self.addEventListener('fetch', (event) => {
   // Bilder/Schriften u. a.: schnell aus dem Cache, im Hintergrund aktualisieren.
   event.respondWith(
     caches.open(CACHE).then((cache) =>
-      cache.match(req).then((cached) => {
+      cache.match(req, { ignoreSearch: true }).then((cached) => {
         const fromNet = fetch(req).then((res) => {
           if (cacheable(res)) cache.put(req, res.clone());
           return res;
