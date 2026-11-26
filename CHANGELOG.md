@@ -5,6 +5,18 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.60 · November 2026
+- 🇬🇧 Compatibility list: added the Scor 6080Z GX (Smart System) from a reader's readout, and the Connect Module BCM3100 now shows its name.
+- 🇩🇪 Kompatibilitätsliste: Scor 6080Z GX (Smart System) aus einem Leser-Protokoll ergänzt, und das Connect Module BCM3100 wird jetzt mit Namen angezeigt.
+
+---
+
+## 1.10.59 · November 2026
+- 🇬🇧 README: the campaign banner now shows the live amount raised (drawn by the self-goal service), just like the badge and the bar in the app.
+- 🇩🇪 README: Das Aktionsbanner zeigt jetzt den Live-Stand (vom Dienst self-goal gezeichnet), genau wie das Badge und der Balken in der App.
+
+---
+
 ## 1.10.58 · November 2026
 - 🇬🇧 Smart System: the ride-statistics reset is confirmed working on a real bike and is no longer marked beta.
 - 🇩🇪 Smart System: Das Zurücksetzen der Fahrstatistik ist auf einem echten Rad bestätigt und nicht mehr als Beta markiert.
