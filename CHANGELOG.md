@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.43 · November 2026
+- 🇬🇧 FAQ: the privacy answer is now accurate – BES2 values are decoded via a server, after a read-out an anonymous ping counts usage and country, and list contributions store model codes only. No account, no serial numbers.
+- 🇩🇪 FAQ: Die Datenschutz-Antwort ist jetzt korrekt – BES2-Werte werden über einen Server dekodiert, nach dem Auslesen zählt ein anonymer Ping Nutzung und Land, und Listen-Beiträge speichern nur Modell-Codes. Kein Konto, keine Seriennummern.
+
+---
+
 ## 1.10.42 · November 2026
 - 🇬🇧 Start-page header: Help is now a proper oval button (icon + “Help”) like the APK button; the language selector shows the short code (DE, EN …) to keep the row tidy.
 - 🇩🇪 Startseiten-Kopfzeile: Hilfe ist jetzt ein richtiger ovaler Button (Symbol + „Hilfe“) wie der APK-Button; das Sprachfeld zeigt das Kürzel (DE, EN …), damit die Zeile aufgeräumt bleibt.
