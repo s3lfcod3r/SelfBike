@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.64 · November 2026
+- 🇬🇧 Support: the help page now asks you to include your read-out log, and the "Support package" dialog is finally translated into all 12 languages (it used to be German-only) — so everyone gets the hint to send the diagnostic file.
+- 🇩🇪 Support: Die Hilfe-Seite bittet jetzt darum, das Auslese-Protokoll mitzuschicken, und der „Support-Paket"-Dialog ist endlich in alle 12 Sprachen übersetzt (vorher nur Deutsch) — so bekommt jeder den Hinweis, die Diagnose-Datei zu senden.
+
+---
+
 ## 1.10.63 · November 2026
 - 🇬🇧 Start page: the BES2 year now reads "from ~2014" instead of "~2014–2021" — Bosch kept building BES2 alongside the Smart System well into 2023+ (e.g. Winora Sinus R5 2023).
 - 🇩🇪 Startseite: Das BES2-Baujahr steht jetzt „ab ~2014" statt „~2014–2021" — Bosch hat BES2 noch lange parallel zum Smart System gebaut, bis 2023+ (z. B. Winora Sinus R5 2023).

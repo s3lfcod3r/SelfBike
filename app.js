@@ -1729,12 +1729,12 @@ function openSupport() {
     ov = document.createElement('div'); ov.id = 'supportOv';
     ov.style.cssText = 'position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
     ov.innerHTML = '<div style="max-width:440px;width:100%;background:var(--self-bg-1);border:1px solid var(--self-line-strong);border-radius:16px;padding:18px">'
-      + '<h3 style="margin:0 0 8px;font-size:16px">Support-Paket (.zip)</h3>'
-      + '<p class="explain" style="margin:0 0 12px">Packt automatisch alles für die Fehlersuche zusammen — <b>alle im Browser gespeicherten Auslese-Protokolle</b> (persönliche Adressen ausgelassen), Änderungs-Protokoll und Sitzungs-Log — als eine ZIP zum Schicken an info@selfcoder.de. <b>Du musst nichts anhängen.</b> Screenshots oder Fotos sind optional.</p>'
+      + '<h3 style="margin:0 0 8px;font-size:16px">' + esc(t('sup.title')) + '</h3>'
+      + '<p class="explain" style="margin:0 0 12px">' + esc(t('sup.explain')) + '</p>'
       + '<input type="file" id="supAtt" multiple accept="image/*,.txt,.json,.pdf,.log" style="width:100%;margin-bottom:14px;color:var(--self-text)">'
       + '<div style="display:flex;gap:8px">'
-      + '<button id="supCancel" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--self-line-strong);background:transparent;color:var(--self-text);font:inherit;cursor:pointer">Abbrechen</button>'
-      + '<button id="supMake" style="flex:1;padding:10px;border-radius:10px;border:0;background:var(--self-teal);color:#042;font:inherit;font-weight:700;cursor:pointer">Paket erstellen</button>'
+      + '<button id="supCancel" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--self-line-strong);background:transparent;color:var(--self-text);font:inherit;cursor:pointer">' + esc(t('sup.cancel')) + '</button>'
+      + '<button id="supMake" style="flex:1;padding:10px;border-radius:10px;border:0;background:var(--self-teal);color:#042;font:inherit;font-weight:700;cursor:pointer">' + esc(t('sup.make')) + '</button>'
       + '</div></div>';
     document.body.appendChild(ov);
     $('supCancel').onclick = () => ov.remove();
