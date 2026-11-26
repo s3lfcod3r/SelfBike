@@ -6,6 +6,8 @@ import android.content.ActivityNotFoundException
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -18,6 +20,7 @@ import android.util.Base64
 import android.view.WindowManager
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -48,6 +51,8 @@ class MainActivity : ComponentActivity() {
     private var mainProxy: JavaScriptReplyProxy? = null
 
     private var printView: WebView? = null
+    /** Offline-Schutz: schon einmal versucht, aus dem Cache zu laden (verhindert Endlosschleife). */
+    private var triedCache = false
     private var fileCallback: ValueCallback<Array<Uri>>? = null
     private var pendingSave: Pair<ByteArray, () -> Unit>? = null
 
@@ -84,6 +89,9 @@ class MainActivity : ComponentActivity() {
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             mediaPlaybackRequiresUserGesture = true
             userAgentString = "$userAgentString SelfBikeApp/${BuildConfig.VERSION_NAME}"
+            // Offline: Mit Netz frisch aus dem Netz laden (und dabei cachen), ohne Netz aus dem Cache.
+            // Zusätzlich sorgt der Service Worker der Seite dafür, dass das Smart System offline läuft.
+            cacheMode = if (isOnline()) WebSettings.LOAD_DEFAULT else WebSettings.LOAD_CACHE_ELSE_NETWORK
         }
 
         bridge = UsbBridge(this) { json -> main.post { mainProxy?.postMessage(json) } }
@@ -104,6 +112,25 @@ class MainActivity : ComponentActivity() {
                 if (u.scheme == "blob" || u.scheme == "data" || u.scheme == "about") return false
                 openExternal(u)
                 return true
+            }
+
+            override fun onPageFinished(view: WebView, url: String?) {
+                // Erfolgreich geladen → für den nächsten Versuch zurücksetzen.
+                if (url != null && url.startsWith(BuildConfig.START_URL)) triedCache = false
+            }
+
+            override fun onReceivedError(view: WebView, req: WebResourceRequest, err: WebResourceError) {
+                // Nur die Hauptseite ohne Netz abfangen. Unterressourcen bedient der Service Worker/Cache.
+                if (!req.isForMainFrame || req.url.host != SITE_HOST) return
+                if (!triedCache) {
+                    // Einmal gezielt aus dem Cache laden (auch veraltet), falls schon mal online geladen wurde.
+                    triedCache = true
+                    view.settings.cacheMode = WebSettings.LOAD_CACHE_ELSE_NETWORK
+                    view.loadUrl(BuildConfig.START_URL)
+                } else {
+                    // Nichts im Cache (noch nie mit Netz geöffnet) → freundlicher Offline-Hinweis.
+                    showOffline(view)
+                }
             }
         }
         web.webChromeClient = object : WebChromeClient() {
@@ -189,6 +216,43 @@ class MainActivity : ComponentActivity() {
             pendingSave = bytes to done
             try { createDoc.launch(name) } catch (_: Exception) { pendingSave = null; done() }
         }
+    }
+
+    /** Ist gerade eine Internetverbindung da? */
+    private fun isOnline(): Boolean {
+        return try {
+            val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+            val net = cm.activeNetwork ?: return false
+            val caps = cm.getNetworkCapabilities(net) ?: return false
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        } catch (_: Exception) { false }
+    }
+
+    /** Offline und noch nichts gespeichert: kurzer Hinweis mit „Erneut versuchen". */
+    private fun showOffline(view: WebView) {
+        val retry = BuildConfig.START_URL
+        val html = """
+            <!doctype html><html><head><meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <style>
+              html,body{margin:0;height:100%;background:#080C11;color:#e7eef2;
+                font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+                display:flex;align-items:center;justify-content:center;text-align:center}
+              .box{max-width:340px;padding:28px}
+              h1{font-size:20px;margin:0 0 12px;color:#43d3ad}
+              p{font-size:15px;line-height:1.55;color:#aab8c2;margin:0 0 20px}
+              a{display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid #2aa98c;
+                color:#43d3ad;text-decoration:none;font-weight:700}
+            </style></head><body><div class="box">
+              <h1>Keine Verbindung</h1>
+              <p>SelfBike muss einmal mit Internet geöffnet werden, damit es danach offline läuft.
+                 Bitte verbinde dich kurz mit dem Internet.<br><br>
+                 SelfBike needs to be opened once with internet so it can then work offline.
+                 Please connect to the internet briefly.</p>
+              <a href="$retry">Erneut versuchen · Retry</a>
+            </div></body></html>
+        """.trimIndent()
+        view.loadDataWithBaseURL(BuildConfig.START_URL, html, "text/html", "utf-8", BuildConfig.START_URL)
     }
 
     private fun openExternal(u: Uri) {
