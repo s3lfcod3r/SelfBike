@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.40 · November 2026
+- 🇬🇧 New Help & FAQ page (hilfe.html) with the most common questions and fixes, especially connection problems (wrong cable, charger instead of OTG, Micro-USB vs USB-C, Android permission). Linked from the start page and the connect screen, all 12 languages.
+- 🇩🇪 Neue Hilfe- & FAQ-Seite (hilfe.html) mit den häufigsten Fragen und Lösungen, vor allem zu Verbindungsproblemen (falsches Kabel, Netzteil statt OTG, Micro-USB vs. USB-C, Android-Erlaubnis). Verlinkt von der Startseite und vom Verbinden-Bildschirm, in allen 12 Sprachen.
+
+---
+
 ## 1.10.39 · November 2026
 - 🇬🇧 Smart System: more control units now recognised by name – Purion 400 (BHU3500), plus LED Remote and Mini Remote variants. Compatibility list rounded out. Naming only, no new access.
 - 🇩🇪 Smart System: mehr Bedienteile werden jetzt mit Namen erkannt – Purion 400 (BHU3500) sowie LED-Remote- und Mini-Remote-Varianten. Kompatibilitätsliste ergänzt. Nur Benennung, kein neuer Zugriff.
