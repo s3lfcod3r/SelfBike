@@ -228,5 +228,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 
 <script type="module" src="chooser.js"></script>
 <script src="lib/legal.js"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>

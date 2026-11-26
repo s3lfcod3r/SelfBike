@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.44 · November 2026
+- 🇬🇧 Offline mode: after the first open with internet, SelfBike is cached and starts without a connection; it updates itself in the background when online again. The Smart System (BES3) is fully usable offline (it decodes locally); BES2 still needs internet to translate values.
+- 🇩🇪 Offline-Modus: Nach dem ersten Öffnen mit Internet wird SelfBike zwischengespeichert und startet ohne Verbindung; bei Internet aktualisiert es sich im Hintergrund. Das Smart System (BES3) ist komplett offline nutzbar (lokale Dekodierung); BES2 braucht fürs Übersetzen weiter Internet.
+
+---
+
 ## 1.10.43 · November 2026
 - 🇬🇧 FAQ: the privacy answer is now accurate – BES2 values are decoded via a server, after a read-out an anonymous ping counts usage and country, and list contributions store model codes only. No account, no serial numbers.
 - 🇩🇪 FAQ: Die Datenschutz-Antwort ist jetzt korrekt – BES2-Werte werden über einen Server dekodiert, nach dem Auslesen zählt ein anonymer Ping Nutzung und Land, und Listen-Beiträge speichern nur Modell-Codes. Kein Konto, keine Seriennummern.
