@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.50 · November 2026
+- 🇬🇧 Offline fix: on the first open with internet the app now preloads everything (all pages, scripts, languages, images), so it also works offline when you start on a page you hadn’t opened before – the earlier version only cached what you had already visited.
+- 🇩🇪 Offline-Fix: Beim ersten Öffnen mit Internet lädt die App jetzt alles vor (alle Seiten, Skripte, Sprachen, Bilder), damit sie auch offline funktioniert, wenn man auf einer vorher nicht geöffneten Seite startet – vorher wurde nur das Besuchte gecacht.
+
+---
+
 ## 1.10.49 · November 2026
 - 🇬🇧 Docs: README now mentions the Android app’s offline mode and the in-app update hint; small repo housekeeping.
 - 🇩🇪 Doku: README erwähnt jetzt den Offline-Modus der Android-App und den In-App-Update-Hinweis; kleines Repo-Aufräumen.
