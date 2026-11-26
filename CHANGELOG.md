@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.39 · November 2026
+- 🇬🇧 Smart System: more control units now recognised by name – Purion 400 (BHU3500), plus LED Remote and Mini Remote variants. Compatibility list rounded out. Naming only, no new access.
+- 🇩🇪 Smart System: mehr Bedienteile werden jetzt mit Namen erkannt – Purion 400 (BHU3500) sowie LED-Remote- und Mini-Remote-Varianten. Kompatibilitätsliste ergänzt. Nur Benennung, kein neuer Zugriff.
+
+---
+
 ## 1.10.38 · November 2026
 - 🇬🇧 Contribute to list: when the bike name is only an internal code (e.g. „Focus D644518402“), a hint now asks you to enter the real model name before sending – so the list stays readable (12 languages).
 - 🇩🇪 Zur-Liste-beitragen: Wenn der Rad-Name nur ein interner Code ist (z. B. „Focus D644518402“), bittet dich jetzt ein Hinweis, vor dem Senden den echten Modellnamen einzutragen – damit die Liste lesbar bleibt (12 Sprachen).
