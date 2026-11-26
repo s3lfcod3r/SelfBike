@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.68 · November 2026
+- 🇬🇧 Start page: refined the BES2 / BES3 connector icons (cleaner shapes) in exact SelfBike colors.
+- 🇩🇪 Startseite: Die BES2-/BES3-Stecker-Icons überarbeitet (sauberere Form) in echten SelfBike-Farben.
+
+---
+
 ## 1.10.67 · November 2026
 - 🇬🇧 Start page: the system titles (BES2 / BES3) are now centered and a bit larger, and the BES3 connector icon got its lower-right mounting hole.
 - 🇩🇪 Startseite: Die System-Titel (BES2 / BES3) sind jetzt zentriert und etwas größer, und das BES3-Stecker-Icon hat das Loch unten rechts bekommen.
