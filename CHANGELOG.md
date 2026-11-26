@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.51 · November 2026
+- 🇬🇧 BES2: reset ride statistics (beta) via the Bosch routine 0x0352 – clears only the per-mode statistics (distance/energy), NOT the total odometer or operating hours (the app verifies they stay unchanged). In the ride-data window.
+- 🇩🇪 BES2: Fahrstatistik zurücksetzen (Beta) über die Bosch-Routine 0x0352 – setzt nur die Statistik je Fahrmodus (Strecke/Energie) zurück, NICHT den Gesamt-km-Stand oder die Betriebsstunden (die App prüft, dass sie gleich bleiben). Im Fahrdaten-Fenster.
+
+---
+
 ## 1.10.50 · November 2026
 - 🇬🇧 Offline fix: on the first open with internet the app now preloads everything (all pages, scripts, languages, images), so it also works offline when you start on a page you hadn’t opened before – the earlier version only cached what you had already visited.
 - 🇩🇪 Offline-Fix: Beim ersten Öffnen mit Internet lädt die App jetzt alles vor (alle Seiten, Skripte, Sprachen, Bilder), damit sie auch offline funktioniert, wenn man auf einer vorher nicht geöffneten Seite startet – vorher wurde nur das Besuchte gecacht.

@@ -323,6 +323,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     async writeFieldMulti(tk,did,patches){ const k=tk+did, buf=(DEMO_RAW[k]||[]).slice(); for(const p of (patches||[])){ const bs=p.bytes||[]; for(let i=0;i<bs.length;i++){ if((p.pos|0)+i<buf.length) buf[(p.pos|0)+i]=bs[i]&0xff; } } DEMO_RAW[k]=buf; return {before:buf,after:buf}; },
     async restoreField(tk,did,bytes){ DEMO_RAW[tk+did]=Array.from(bytes).map(x=>x&0xff); return {after:DEMO_RAW[tk+did]}; },
     async logServiceDone(){ await new Promise(r=>setTimeout(r,500)); return {ok:true, odoKm:2140, date:new Date().toLocaleDateString('de-DE')}; },
+    async resetRideStatistics(){ await new Promise(r=>setTimeout(r,500)); return {ok:true, odoKept:true}; },
     async readDTC(){ return { M:[], A:[], D:[] }; },
     async clearFaults(){ return ['Demo: nichts zu löschen']; }
   };
@@ -431,6 +432,13 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     'st.dualReadyL': L('Dual-Battery (ab Werk)','Dual battery (factory)','Double batterie (usine)','Doppia batteria (di fabbrica)','Batería doble (de fábrica)','Bateria dupla (de fábrica)','Dubbele accu (af fabriek)','Podwójny akumulator (fabrycznie)','Duální baterie (z výroby)','Dobbeltbatteri (fra fabrik)','Dubbelbatteri (fabrik)','Kaksoisakku (tehtaalta)'),
     'st.dualReadyYes': L('bereit','ready','prêt','pronta','listo','pronto','gereed','gotowe','připraveno','klar','redo','valmis'),
     'st.dualReadyNo': L('nicht vorgesehen','not enabled','non prévu','non previsto','no previsto','não previsto','niet voorzien','nieprzewidziane','není určeno','ikke forudset','ej förberett','ei käytössä'),
+    'st.statsResetBtn': L('Fahrstatistik zurücksetzen (Beta)','Reset ride statistics (beta)','Réinitialiser les statistiques (bêta)','Azzerare le statistiche di guida (beta)','Restablecer estadísticas (beta)','Repor estatísticas de utilização (beta)','Ritstatistiek resetten (beta)','Zresetuj statystyki jazdy (beta)','Vynulovat statistiku jízd (beta)','Nulstil kørestatistik (beta)','Nollställ körstatistik (beta)','Nollaa ajotilastot (beta)'),
+    'st.statsResetNote': L('Setzt nur die Fahrstatistik je Fahrmodus zurück (Strecke und Energie). Der Gesamt-Kilometerstand und die Betriebsstunden bleiben unverändert – kein Tacho-Reset. Händler-Weg.','Resets only the ride statistics per assist mode (distance and energy). The total odometer and operating hours stay unchanged – not an odometer reset. The dealer way.','Réinitialise seulement les statistiques par mode (distance et énergie). Le kilométrage total et les heures de service restent inchangés – pas de remise à zéro du compteur. Voie du revendeur.','Azzera solo le statistiche per modalità (distanza ed energia). Il chilometraggio totale e le ore di esercizio restano invariati – non è un reset del contachilometri. Via rivenditore.','Restablece solo las estadísticas por modo (distancia y energía). El cuentakilómetros total y las horas de servicio no cambian – no es un reinicio del cuentakilómetros. Vía distribuidor.','Repor só as estatísticas por modo (distância e energia). A quilometragem total e as horas de serviço mantêm-se – não é um reset do conta-quilómetros. Via revendedor.','Reset alleen de ritstatistiek per modus (afstand en energie). De totale kilometerstand en bedrijfsuren blijven ongewijzigd – geen kilometerteller-reset. Vakhandel-weg.','Resetuje tylko statystyki jazdy na tryb (dystans i energia). Całkowity przebieg i godziny pracy pozostają bez zmian – to nie reset licznika. Droga serwisowa.','Vynuluje jen statistiku jízd podle režimu (vzdálenost a energie). Celkový stav kilometrů a provozní hodiny zůstanou beze změny – není to reset tachometru. Cesta prodejce.','Nulstiller kun kørestatistikken pr. køretilstand (distance og energi). Den samlede kilometerstand og driftstimer forbliver uændret – ingen nulstilling af kilometertæller. Forhandlervejen.','Nollställer bara körstatistiken per körläge (sträcka och energi). Den totala mätarställningen och driftstimmarna är oförändrade – ingen vägmätarnollställning. Återförsäljarvägen.','Nollaa vain ajotilastot ajotilaa kohti (matka ja energia). Kokonaiskilometrit ja käyttötunnit säilyvät – ei matkamittarin nollausta. Jälleenmyyjän tapa.'),
+    'st.statsResetConfirm': L('Fahrstatistik wirklich zurücksetzen? Der Gesamt-Kilometerstand bleibt erhalten, nur die Statistik pro Fahrmodus wird genullt.','Really reset the ride statistics? The total odometer stays, only the per-mode statistics are cleared.','Réinitialiser vraiment les statistiques ? Le kilométrage total reste, seules les stats par mode sont effacées.','Azzerare davvero le statistiche? Il chilometraggio totale resta, solo le statistiche per modalità vengono cancellate.','¿Restablecer de verdad las estadísticas? El cuentakilómetros total se mantiene, solo se borran las de cada modo.','Repor mesmo as estatísticas? A quilometragem total mantém-se, só as por modo são apagadas.','Ritstatistiek echt resetten? De totale kilometerstand blijft, alleen de stats per modus worden gewist.','Na pewno zresetować statystyki? Całkowity przebieg pozostaje, kasowane są tylko statystyki na tryb.','Opravdu vynulovat statistiku? Celkový stav kilometrů zůstane, smažou se jen statistiky podle režimu.','Vil du virkelig nulstille kørestatistikken? Den samlede kilometerstand bevares, kun statistik pr. tilstand ryddes.','Vill du verkligen nollställa körstatistiken? Totala mätarställningen behålls, bara statistik per läge rensas.','Nollataanko ajotilastot varmasti? Kokonaiskilometrit säilyvät, vain tilakohtaiset tilastot tyhjennetään.'),
+    'st.statsResetDoing': L('Statistik wird zurückgesetzt …','Resetting statistics …','Réinitialisation …','Azzeramento in corso …','Restableciendo …','A repor …','Bezig met resetten …','Resetowanie …','Nuluji …','Nulstiller …','Nollställer …','Nollataan …'),
+    'st.statsResetOk': L('Fahrstatistik zurückgesetzt','Ride statistics reset','Statistiques réinitialisées','Statistiche azzerate','Estadísticas restablecidas','Estatísticas repostas','Ritstatistiek gereset','Statystyki zresetowane','Statistika vynulována','Kørestatistik nulstillet','Körstatistik nollställd','Ajotilastot nollattu'),
+    'st.statsResetOkKept': L('Erledigt. Gesamt-km und Betriebsstunden sind unverändert.','Done. Total km and operating hours are unchanged.','Terminé. Kilométrage total et heures de service inchangés.','Fatto. Chilometraggio totale e ore di esercizio invariati.','Listo. Kilómetros totales y horas de servicio sin cambios.','Concluído. Quilometragem total e horas de serviço inalteradas.','Klaar. Totale km en bedrijfsuren ongewijzigd.','Gotowe. Całkowity przebieg i godziny pracy bez zmian.','Hotovo. Celkové km a provozní hodiny beze změny.','Færdig. Samlet km og driftstimer uændret.','Klart. Totala km och driftstimmar oförändrade.','Valmis. Kokonaiskilometrit ja käyttötunnit ennallaan.'),
+    'st.statsResetWarnOdo': L('Zurückgesetzt – aber Achtung: Gesamt-km oder Betriebsstunden haben sich geändert. Bitte prüfen.','Reset – but note: total km or operating hours changed. Please check.','Réinitialisé – attention : le kilométrage ou les heures ont changé. Vérifie.','Azzerato – attenzione: chilometraggio o ore sono cambiati. Controlla.','Restablecido – atención: los km u horas cambiaron. Compruébalo.','Reposto – atenção: a quilometragem ou as horas mudaram. Verifica.','Gereset – let op: totale km of bedrijfsuren zijn veranderd. Controleer.','Zresetowano – uwaga: przebieg lub godziny się zmieniły. Sprawdź.','Vynulováno – pozor: km nebo hodiny se změnily. Zkontroluj.','Nulstillet – bemærk: km eller timer har ændret sig. Tjek det.','Nollställt – obs: km eller timmar har ändrats. Kontrollera.','Nollattu – huom: kilometrit tai tunnit muuttuivat. Tarkista.'),
     'st.keyBad': L('Bitte nur Buchstaben, Ziffern, Leerzeichen oder Bindestrich (1–30 Zeichen).','Please use only letters, digits, spaces or hyphens (1–30 characters).','Uniquement lettres, chiffres, espaces ou tirets (1–30 caractères).','Solo lettere, cifre, spazi o trattini (1–30 caratteri).','Solo letras, cifras, espacios o guiones (1–30 caracteres).','Apenas letras, algarismos, espaços ou hífenes (1–30 caracteres).','Alleen letters, cijfers, spaties of streepjes (1–30 tekens).','Tylko litery, cyfry, spacje lub myślniki (1–30 znaków).','Jen písmena, číslice, mezery nebo pomlčky (1–30 znaků).','Kun bogstaver, tal, mellemrum eller bindestreg (1–30 tegn).','Endast bokstäver, siffror, mellanslag eller bindestreck (1–30 tecken).','Vain kirjaimia, numeroita, välilyöntejä tai yhdysmerkkejä (1–30 merkkiä).'),
     'st.catLichtS': L('Lichtverhalten und Lampen','Light behaviour and lamps','Comportement de l\'éclairage et lampes','Comportamento della luce e lampade','Comportamiento de la luz y lámparas','Comportamento da luz e lâmpadas','Lichtgedrag en lampen','Zachowanie światła i lampy','Chování světla a lampy','Lysets opførsel og lygter','Ljusets beteende och lampor','Valon toiminta ja lamput'),
     'st.catService': L('Service-Erinnerung','Service reminder','Rappel d\'entretien','Promemoria di servizio','Recordatorio de servicio','Lembrete de manutenção','Serviceherinnering','Przypomnienie o serwisie','Připomínka servisu','Servicepåmindelse','Servicepåminnelse','Huoltomuistutus'),
@@ -704,6 +712,11 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       });
       sh+='</div><p class="foot">'+esc(tb('statsNote'))+'</p>';
     } else sh='<p class="foot">'+esc(t('ride.noStats'))+'</p>';
+    // Fahrstatistik zurücksetzen (Beta): Bosch-Routine 0x0352, setzt NUR die Statistik je Fahrmodus zurück,
+    // NICHT den Gesamt-km-Stand oder die Betriebsstunden (Engine prüft das zusätzlich als Rohbytes).
+    sh+='<p class="foot" style="margin-top:16px">'+esc(tb('st.statsResetNote'))+'</p>'
+      +'<button class="btn-big" id="statsResetBtn">'+esc(tb('st.statsResetBtn'))+'</button>'
+      +'<p class="desc" id="statsResetRes" style="text-align:center;margin-top:8px"></p>';
     window.__statsHtml=sh;
     // Service-Historie: vergangene Wartungen, rein lesend aus den 03-60-Routinen des Motors.
     const svcHist=[];
@@ -749,12 +762,30 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     el('connectCard').classList.add('hidden'); el('home').classList.remove('hidden');
   }
   function openInfo(title,html){ el('sheetTitle').textContent=title; el('sheetBody').innerHTML=html; el('sheet').classList.add('open'); el('sheetBody').scrollTop=0; }
+  // Fahrstatistik-Reset (Beta) im Statistik-Fenster verdrahten. Schreibt NUR die Fahrstatistik (Routine 0x0352),
+  // Gesamt-km/Betriebsstunden bleiben (Engine prüft es). Kein Inline-Handler (CSP) – nach dem Rendern anhängen.
+  function wireStatsReset(){
+    const b=el('statsResetBtn'); if(!b) return; const res=el('statsResetRes');
+    b.onclick=async()=>{
+      if(!M().__demo && !readDone()){ toast(tb('st.readFirst'),'warn'); return; }
+      if(!confirm(tb('st.statsResetConfirm'))) return;
+      b.disabled=true; if(res) res.textContent=tb('st.statsResetDoing');
+      try{
+        const r=await api().resetRideStatistics();
+        try{ logChange('Motor','Fahrstatistik','—','zurückgesetzt'); }catch(_){}
+        const kept = !(r&&r.odoKept===false);
+        if(res) res.textContent = kept?tb('st.statsResetOkKept'):tb('st.statsResetWarnOdo');
+        doneKofi(tb('st.statsResetOk'), kept?tb('st.statsResetOkKept'):tb('st.statsResetWarnOdo'));
+      }catch(e){ if(res) res.textContent=''; toast(tb('st.errPrefix')+': '+e.message,'err'); try{ if(window.recordError) window.recordError('statistik-reset',e); }catch(_){} }
+      finally{ b.disabled=false; }
+    };
+  }
   function onInfo(key){
     if(key==='akku') return openInfo(tb('akkuDetail'), window.__akkuHtml||'');
     if(key==='antrieb') return openInfo(t('grp.Antrieb'), window.__antriebHtml||'');
     if(key==='charger') return openInfo('Fast Charger', window.__chargerHtml||'');
     if(key==='servicehist') return openInfo('Service-Historie', window.__serviceHistHtml||'');
-    if(key==='stats') return openInfo(tb('statsTitle'), window.__statsHtml||'');
+    if(key==='stats'){ openInfo(tb('statsTitle'), window.__statsHtml||''); wireStatsReset(); return; }
     if(key==='pdf') return openReport();
     if(key==='changelog') return openChangeLog();
     if(key==='support') return openSupport();

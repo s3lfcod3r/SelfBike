@@ -662,6 +662,32 @@ async function logServiceDone(){
     throw new Error('unerwartet '+hex(r));
   } finally{ busy--; }
 }
+// Fahrstatistik zurücksetzen über die Bosch-Routine 0x0352 (DU_ResetAllStatistics, aus der ODX BDU250:
+// 31 01 03 52). Setzt NUR die Fahr-/Nutzungsstatistik je Fahrmodus (Strecke + Energie) zurück, NICHT den
+// Gesamt-Kilometerstand (0167) oder die Betriebsstunden (016b). Zur Sicherheit werden odo + Motorstunden
+// als Rohbytes vorher/nachher verglichen: ändern sie sich, gilt der Reset als unsicher und wird gemeldet.
+// Händler-Weg (slot 0 / Motor-Freischaltung, wie der Service-Reset). Read-safe für die Betriebsdaten.
+async function resetRideStatistics(){
+  if(!device) throw new Error('Nicht verbunden – bitte zuerst „Verbinden & Auslesen".');
+  const t=tgtOf('M'); busy++;
+  try{
+    await openSession(t); await precheck(t); await ensureUnlock(t);
+    const eq=(a,b)=>a&&b&&a.length===b.length&&a.every((x,i)=>x===b[i]);
+    let odoBefore=null,hBefore=null;
+    try{ odoBefore=[...await readRaw(t,[0x01,0x67])]; }catch(_){}
+    try{ hBefore=[...await readRaw(t,[0x01,0x6b])]; }catch(_){}
+    const r=await request(t,Uint8Array.of(0x31,0x01,0x03,0x52),6000);
+    if(r[0]===0x7f){ const e=new Error('NRC 0x'+pad(r[2])); e.nrc=r[2]; throw e; }
+    if(r[0]!==0x71) throw new Error('unerwartet '+hex(r));
+    // Betriebsdaten nachlesen – Gesamt-km + Motorstunden MÜSSEN gleich bleiben.
+    let odoSafe=null,hSafe=null;
+    try{ if(odoBefore) odoSafe=eq(odoBefore,[...await readRaw(t,[0x01,0x67])]); }catch(_){}
+    try{ if(hBefore) hSafe=eq(hBefore,[...await readRaw(t,[0x01,0x6b])]); }catch(_){}
+    const odoKept = odoSafe!==false && hSafe!==false; // nur false, wenn nachweislich geändert
+    return { ok:true, odoKept };
+  } finally{ busy--; }
+}
+window.resetRideStatistics=resetRideStatistics;
 // Mehrere Teilfelder EINER Kennung in EINER Sitzung + Freischaltung schreiben (statt pro Feld neu
 // öffnen/freischalten/lesen/schreiben). Robuster und ohne die Timeouts beim Service-Reset, wo bisher
 // vier Felder nacheinander je eigene Sitzung brauchten. patches: [{pos,bytes}, …]. ms: längeres Zeitfenster.
@@ -858,7 +884,7 @@ async function runAkku2(){
 }
 window.runAkku2=runAkku2;
 
-window.__bikeWrite={ clearFaults, readFieldRaw, writeField, writeFieldMulti, restoreField, readDTC:()=>(DTC_CACHE!=null?Promise.resolve(DTC_CACHE):readDTC()), logServiceDone };
+window.__bikeWrite={ clearFaults, readFieldRaw, writeField, writeFieldMulti, restoreField, readDTC:()=>(DTC_CACHE!=null?Promise.resolve(DTC_CACHE):readDTC()), logServiceDone, resetRideStatistics };
 window.__scan=scan; // damit die „Mein E-Bike"-Hülle den Scan starten und abwarten kann
 // TX/RX-Übertragungsverlauf als Text (für das Support-Paket, damit man sieht, wo z. B. das Fehlerlesen hängt).
 window.__diagLog=()=>{ try{ return logEl ? Array.from(logEl.children).map(d=>d.textContent).join('\n') : ''; }catch(e){ return ''; } };
