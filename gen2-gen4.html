@@ -1542,6 +1542,6 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   if(new URLSearchParams(location.search).has('demo')) el('demoStart').onclick();
 })();
 </script>
-<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script src="sw-register.js"></script>
 </body>
 </html>
