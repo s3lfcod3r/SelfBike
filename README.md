@@ -5,13 +5,15 @@
 **Read out your Bosch e-bike in the browser — the Smart System (BES3) and the older BES2 (Gen 2–4) — and change a few settings safely. WebUSB, no install, no account.**<br>
 *Dein Bosch-E-Bike im Browser auslesen — Smart System (BES3) und das ältere BES2 (Gen 2–4) — und wenige Einstellungen sicher ändern. WebUSB, ohne Installation, ohne Konto.*
 
-![Version](https://img.shields.io/badge/version-1.10.52-33A78C)
+![Version](https://img.shields.io/badge/version-1.10.53-33A78C)
 [![Live](https://img.shields.io/badge/live-bike.selfcoder.de-33A78C?logo=githubpages&logoColor=white)](https://bike.selfcoder.de)
 [![License](https://img.shields.io/badge/license-All%20rights%20reserved-8A9CAA)](LICENSE)
 ![Web](https://img.shields.io/badge/web-HTML%20%2B%20JS-43D3AD)
 ![WebUSB](https://img.shields.io/badge/WebUSB-Chrome%20%7C%20Edge-9DBDD0)
 ![Deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-6F95AD)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20me-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/s3lfcod3r)
+[![KI-Server](https://img.shields.io/badge/KI--Server-0%20%E2%82%AC%20%2F%204.600%20%E2%82%AC-33A78C?logo=ko-fi&logoColor=white)](https://ko-fi.com/s3lfcod3r)
+
+<a href="https://ko-fi.com/s3lfcod3r"><img src="assets/ki-server-banner.png" width="820" alt="Current campaign: AI server for the Self projects – Aktuelle Aktion: KI-Server für die Self-Projekte" /></a>
 
 **[🇬🇧 English](#-english) · [🇩🇪 Deutsch](#-deutsch)**
 
