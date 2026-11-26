@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.49 · November 2026
+- 🇬🇧 Docs: README now mentions the Android app’s offline mode and the in-app update hint; small repo housekeeping.
+- 🇩🇪 Doku: README erwähnt jetzt den Offline-Modus der Android-App und den In-App-Update-Hinweis; kleines Repo-Aufräumen.
+
+---
+
 ## 1.10.48 · November 2026
 - 🇬🇧 BES2: new read-only line “Dual battery (factory): ready / not enabled” from the bike’s factory flags, so you can see whether a bike is prepared for a second battery. No activation – enabling DualBattery is a Bosch dealer/online operation, not a local write.
 - 🇩🇪 BES2: neue Nur-Lese-Zeile „Dual-Battery (ab Werk): bereit / nicht vorgesehen“ aus den Werks-Flags des Rads – so sieht man, ob ein Rad für einen zweiten Akku vorbereitet ist. Keine Aktivierung – das Freischalten läuft über Bosch (Händler/online), nicht lokal.
