@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.62 · November 2026
+- 🇬🇧 Contribute to the list: the hint now also covers "only brand + year" (e.g. "Cube 2022"), not just a number/code – clearer why the model name is needed.
+- 🇩🇪 Beitragen zur Liste: Der Hinweis deckt jetzt auch „nur Marke + Jahr" ab (z. B. „Cube 2022"), nicht nur Nummer/Code – klarer, warum der Modellname gebraucht wird.
+
+---
+
 ## 1.10.61 · November 2026
 - 🇬🇧 Contribute to the list: you can only submit with a real model name now — brand + year alone (e.g. "Cube 2022") or just the internal number (e.g. "KTM 023310103") no longer goes through. The send button stays off and a hint asks for the real name, so the list needs far less cleanup.
 - 🇩🇪 Beitragen zur Liste: Abschicken geht jetzt nur noch mit echtem Modellnamen — nur Marke + Jahr (z. B. „Cube 2022") oder die interne Nummer (z. B. „KTM 023310103") wird nicht mehr durchgelassen. Der Senden-Knopf bleibt aus und ein Hinweis bittet um den echten Namen, das spart viel Aufräumen.
