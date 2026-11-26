@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.63 · November 2026
+- 🇬🇧 Start page: the BES2 year now reads "from ~2014" instead of "~2014–2021" — Bosch kept building BES2 alongside the Smart System well into 2023+ (e.g. Winora Sinus R5 2023).
+- 🇩🇪 Startseite: Das BES2-Baujahr steht jetzt „ab ~2014" statt „~2014–2021" — Bosch hat BES2 noch lange parallel zum Smart System gebaut, bis 2023+ (z. B. Winora Sinus R5 2023).
+
+---
+
 ## 1.10.62 · November 2026
 - 🇬🇧 Contribute to the list: the hint now also covers "only brand + year" (e.g. "Cube 2022"), not just a number/code – clearer why the model name is needed.
 - 🇩🇪 Beitragen zur Liste: Der Hinweis deckt jetzt auch „nur Marke + Jahr" ab (z. B. „Cube 2022"), nicht nur Nummer/Code – klarer, warum der Modellname gebraucht wird.
