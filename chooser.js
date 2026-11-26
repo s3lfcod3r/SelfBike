@@ -7,6 +7,9 @@ const DISC  = 'selfbike-disclaimer';
 // Neueste veröffentlichte Android-App-Version. Bei jedem APK-Release hier hochsetzen,
 // dann sehen App-Nutzer mit älterer Version oben einen Update-Hinweis.
 const APK_LATEST = '1.0.1';
+// Download mit Version im Dateinamen (SelfBike-<version>.apk), damit man Versionen am Gerät unterscheidet.
+// Bei jedem APK-Release muss es zum Tag app-v<APK_LATEST> das Asset SelfBike-<APK_LATEST>.apk geben.
+const APK_URL = 'https://github.com/s3lfcod3r/SelfBike/releases/download/app-v' + APK_LATEST + '/SelfBike-' + APK_LATEST + '.apk';
 const $ = (id) => document.getElementById(id);
 // Läuft die Seite in der SelfBike-App und ist die App älter als APK_LATEST?
 function appUpdateNeeded() {
@@ -204,7 +207,8 @@ function applyCards(code){
   $('t-support').textContent = s.support;
   { const cc = $('t-compat'); if (cc) cc.textContent = s.compat; }
   { const ht = $('helpTop'); if (ht) { ht.setAttribute('aria-label', s.help); ht.setAttribute('title', s.help); } const hx = $('helpTxt'); if (hx) hx.textContent = s.helpBtn; }
-  { const bar = $('updBar'); if (bar) { if (appUpdateNeeded()) { const ut = $('updTxt'), ub = $('updBtn'); if (ut) ut.textContent = s.upd; if (ub) ub.textContent = s.updBtn; bar.hidden = false; } else bar.hidden = true; } }
+  { const dl = $('apkDl'); if (dl) dl.href = APK_URL; }
+  { const bar = $('updBar'); if (bar) { bar.href = APK_URL; if (appUpdateNeeded()) { const ut = $('updTxt'), ub = $('updBtn'); if (ut) ut.textContent = s.upd; if (ub) ub.textContent = s.updBtn; bar.hidden = false; } else bar.hidden = true; } }
 }
 
 // Rechtshinweis-Fenster
