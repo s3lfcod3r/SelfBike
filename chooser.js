@@ -191,7 +191,7 @@ function applyCards(code){
   $('t-intro').textContent = s.intro;
   { const h = HERO[code] || HERO.de; const ht = $('t-heroT'), hp = $('t-heroP'); if (ht) ht.textContent = h.t; if (hp) hp.textContent = h.p; }
   applyApk(code);
-  $('t-bes2k').textContent = 'BES2';
+  $('t-bes2k').textContent = '';
   $('t-bes2f1').textContent = 'Active · Performance · Cargo';
   $('t-bes2f2').textContent = 'Purion · BDU2xx–4xx';
   $('t-bes2f3').textContent = s.year + ' ' + s.since + ' ~2014';

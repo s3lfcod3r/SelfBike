@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.66 · November 2026
+- 🇬🇧 Start page: the BES2 card now leads with a big "BES2" (instead of "Kiox · Nyon · Intuvia"), and both cards use an icon of the real connector face in SelfBike colors — round connector for BES2, rectangular connector for BES3 / Smart System.
+- 🇩🇪 Startseite: Die BES2-Karte zeigt jetzt groß „BES2" (statt „Kiox · Nyon · Intuvia"), und beide Karten nutzen als Icon die echte Stecker-Front in SelfBike-Farben — runder Stecker für BES2, eckiger Stecker für BES3 / Smart System.
+
+---
+
 ## 1.10.65 · November 2026
 - 🇬🇧 Support: the contact note now clearly asks for the support package (the "Support" button creates it) instead of a vague "read-out log" — on the start page and the help page — so it's obvious what to send.
 - 🇩🇪 Support: Der Kontakt-Hinweis bittet jetzt klar um das Support-Paket (erstellt der „Support"-Knopf) statt um ein vages „Auslese-Protokoll" — auf Start- und Hilfe-Seite — damit klar ist, was zu schicken ist.
