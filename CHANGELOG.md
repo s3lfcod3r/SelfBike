@@ -5,6 +5,18 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.55 · November 2026
+- 🇬🇧 Smart System: you can now reset the ride statistics per assist mode (distance and energy) — the total odometer and operating hours stay untouched. Still a beta that needs confirming on a real Smart System bike. The BES2 button of the same name is confirmed working and no longer marked beta.
+- 🇩🇪 Smart System: Die Fahrstatistik je Fahrmodus (Strecke und Energie) lässt sich jetzt zurücksetzen — Gesamt-Kilometerstand und Betriebsstunden bleiben unberührt. Noch Beta, muss auf einem echten Smart-System-Rad bestätigt werden. Der gleichnamige BES2-Knopf ist bestätigt und nicht mehr als Beta markiert.
+
+---
+
+## 1.10.54 · November 2026
+- 🇬🇧 Campaign progress updated: 28 € of 4,600 € for the AI server – thank you!
+- 🇩🇪 Stand der Aktion aktualisiert: 28 € von 4.600 € für den KI-Server – danke!
+
+---
+
 ## 1.10.53 · November 2026
 - 🇬🇧 README: banner and badge for the current campaign (AI server for the Self projects), and the Sponsor button on GitHub is now switched on for SelfBike too.
 - 🇩🇪 README: Banner und Badge für die aktuelle Aktion (KI-Server für die Self-Projekte), außerdem ist der Sponsor-Knopf auf GitHub jetzt auch bei SelfBike eingeschaltet.
