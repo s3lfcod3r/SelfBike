@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.48 · November 2026
+- 🇬🇧 BES2: new read-only line “Dual battery (factory): ready / not enabled” from the bike’s factory flags, so you can see whether a bike is prepared for a second battery. No activation – enabling DualBattery is a Bosch dealer/online operation, not a local write.
+- 🇩🇪 BES2: neue Nur-Lese-Zeile „Dual-Battery (ab Werk): bereit / nicht vorgesehen“ aus den Werks-Flags des Rads – so sieht man, ob ein Rad für einen zweiten Akku vorbereitet ist. Keine Aktivierung – das Freischalten läuft über Bosch (Händler/online), nicht lokal.
+
+---
+
 ## 1.10.47 · November 2026
 - 🇬🇧 Fix: the start page could show up empty (a duplicate variable broke the script) – fixed. The offline cache now always loads the newest version when online, and the app updates itself without getting stuck on an old copy.
 - 🇩🇪 Fix: Die Startseite konnte leer erscheinen (eine doppelte Variable brach das Skript ab) – behoben. Der Offline-Cache lädt mit Internet jetzt immer die neueste Version, die App bleibt nicht mehr auf einer alten Fassung hängen.
