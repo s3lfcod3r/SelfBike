@@ -388,7 +388,7 @@ You may use the software **privately and non-commercially**.
 
 **Not permitted without written permission:** commercial use · copying · modifying · redistributing · incorporating into other projects (including closed source) · selling.
 
-Third-party components (see [data/ATTRIBUTION.md](data/ATTRIBUTION.md)) remain under their own licenses.
+Third-party components (see [data/ATTRIBUTION.md](data/ATTRIBUTION.md)) remain under their own licenses. Some address/type facts come from [bosch-bes3-reader](https://github.com/rweijnen/bosch-bes3-reader) by Remko Weijnen (CC BY 4.0).
 
 Details: [LICENSE](LICENSE)
 
