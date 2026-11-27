@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.76 · November 2026
+- 🇬🇧 When the bike locks the start mode or walk assist (set by the manufacturer), SelfBike now shows "locked by the manufacturer" instead of just greying the field out – so it's clear it's the bike, not a glitch.
+- 🇩🇪 Wenn das Rad den Startmodus oder die Schiebehilfe sperrt (Herstellervorgabe), zeigt SelfBike jetzt „vom Hersteller gesperrt" an, statt das Feld nur auszugrauen – so ist klar, dass es am Rad liegt und kein Fehler ist.
+
+---
+
 ## 1.10.75 · November 2026
 - 🇬🇧 The "Support SelfBike" button after a read is a filled green button again, so it's easy to spot how to support the project.
 - 🇩🇪 Der „SelfBike unterstützen"-Knopf nach dem Auslesen ist wieder ein gefüllter grüner Button, damit gut sichtbar ist, wo man das Projekt unterstützen kann.
