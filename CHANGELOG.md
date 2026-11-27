@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.75 · November 2026
+- 🇬🇧 The "Support SelfBike" button after a read is a filled green button again, so it's easy to spot how to support the project.
+- 🇩🇪 Der „SelfBike unterstützen"-Knopf nach dem Auslesen ist wieder ein gefüllter grüner Button, damit gut sichtbar ist, wo man das Projekt unterstützen kann.
+
+---
+
 ## 1.10.74 · November 2026
 - 🇬🇧 After a read, the "Done" button now sits right under the result (above the support card) instead of below it, so you no longer have to scroll to find how to continue – on smaller phones it was easy to think the app was stuck. The BES2 progress window also scrolls now.
 - 🇩🇪 Nach dem Auslesen steht der „Fertig"-Knopf jetzt direkt unter dem Ergebnis (über der Unterstützen-Karte) statt darunter – man muss nicht mehr scrollen, um weiterzukommen; auf kleineren Handys wirkte die App sonst wie „hängen geblieben". Das BES2-Fortschrittsfenster scrollt jetzt außerdem.
