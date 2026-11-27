@@ -980,6 +980,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     let serviceKm=num('M','024d',3);
     if(serviceKm==null){ try{ const r=Uint8Array.from(await api().readFieldRaw('M','024d')); serviceKm=beInt(r.slice(3,7))*0.001; }catch(e){} }
     if(!(serviceKm>0)) serviceKm=0;
+    // Lichtleistung (DID 0280, 2 Byte, Rohwert ÷ 10 = Watt) für den Bericht live lesen – steht auch im Bosch-Service-Bericht.
+    let lightW=null;
+    try{ const rl=Uint8Array.from(await api().readFieldRaw('M','0280')); if(rl.length>=2){ const v=(rl[0]<<8)|rl[1]; if(v>=30&&v<=180) lightW=v/10; } }catch(e){}
     let ov=el('reportOverlay');
     if(!ov){
       const st=document.createElement('style'); st.textContent=
@@ -1001,12 +1004,12 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){}
         setTimeout(()=>{ document.title=prev; },1500); };
     }
-    ov._dtc=dtc; ov._svc=serviceKm;
+    ov._dtc=dtc; ov._svc=serviceKm; ov._lightW=lightW;
     try{ if(!(M()&&M().__demo)){ const bike=(el('bikeName')?el('bikeName').value.trim():'')||autoBikeName()||''; if(typeof window.__buildReport==='function') archiveProto('bes2',bike,window.__buildReport(dtc)); } }catch(e){}
     renderReport();
     ov.classList.add('open');
   }
-  function renderReport(){ const ov=el('reportOverlay'); if(!ov)return; el('rFrame').srcdoc=buildPdfHtml(ov._dtc,ov._svc,reportTheme); const b=el('rTheme'); if(b) b.textContent=(reportTheme==='dark'?'☀ Hell':'🌙 Dunkel'); }
+  function renderReport(){ const ov=el('reportOverlay'); if(!ov)return; el('rFrame').srcdoc=buildPdfHtml(ov._dtc,ov._svc,reportTheme,ov._lightW); const b=el('rTheme'); if(b) b.textContent=(reportTheme==='dark'?'☀ Hell':'🌙 Dunkel'); }
   // Bericht: BES2-Werte → normalisierte Fakten → gemeinsame Vorlage (lib/report-unified.js, auch für Smart).
   // Nur gelesene Werte; was fehlt, bleibt null und erscheint im Bericht als „nicht prüfbar" bzw. entfällt.
   const BES2_DISPLAY_NAMES={BUI255:'Intuvia',BUI330:'Kiox',BUI350:'Nyon',BUI270:'Nyon 1 1GB',BUI275:'Nyon 1 8GB',BUI215:'Purion'};
@@ -1018,7 +1021,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     if(y==null||y===0) return null; if(y<100) y+=2000; if(y<2005||y>2100) return null;
     return {y, m:(m>=1&&m<=12)?m:null};
   }
-  function buildPdfHtml(dtc,serviceKm,theme){
+  function buildPdfHtml(dtc,serviceKm,theme,lightW){
     const R=window.SBReport; const L=curLang; const T=(k,v)=>R.t(k,v,L); const nf=(v,d)=>{ R.setLang(L); return R.nf(v,d); };
     dtc=dtc||{};
     const typed=(el('bikeName')?el('bikeName').value.trim():'');
@@ -1074,7 +1077,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       usage:{note:T('useModes'), bars:[['Off','022a'],['Eco','0226'],['Tour','0227'],['Sport/eMTB','0228'],['Turbo','0247'],['User 1','0229'],['User 2','0240'],['User 3','0241'],['User 4','0242']].map(([l,d])=>[l,(num('M',d)||0)/1000]).filter(x=>x[1]>=0.5),
         rows:[[T('runtime'),(num('M','016b')!=null&&num('M','016c')!=null)?nf(num('M','016b'))+' / '+nf(num('M','016c'))+' h':null], [T('maxTorque'),num('M','0165')!=null?nf(num('M','0165'))+' Nm':null], [T('emergency'),num('M','0179')!=null?nf(num('M','0179'))+' h':null], [T('derate'),num('M','0270')!=null?nf(num('M','0270'))+' h':null]]},
       batRows:[bat.sohPct!=null?[T('tBat'),nf(bat.sohPct)+' %',bat.sohPct>=80?'ok':bat.sohPct>=70?'warn':'bad']:[T('tBat'),bat.sohOk==null?null:(bat.sohOk?T('okWord'):T('notOk')),bat.sohOk==null?'':(bat.sohOk?'ok':'bad')], [T('cyclesL'),cyc!=null?nf(cyc,1):null], [T('tempMM'),(num('A','0224')!=null&&num('A','0222')!=null)?nf(num('A','0224'))+' / '+nf(num('A','0222'))+' °C':null], [T('minCell'),num('A','07a0')!=null?nf(num('A','07a0'),2)+' V':null], [T('cellDiff'),num('A','da10')!=null?nf(num('A','da10'),3)+' V':null], [T('capacity'),bat.nominalWh!=null?nf(bat.nominalWh)+' Wh':null], [tb('st.dualReadyL'),num('A','01a4')==null?null:(num('A','01a4')?tb('st.dualReadyYes'):tb('st.dualReadyNo')),num('A','01a4')?'ok':'']],
-      setRows:[[T('light'),lightCap], [T('lightAuto'),val('M','0211',0)], [T('language'),val('D','0252')||val('D','024a')], [T('unit'),val('D','0253')||val('D','024b')], [T('clock'),val('D','0243')], [T('autoOff'),num('D','024d')!=null?nf(num('D','024d'))+' min':null], [T('startGear'),num('M','0225')?nf(num('M','0225')):null]],
+      setRows:[[T('light'),lightCap], [T('lightAuto'),val('M','0211',0)], [T('lightPow'),lightW!=null?nf(lightW,1)+' W':null], [T('language'),val('D','0252')||val('D','024a')], [T('unit'),val('D','0253')||val('D','024b')], [T('clock'),val('D','0243')], [T('autoOff'),num('D','024d')!=null?nf(num('D','024d'))+' min':null], [T('startGear'),num('M','0225')?nf(num('M','0225')):null]],
       svcRows:[[T('svcNext'),serviceKm>0?T('svcAt',{k:nf(serviceKm)})+(svcDate?' · '+T('svcOn',{d:svcDate}):''):T('tSvcNoneSub')], [T('svcHist'),hist?T('svcHistN',{n:hist}):T('svcHistNone')]],
     };
     const html=R.build(n,{lang:L, theme, ver:VERSION, logo:new URL('brand/favicon-192.png',location.href).href,
