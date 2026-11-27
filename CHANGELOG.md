@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.82 · November 2026
+- 🇬🇧 The bosch-bes3-reader credit now appears only on the Smart/BES3 page (where its data is used), with the full wording; removed from the start page.
+- 🇩🇪 Der bosch-bes3-reader-Credit steht jetzt nur noch auf der Smart/BES3-Seite (wo seine Daten genutzt werden), im vollen Wortlaut; von der Startseite entfernt.
+
+---
+
 ## 1.10.81 · November 2026
 - 🇬🇧 Compatibility list: Riese & Müller spellings (R&M, Riese, Riese Müller) are now grouped under one brand instead of showing as separate entries.
 - 🇩🇪 Kompatibilitätsliste: Riese-&-Müller-Schreibweisen (R&M, Riese, Riese Müller) werden jetzt unter einer Marke zusammengefasst statt als getrennte Einträge.
