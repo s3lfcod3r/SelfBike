@@ -378,7 +378,7 @@ Du darfst die Software **privat und nicht-kommerziell** benutzen.
 
 **Ohne schriftliche Erlaubnis verboten:** kommerzielle Nutzung · Kopieren · Verändern · Weitergeben · Einbauen in eigene Projekte (auch Closed Source) · Verkaufen.
 
-Komponenten Dritter (siehe [data/ATTRIBUTION.md](data/ATTRIBUTION.md)) bleiben unter ihren eigenen Lizenzen.
+Komponenten Dritter (siehe [data/ATTRIBUTION.md](data/ATTRIBUTION.md)) bleiben unter ihren eigenen Lizenzen. Einzelne Adress-/Typangaben stammen aus [bosch-bes3-reader](https://github.com/rweijnen/bosch-bes3-reader) von Remko Weijnen (CC BY 4.0).
 
 Details: [LICENSE](LICENSE)
 
