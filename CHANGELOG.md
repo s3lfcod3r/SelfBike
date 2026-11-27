@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.72 · November 2026
+- 🇬🇧 The in-app update banner now downloads the version-named file (SelfBike-1.0.2.apk) instead of the generic SelfBike.apk, so you can tell the versions apart.
+- 🇩🇪 Der In-App-Update-Hinweis lädt jetzt die versionierte Datei (SelfBike-1.0.2.apk) statt des allgemeinen SelfBike.apk, damit man die Versionen auseinanderhalten kann.
+
+---
+
 ## 1.10.71 · November 2026
 - 🇬🇧 Fixed the app/PWA sometimes getting stuck on an old cached version: the service worker now reliably detects a new version, reloads fresh content and clears the old cache – so updates (and the new-version banner) actually reach everyone.
 - 🇩🇪 Behoben, dass die App/PWA manchmal auf einer alten, zwischengespeicherten Version hängen blieb: Der Service Worker erkennt jetzt zuverlässig eine neue Fassung, lädt frischen Inhalt und wirft den alten Cache weg – so kommen Updates (und der Neue-Version-Hinweis) wirklich bei allen an.
