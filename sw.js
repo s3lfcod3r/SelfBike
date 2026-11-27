@@ -10,7 +10,10 @@
  * NICHT abgefangen und braucht Internet. Zähl-Ping und Beitragen (fremde Origin) laufen
  * offline einfach ins Leere, ohne die App zu stören.
  */
-const CACHE = 'selfbike-offline-v3';
+// WICHTIG: Bei jedem Web-Release den Cache-Namen mit hochziehen (am einfachsten die Version).
+// Nur so bemerkt der Service Worker eine neue Fassung, lädt ALLE Dateien frisch vor und wirft den
+// alten Cache weg. Ohne Änderung hier bleiben App-Nutzer ewig auf dem alten, eingefrorenen Stand.
+const CACHE = 'selfbike-1.10.71';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

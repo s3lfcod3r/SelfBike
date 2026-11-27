@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.71 · November 2026
+- 🇬🇧 Fixed the app/PWA sometimes getting stuck on an old cached version: the service worker now reliably detects a new version, reloads fresh content and clears the old cache – so updates (and the new-version banner) actually reach everyone.
+- 🇩🇪 Behoben, dass die App/PWA manchmal auf einer alten, zwischengespeicherten Version hängen blieb: Der Service Worker erkennt jetzt zuverlässig eine neue Fassung, lädt frischen Inhalt und wirft den alten Cache weg – so kommen Updates (und der Neue-Version-Hinweis) wirklich bei allen an.
+
+---
+
 ## 1.10.70 · November 2026
 - 🇬🇧 App users now get an in-app banner when a newer SelfBike app version is available, with a direct download link – so even people without the SelfStore see updates (e.g. the new PDF export).
 - 🇩🇪 App-Nutzer sehen jetzt einen Hinweis in der App, wenn eine neuere SelfBike-App-Version da ist – mit direktem Download-Link, damit auch Leute ohne SelfStore Updates mitbekommen (z. B. den neuen PDF-Export).
