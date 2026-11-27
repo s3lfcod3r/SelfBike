@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.79 · November 2026
+- 🇬🇧 BES2: the lighting power setting is no longer marked "Beta" (now confirmed working on a real bike), and "Delete reminder" in the service section is now a clear button near the top (most people just want the reminder gone, without logging a service).
+- 🇩🇪 BES2: Die Einstellung „Leistung der Beleuchtung" trägt kein „Beta" mehr (am echten Rad bestätigt), und „Erinnerung löschen" im Service-Bereich ist jetzt ein deutlicher Knopf weiter oben (die meisten wollen nur die Erinnerung weg, ohne einen Service einzutragen).
+
+---
+
 ## 1.10.78 · November 2026
 - 🇬🇧 The bosch-bes3-reader credit now only shows where its data is actually used (Smart/BES3 and start page); removed from the BES2 footer, since BES2 is fully our own work.
 - 🇩🇪 Der bosch-bes3-reader-Credit erscheint jetzt nur dort, wo seine Daten wirklich genutzt werden (Smart/BES3 und Startseite); aus dem BES2-Footer entfernt, da BES2 komplett eigene Arbeit ist.
