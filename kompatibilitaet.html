@@ -209,6 +209,7 @@ function T(k){ return (TR[cur] && TR[cur][k]) || TR.en[k] || TR.de[k] || k; }
 function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
 // Räder nach Marke bündeln. Die Marke steht vorn im Namen; mehrteilige Marken und Schreibweisen stehen in BRANDS.
 var BRANDS = { 'riese & müller':'Riese & Müller', 'riese&müller':'Riese & Müller', 'riese und müller':'Riese & Müller',
+  'riese müller':'Riese & Müller', 'r&m':'Riese & Müller', 'riese':'Riese & Müller',
   'santa cruz':'Santa Cruz', 'urban arrow':'Urban Arrow', 'rock machine':'Rock Machine', 'moustache bikes':'Moustache',
   'cube':'Cube', 'ktm':'KTM', 'hnf':'HNF', 'bmc':'BMC', 'qio':'QIO', 'hsd':'HSD', 'bulls':'Bulls', 'haibike':'Haibike',
   'pegasus':'Pegasus', 'velodeville':'VELOdeVILLE', 'fatbike':'FatBike', 'scott':'Scott' };
