@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.80 · November 2026
+- 🇬🇧 BES2: the PDF report now also shows the lighting power in watts (like the Bosch service report).
+- 🇩🇪 BES2: Der PDF-Bericht zeigt jetzt auch die Lichtleistung in Watt (wie im Bosch-Service-Bericht).
+
+---
+
 ## 1.10.79 · November 2026
 - 🇬🇧 BES2: the lighting power setting is no longer marked "Beta" (now confirmed working on a real bike), and "Delete reminder" in the service section is now a clear button near the top (most people just want the reminder gone, without logging a service).
 - 🇩🇪 BES2: Die Einstellung „Leistung der Beleuchtung" trägt kein „Beta" mehr (am echten Rad bestätigt), und „Erinnerung löschen" im Service-Bereich ist jetzt ein deutlicher Knopf weiter oben (die meisten wollen nur die Erinnerung weg, ohne einen Service einzutragen).
