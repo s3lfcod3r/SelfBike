@@ -262,6 +262,9 @@ async function scan(){
     reEnable(); return;
   }
   try{
+    // „Demo ansehen" hat window.__model auf das Demo-Objekt umgehängt – vor einem echten Auslesen wieder
+    // aufs echte Engine-Modell zeigen, sonst zeigte „Mein E-Bike" nach dem Lesen weiter die Demo.
+    window.__model=model;
     el('scan').disabled=true; const s2d=el('scan2'); if(s2d)s2d.disabled=true;
     PROG.t=0; PROG.d=0; SEEDS.length=0; DTC_CACHE=null; progOpen('eBike wird ausgelesen …');
     progMsg('Schlüssel-Dienst prüfen …'); setStatus('Schlüssel-Dienst prüfen …','busy');
