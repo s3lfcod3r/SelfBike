@@ -122,12 +122,13 @@
     }
   };
 
-  // ---------- Drucken / „Als PDF speichern" ----------
-  // Die WebView kann window.print() nicht – die App druckt das HTML über den Android-Druckdienst.
+  // ---------- „Als PDF speichern" ----------
+  // Die WebView kann window.print() nicht – die App schreibt das HTML direkt als echte PDF
+  // nach Downloads/SelfBike (ohne Druckdialog), damit die Datei auch nach dem Abstecken da ist.
   function printDoc(doc) {
     const html = '<!doctype html>' + doc.documentElement.outerHTML;
     const name = (window.top && window.top.document && window.top.document.title) || doc.title || 'SelfBike';
-    call('print', { html, name }).catch(() => {});
+    call('pdf', { html, name }).catch(() => {});
   }
   window.print = () => printDoc(document);
   // Bericht läuft in einem iframe (blob:) → auch dessen print() umleiten
