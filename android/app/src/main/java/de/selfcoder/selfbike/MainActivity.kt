@@ -160,7 +160,7 @@ class MainActivity : ComponentActivity() {
             val text = message.data ?: return@addWebMessageListener
             val msg = try { JSONObject(text) } catch (_: Exception) { return@addWebMessageListener }
             when (msg.optString("op")) {
-                "print" -> { printHtml(msg.optString("html"), msg.optString("name", "SelfBike")); reply.postMessage(ok(msg)) }
+                "pdf", "print" -> { savePdf(msg.optString("html"), msg.optString("name", "SelfBike")); reply.postMessage(ok(msg)) }
                 "save" -> saveFile(msg.optString("name"), msg.optString("mime"), msg.optString("data")) { reply.postMessage(ok(msg)) }
                 else -> bridge.handle(msg) { r -> reply.postMessage(r) }
             }
@@ -190,6 +190,54 @@ class MainActivity : ComponentActivity() {
         }
         printView = wv // Referenz halten, bis der Druckauftrag steht
         wv.loadDataWithBaseURL(BuildConfig.START_URL, html, "text/html", "utf-8", null)
+    }
+
+    // Bericht direkt als echte PDF nach Downloads/SelfBike schreiben – ohne System-Druckdialog.
+    // So bekommt man eine lesbare Datei, die auch nach dem Abstecken noch da ist (wie das Support-Paket).
+    private fun savePdf(html: String, rawName: String) {
+        // Android 8–9: kein direkter Downloads-Weg → wie bisher den System-Druckdialog nutzen.
+        if (Build.VERSION.SDK_INT < 29) { printHtml(html, rawName); return }
+        val base = rawName.replace(Regex("[\\\\/:*?\"<>|]"), "_").ifBlank { "SelfBike" }
+        val name = if (base.endsWith(".pdf", true)) base else "$base.pdf"
+        val wv = WebView(this)
+        wv.settings.javaScriptEnabled = false
+        wv.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String?) {
+                // kurz warten, bis Schriften/Bilder gezeichnet sind (sonst leere Seiten)
+                main.postDelayed({ writePdf(view, name) }, 500)
+            }
+        }
+        printView = wv // Referenz halten, bis die PDF geschrieben ist
+        wv.loadDataWithBaseURL(BuildConfig.START_URL, html, "text/html", "utf-8", null)
+    }
+
+    private fun writePdf(view: WebView, name: String) {
+        // MediaStore-Eintrag „ausstehend" anlegen, damit nichts Halbfertiges in der Galerie auftaucht.
+        val values = ContentValues().apply {
+            put(MediaStore.Downloads.DISPLAY_NAME, name)
+            put(MediaStore.Downloads.MIME_TYPE, "application/pdf")
+            put(MediaStore.Downloads.RELATIVE_PATH, "Download/SelfBike")
+            put(MediaStore.Downloads.IS_PENDING, 1)
+        }
+        val uri = try { contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) } catch (_: Exception) { null }
+        val pfd = uri?.let { try { contentResolver.openFileDescriptor(it, "w") } catch (_: Exception) { null } }
+        if (uri == null || pfd == null) {
+            if (uri != null) try { contentResolver.delete(uri, null, null) } catch (_: Exception) {}
+            toast("Speichern fehlgeschlagen"); printView = null; return
+        }
+        // Die eigentliche Druck-Adapter-Arbeit steckt in android.print.SbPdfPrint (Java) – weder Kotlin
+        // noch Java dürfen die Framework-Callbacks aus einem fremden Package ableiten (paket-privater Konstruktor).
+        android.print.SbPdfPrint.write(view, pfd, name.removeSuffix(".pdf")) { ok ->
+            try { pfd.close() } catch (_: Exception) {}
+            if (ok) {
+                try { contentResolver.update(uri, ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }, null, null) } catch (_: Exception) {}
+                toast("Als PDF gespeichert in Downloads/SelfBike: $name")
+            } else {
+                try { contentResolver.delete(uri, null, null) } catch (_: Exception) {}
+                toast("PDF konnte nicht erstellt werden")
+            }
+            printView = null
+        }
     }
 
     // ---------------- Dateien speichern ----------------
