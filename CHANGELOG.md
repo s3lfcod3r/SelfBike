@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.73 · November 2026
+- 🇬🇧 BES2: fixed "My e-bike" still showing the demo after a real read when you had opened the demo first – a real read-out now always replaces the demo view.
+- 🇩🇪 BES2: behoben, dass „Mein E-Bike" nach dem Auslesen noch die Demo zeigte, wenn man vorher die Demo geöffnet hatte – ein echtes Auslesen ersetzt jetzt immer die Demo-Ansicht.
+
+---
+
 ## 1.10.72 · November 2026
 - 🇬🇧 The in-app update banner now downloads the version-named file (SelfBike-1.0.2.apk) instead of the generic SelfBike.apk, so you can tell the versions apart.
 - 🇩🇪 Der In-App-Update-Hinweis lädt jetzt die versionierte Datei (SelfBike-1.0.2.apk) statt des allgemeinen SelfBike.apk, damit man die Versionen auseinanderhalten kann.
