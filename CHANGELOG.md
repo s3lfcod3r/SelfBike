@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.77 · November 2026
+- 🇬🇧 Added a small credit in the page footer for the open address registry from bosch-bes3-reader (Remko Weijnen, CC BY 4.0) – visible on the site and in the app, not just in the repo.
+- 🇩🇪 Kleiner Credit im Seitenfußbereich für das offene Adressverzeichnis aus bosch-bes3-reader (Remko Weijnen, CC BY 4.0) ergänzt – sichtbar auf der Seite und in der App, nicht nur im Repo.
+
+---
+
 ## 1.10.76 · November 2026
 - 🇬🇧 When the bike locks the start mode or walk assist (set by the manufacturer), SelfBike now shows "locked by the manufacturer" instead of just greying the field out – so it's clear it's the bike, not a glitch.
 - 🇩🇪 Wenn das Rad den Startmodus oder die Schiebehilfe sperrt (Herstellervorgabe), zeigt SelfBike jetzt „vom Hersteller gesperrt" an, statt das Feld nur auszugrauen – so ist klar, dass es am Rad liegt und kein Fehler ist.
