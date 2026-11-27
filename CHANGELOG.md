@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.81 · November 2026
+- 🇬🇧 Compatibility list: Riese & Müller spellings (R&M, Riese, Riese Müller) are now grouped under one brand instead of showing as separate entries.
+- 🇩🇪 Kompatibilitätsliste: Riese-&-Müller-Schreibweisen (R&M, Riese, Riese Müller) werden jetzt unter einer Marke zusammengefasst statt als getrennte Einträge.
+
+---
+
 ## 1.10.80 · November 2026
 - 🇬🇧 BES2: the PDF report now also shows the lighting power in watts (like the Bosch service report).
 - 🇩🇪 BES2: Der PDF-Bericht zeigt jetzt auch die Lichtleistung in Watt (wie im Bosch-Service-Bericht).
