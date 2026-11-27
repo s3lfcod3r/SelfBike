@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.78 · November 2026
+- 🇬🇧 The bosch-bes3-reader credit now only shows where its data is actually used (Smart/BES3 and start page); removed from the BES2 footer, since BES2 is fully our own work.
+- 🇩🇪 Der bosch-bes3-reader-Credit erscheint jetzt nur dort, wo seine Daten wirklich genutzt werden (Smart/BES3 und Startseite); aus dem BES2-Footer entfernt, da BES2 komplett eigene Arbeit ist.
+
+---
+
 ## 1.10.77 · November 2026
 - 🇬🇧 Added a small credit in the page footer for the open address registry from bosch-bes3-reader (Remko Weijnen, CC BY 4.0) – visible on the site and in the app, not just in the repo.
 - 🇩🇪 Kleiner Credit im Seitenfußbereich für das offene Adressverzeichnis aus bosch-bes3-reader (Remko Weijnen, CC BY 4.0) ergänzt – sichtbar auf der Seite und in der App, nicht nur im Repo.
