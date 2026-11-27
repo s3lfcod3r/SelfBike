@@ -1229,7 +1229,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const wrap=document.createElement('div'); wrap.className='setblock';
     const q=document.createElement('p'); q.className='q'; q.textContent=m.t; wrap.appendChild(q);
     // Beta nur noch je Einstellung: Anzeige-Felder, die noch niemand am echten Rad bestätigt hat (Sprache ist bestätigt).
-    if((catOfField(s,f)==='anzeige' && !CONFIRMED_FIELDS.includes(f.name)) || f.name==='LightPowerReserve' || f.name==='PowerPort12V'){ const bp=document.createElement('span'); bp.className='beta-pill'; bp.textContent='Beta'; q.appendChild(bp); }
+    if((catOfField(s,f)==='anzeige' && !CONFIRMED_FIELDS.includes(f.name)) || f.name==='PowerPort12V'){ const bp=document.createElement('span'); bp.className='beta-pill'; bp.textContent='Beta'; q.appendChild(bp); }
     const blk={el:wrap,s,f,m};
     if(m.c==='choice'){
       const g=document.createElement('div'); g.className='group noico'; wrap.appendChild(g);
@@ -1416,6 +1416,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     body.innerHTML='';
     const intro=document.createElement('p'); intro.className='desc'; intro.textContent=tb('st.svcIntro'); body.appendChild(intro);
     const g0=document.createElement('div'); g0.className='group noico'; g0.innerHTML='<div class="inrow"><span class="t">'+tb('st.svcCurrent')+'</span><span class="t" style="flex:0 0 auto;color:var(--self-text-2)">'+esc(jetzt)+'</span></div>'; body.appendChild(g0);
+    // „Erinnerung löschen" oben und als sichtbarer Knopf – das wollen die meisten (lästige Anzeige weg),
+    // ohne einen Service ins Rad einzutragen. (Vorschlag aus dem Forum / Aric)
+    const del=document.createElement('button'); del.className='btn-big'; del.style.cssText='background:transparent;border:1px solid var(--self-red);color:var(--self-red);margin-top:4px'; del.textContent=tb('st.svcDeleteReminder'); body.appendChild(del);
     const lab=document.createElement('div'); lab.className='gh'; lab.textContent=tb('st.svcNew'); body.appendChild(lab);
     const g=document.createElement('div'); g.className='group noico';
     g.innerHTML='<label class="swrow"><span class="t">'+tb('st.svcByKm')+'</span><input type="checkbox" class="sw" id="svcKmOn"></label>'
@@ -1426,7 +1429,6 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     el('svcKmOn').checked=curKmTxt!=null; el('svcDateOn').checked=curDateTxt!=null;
     if(curDateTxt) el('svcDate').value=fullY+'-'+String(cm).padStart(2,'0')+'-'+String(cd).padStart(2,'0');
     const save=document.createElement('button'); save.className='btn-big'; save.textContent=tb('st.saveToBike');
-    const del=document.createElement('button'); del.className='btn-text'; del.textContent=tb('st.svcDeleteReminder'); del.style.color='var(--self-red)';
     const res=document.createElement('p'); res.className='desc'; res.style.textAlign='center';
     // Zuverlässiger Weg: „Service als erledigt eintragen" nutzt die Bosch-Service-Routine (wie der Händler) und
     // setzt die „Service fällig"-Anzeige zurück. Das direkte Setzen/Löschen (unten) nehmen viele Motoren nicht an.
@@ -1434,7 +1436,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     doneNote.textContent=tb('st.svcDoneNote');
     const done=document.createElement('button'); done.className='btn-big'; done.textContent=tb('st.svcDoneBtn');
     const sep=document.createElement('p'); sep.className='desc'; sep.style.cssText='text-align:center;margin-top:18px'; sep.textContent=tb('st.svcOrDirect');
-    body.appendChild(doneNote); body.appendChild(done); body.appendChild(sep); body.appendChild(save); body.appendChild(del); body.appendChild(res);
+    body.appendChild(doneNote); body.appendChild(done); body.appendChild(sep); body.appendChild(save); body.appendChild(res);
     done.onclick=async()=>{
       if(!confirm(tb('st.svcDoneConfirm')))return;
       done.disabled=true; res.textContent=tb('st.svcEntering');
