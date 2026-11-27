@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.74 · November 2026
+- 🇬🇧 After a read, the "Done" button now sits right under the result (above the support card) instead of below it, so you no longer have to scroll to find how to continue – on smaller phones it was easy to think the app was stuck. The BES2 progress window also scrolls now.
+- 🇩🇪 Nach dem Auslesen steht der „Fertig"-Knopf jetzt direkt unter dem Ergebnis (über der Unterstützen-Karte) statt darunter – man muss nicht mehr scrollen, um weiterzukommen; auf kleineren Handys wirkte die App sonst wie „hängen geblieben". Das BES2-Fortschrittsfenster scrollt jetzt außerdem.
+
+---
+
 ## 1.10.73 · November 2026
 - 🇬🇧 BES2: fixed "My e-bike" still showing the demo after a real read when you had opened the demo first – a real read-out now always replaces the demo view.
 - 🇩🇪 BES2: behoben, dass „Mein E-Bike" nach dem Auslesen noch die Demo zeigte, wenn man vorher die Demo geöffnet hatte – ein echtes Auslesen ersetzt jetzt immer die Demo-Ansicht.
