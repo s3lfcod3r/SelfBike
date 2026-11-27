@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.83 · November 2026
+- 🇬🇧 The bosch-bes3-reader credit in the footer is now shown in all 12 languages.
+- 🇩🇪 Der bosch-bes3-reader-Credit im Footer wird jetzt in allen 12 Sprachen angezeigt.
+
+---
+
 ## 1.10.82 · November 2026
 - 🇬🇧 The bosch-bes3-reader credit now appears only on the Smart/BES3 page (where its data is used), with the full wording; removed from the start page.
 - 🇩🇪 Der bosch-bes3-reader-Credit steht jetzt nur noch auf der Smart/BES3-Seite (wo seine Daten genutzt werden), im vollen Wortlaut; von der Startseite entfernt.
