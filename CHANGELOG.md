@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.70 · November 2026
+- 🇬🇧 App users now get an in-app banner when a newer SelfBike app version is available, with a direct download link – so even people without the SelfStore see updates (e.g. the new PDF export).
+- 🇩🇪 App-Nutzer sehen jetzt einen Hinweis in der App, wenn eine neuere SelfBike-App-Version da ist – mit direktem Download-Link, damit auch Leute ohne SelfStore Updates mitbekommen (z. B. den neuen PDF-Export).
+
+---
+
 ## 1.10.69 · November 2026
 - 🇬🇧 Android app: "Save as PDF" now writes a real PDF straight to Downloads/SelfBike (no printer dialog), so the report is a readable file that's still there after unplugging the bike — like the support package. App version 1.0.2.
 - 🇩🇪 Android-App: „Als PDF speichern" schreibt jetzt eine echte PDF direkt nach Downloads/SelfBike (ohne Drucker-Dialog), damit der Bericht eine lesbare Datei ist, die auch nach dem Abstecken noch da ist – wie das Support-Paket. App-Version 1.0.2.
