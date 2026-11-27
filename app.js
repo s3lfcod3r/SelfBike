@@ -770,13 +770,13 @@ const PAGES = {
       title: t('disp.title'),
       html: `<p class="explain">${esc(t('ui.dispExplain'))}</p>
         <div class="group noico" style="margin-top:12px">
-          <label class="row" data-tip="tip.dStart"><span class="t">${esc(t('disp.start'))}</span><select id="dStart"${startLocked ? ' disabled' : ''}>${opts(startModeOptions(val('modeNames') ?? []), val('startMode'))}</select></label>
+          <label class="row" data-tip="tip.dStart"><span class="t">${esc(t('disp.start'))}${startLocked ? `<small>${esc(t('ports.locked'))}</small>` : ''}</span><select id="dStart"${startLocked ? ' disabled' : ''}>${opts(startModeOptions(val('modeNames') ?? []), val('startMode'))}</select></label>
           <label class="row" data-tip="tip.dLang"><span class="t">${esc(t('disp.lang'))}</span><select id="dLang">${opts(DISPLAY_LANGUAGES.map((c) => ({ value: c, text: LANGS[c] })), val('displayLanguage'))}</select></label>
           <label class="row" data-tip="tip.dUnits"><span class="t">${esc(t('disp.units'))}</span><select id="dUnits">${opts([{ value: 0, text: t('disp.metric') }, { value: 1, text: t('disp.imperial') }], val('displayUnits'))}</select></label>
           <label class="row" data-tip="tip.dTime"><span class="t">${esc(t('disp.timeFormat'))}</span><select id="dTime">${opts([{ value: 0, text: t('disp.h24') }, { value: 1, text: t('disp.h12') }], val('timeFormat'))}</select></label>
         </div>
         <div class="group noico" style="margin-top:14px">
-          <label class="row" data-tip="tip.dWalk"><span class="t">${esc(t('disp.walk'))}<small>${esc(t('ui.walkHint'))}</small></span><input type="checkbox" class="sw" id="dWalk"${val('walkAssist')?.enabled ? ' checked' : ''}${walkLocked ? ' disabled' : ''}></label>
+          <label class="row" data-tip="tip.dWalk"><span class="t">${esc(t('disp.walk'))}<small>${esc(walkLocked ? t('ports.locked') : t('ui.walkHint'))}</small></span><input type="checkbox" class="sw" id="dWalk"${val('walkAssist')?.enabled ? ' checked' : ''}${walkLocked ? ' disabled' : ''}></label>
           <label class="row" data-tip="tip.dClock"><span class="t">${esc(t('ui.clock'))}<small>${esc(`${t('disp.clock')}: ${txt('bikeClock')}`)}</small></span><input type="checkbox" class="sw" id="dClock"${ok('bikeClock') ? '' : ' disabled'}></label>
         </div>
         ${saveBtn()}`,
