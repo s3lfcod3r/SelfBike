@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.84 · November 2026
+- 🇬🇧 Start page now mentions buying/selling used bikes: read the bike out before buying, or print a PDF report to include when selling.
+- 🇩🇪 Startseite weist jetzt auf Gebrauchtkauf/Verkauf hin: vor dem Kauf auslesen oder beim Verkauf ein PDF-Protokoll zum Beilegen drucken.
+
+---
+
 ## 1.10.83 · November 2026
 - 🇬🇧 The bosch-bes3-reader credit in the footer is now shown in all 12 languages.
 - 🇩🇪 Der bosch-bes3-reader-Credit im Footer wird jetzt in allen 12 Sprachen angezeigt.
