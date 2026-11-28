@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.86 · November 2026
+- 🇬🇧 Fixed the BES2/BES3 system icons on the start page not showing in the installed app – they were missing from the offline cache (service worker precache).
+- 🇩🇪 BES2/BES3-System-Icons auf der Startseite, die in der installierten App nicht angezeigt wurden, behoben – sie fehlten im Offline-Cache (Service-Worker-Precache).
+
+---
+
 ## 1.10.85 · November 2026
 - 🇬🇧 Hungarian added as the 13th language – the whole app, start page, PDF report, fault-code catalog, explain-mode tips, tested-bikes list and contribute dialog are now fully translated.
 - 🇩🇪 Ungarisch als 13. Sprache ergänzt – die ganze App, Startseite, PDF-Bericht, Fehlercode-Katalog, Erklär-Tipps, Getestete-Räder-Liste und der Beitragen-Dialog sind jetzt vollständig übersetzt.
