@@ -5,7 +5,7 @@
 **Read out your Bosch e-bike in the browser — the Smart System (BES3) and the older BES2 (Gen 2–4) — and change a few settings safely. WebUSB, no install, no account.**<br>
 *Dein Bosch-E-Bike im Browser auslesen — Smart System (BES3) und das ältere BES2 (Gen 2–4) — und wenige Einstellungen sicher ändern. WebUSB, ohne Installation, ohne Konto.*
 
-![Version](https://img.shields.io/badge/version-1.10.84-33A78C)
+![Version](https://img.shields.io/badge/version-1.10.85-33A78C)
 [![Live](https://img.shields.io/badge/live-bike.selfcoder.de-33A78C?logo=githubpages&logoColor=white)](https://bike.selfcoder.de)
 [![License](https://img.shields.io/badge/license-All%20rights%20reserved-8A9CAA)](LICENSE)
 ![Web](https://img.shields.io/badge/web-HTML%20%2B%20JS-43D3AD)
@@ -31,7 +31,7 @@ SelfBike reads your **own Bosch e-bike** over USB and lets you change a handful 
 
 Part of the **Self** family (SelfMailer, SelfStorm, SelfPoolTracker …) — same design system; deployed as a static site on GitHub Pages.
 
-> **TL;DR** — motor · battery health · charge cycles · fault memory (read & clear) · diagnostics scan · ride stats · safe settings with backup & read-back · PDF report · demo mode · 12 languages · no install
+> **TL;DR** — motor · battery health · charge cycles · fault memory (read & clear) · diagnostics scan · ride stats · safe settings with backup & read-back · PDF report · demo mode · 13 languages · no install
 
 > **⚠️ Unofficial project:** SelfBike has no connection to Robert Bosch GmbH or any bike manufacturer. Use at your own risk — changes to e-bike electronics can affect warranty and road safety.
 
@@ -68,7 +68,7 @@ Part of the **Self** family (SelfMailer, SelfStorm, SelfPoolTracker …) — sam
 
 **🌍 Platform**
 - **Demo mode** without a bike — the whole app incl. changes with read-back, answered from demo data
-- **12 languages** (de, en, cs, da, es, fi, fr, it, nl, pl, pt, sv)
+- **13 languages** (de, en, cs, da, es, fi, fr, hu, it, nl, pl, pt, sv)
 
 <a id="en-not-included"></a>
 
@@ -174,7 +174,7 @@ No build step, no dependencies — edit the files and reload. Start the local se
 
 - [x] Read out motor, battery, display, ABS, eShift and ride data over WebUSB
 - [x] Safe changes with backup, preview, step-by-step read-back
-- [x] Fault memory (read & clear by selection), diagnostics quick/full scan, PDF report, history, compare, demo mode, 12 languages
+- [x] Fault memory (read & clear by selection), diagnostics quick/full scan, PDF report, history, compare, demo mode, 13 languages
 - [ ] Next steps — tell me what you'd like to see via [Issues](https://github.com/s3lfcod3r/SelfBike/issues)
 
 Trademarks belong to their owners and are only named to describe compatibility.
@@ -199,7 +199,7 @@ SelfBike liest dein **eigenes Bosch-E-Bike** per USB aus und ändert wenige Eins
 
 Teil der **Self**-Familie (SelfMailer, SelfStorm, SelfPoolTracker …) — gleiches Design-System; läuft als statische Seite auf GitHub Pages.
 
-> **Kurz** — Motor · Akku-Gesundheit · Ladezyklen · Fehlerspeicher (lesen & löschen) · Diagnose-Scan · Fahrstatistik · sichere Einstellungen mit Backup und Rücklesen · PDF-Bericht · Demo-Modus · 12 Sprachen · keine Installation
+> **Kurz** — Motor · Akku-Gesundheit · Ladezyklen · Fehlerspeicher (lesen & löschen) · Diagnose-Scan · Fahrstatistik · sichere Einstellungen mit Backup und Rücklesen · PDF-Bericht · Demo-Modus · 13 Sprachen · keine Installation
 
 > **⚠️ Inoffizielles Projekt:** SelfBike hat keine Verbindung zur Robert Bosch GmbH oder zu Fahrradherstellern. Nutzung auf eigene Gefahr — Änderungen an der E-Bike-Elektronik können Garantie und Verkehrssicherheit betreffen.
 
@@ -237,7 +237,7 @@ Teil der **Self**-Familie (SelfMailer, SelfStorm, SelfPoolTracker …) — gleic
 
 **🌍 Plattform**
 - **Demo-Modus** ohne Fahrrad — die ganze App inkl. Änderungen mit Rücklesen, beantwortet aus Demo-Daten
-- **12 Sprachen** (de, en, cs, da, es, fi, fr, it, nl, pl, pt, sv)
+- **13 Sprachen** (de, en, cs, da, es, fi, fr, hu, it, nl, pl, pt, sv)
 
 <a id="de-nicht-enthalten"></a>
 
@@ -343,7 +343,7 @@ Kein Build, keine Abhängigkeiten — Dateien ändern und neu laden. Lokalen Ser
 
 - [x] Motor, Akku, Bedieneinheit, ABS, eShift und Fahrdaten per WebUSB auslesen
 - [x] Sichere Änderungen mit Backup, Vorschau und Rücklesen Schritt für Schritt
-- [x] Fehlerspeicher (lesen & gezielt löschen), Diagnose Schnell-/Komplett-Scan, PDF-Bericht, Verlauf, Vergleich, Demo-Modus, 12 Sprachen
+- [x] Fehlerspeicher (lesen & gezielt löschen), Diagnose Schnell-/Komplett-Scan, PDF-Bericht, Verlauf, Vergleich, Demo-Modus, 13 Sprachen
 - [ ] Nächste Schritte — Wünsche gern über [Issues](https://github.com/s3lfcod3r/SelfBike/issues)
 
 Marken gehören ihren Inhabern und werden nur genannt, um die Kompatibilität zu beschreiben.

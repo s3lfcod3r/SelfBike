@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.85 · November 2026
+- 🇬🇧 Hungarian added as the 13th language – the whole app, start page, PDF report, fault-code catalog, explain-mode tips, tested-bikes list and contribute dialog are now fully translated.
+- 🇩🇪 Ungarisch als 13. Sprache ergänzt – die ganze App, Startseite, PDF-Bericht, Fehlercode-Katalog, Erklär-Tipps, Getestete-Räder-Liste und der Beitragen-Dialog sind jetzt vollständig übersetzt.
+
+---
+
 ## 1.10.84 · November 2026
 - 🇬🇧 Start page now mentions buying/selling used bikes: read the bike out before buying, or print a PDF report to include when selling.
 - 🇩🇪 Startseite weist jetzt auf Gebrauchtkauf/Verkauf hin: vor dem Kauf auslesen oder beim Verkauf ein PDF-Protokoll zum Beilegen drucken.
