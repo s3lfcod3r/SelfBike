@@ -31,7 +31,8 @@ const S = {
   cs:{title:'Jaký máš systém?',intro:'Vyber svůj systém Bosch. Nejste si jistí? Otevři demo – uvidíš vše bez kola.',open:'Otevřít',demo:'Zobrazit demo',support:'Podpořit',disp:'Displeje',year:'Rok',since:'od',pcOnly:'PC/notebook (Chrome/Edge) nebo aplikace pro Android',pcPhone:'Na PC i telefonu',preSmart:'před Smart System',compat:'Otestovaná kola',help:'Nápověda & FAQ',helpBtn:'Nápověda',upd:'K dispozici je nová verze aplikace',updBtn:'Aktualizovat'},
   da:{title:'Hvilket system har du?',intro:'Vælg dit Bosch-system. Usikker? Åbn demoen – du ser alt uden cykel.',open:'Åbn',demo:'Se demo',support:'Støt',disp:'Display',year:'Årgang',since:'fra',pcOnly:'Pc/laptop (Chrome/Edge) eller Android-app',pcPhone:'På pc & telefon',preSmart:'før Smart System',compat:'Testede cykler',help:'Hjælp & FAQ',helpBtn:'Hjælp',upd:'Ny app-version tilgængelig',updBtn:'Opdatér'},
   sv:{title:'Vilket system har du?',intro:'Välj ditt Bosch-system. Osäker? Öppna demon – du ser allt utan cykel.',open:'Öppna',demo:'Visa demo',support:'Stöd',disp:'Skärmar',year:'Årsmodell',since:'från',pcOnly:'Dator/laptop (Chrome/Edge) eller Android-app',pcPhone:'På dator & telefon',preSmart:'före Smart System',compat:'Testade cyklar',help:'Hjälp & FAQ',helpBtn:'Hjälp',upd:'Ny app-version tillgänglig',updBtn:'Uppdatera'},
-  fi:{title:'Mikä järjestelmä sinulla on?',intro:'Valitse Bosch-järjestelmäsi. Etkö ole varma? Avaa demo – näet kaiken ilman pyörää.',open:'Avaa',demo:'Katso demo',support:'Tue',disp:'Näytöt',year:'Vuosimalli',since:'alk.',pcOnly:'Tietokone/läppäri (Chrome/Edge) tai Android-sovellus',pcPhone:'Tietokoneella ja puhelimella',preSmart:'ennen Smart Systemiä',compat:'Testatut pyörät',help:'Ohje & FAQ',helpBtn:'Ohje',upd:'Uusi sovellusversio saatavilla',updBtn:'Päivitä'}
+  fi:{title:'Mikä järjestelmä sinulla on?',intro:'Valitse Bosch-järjestelmäsi. Etkö ole varma? Avaa demo – näet kaiken ilman pyörää.',open:'Avaa',demo:'Katso demo',support:'Tue',disp:'Näytöt',year:'Vuosimalli',since:'alk.',pcOnly:'Tietokone/läppäri (Chrome/Edge) tai Android-sovellus',pcPhone:'Tietokoneella ja puhelimella',preSmart:'ennen Smart Systemiä',compat:'Testatut pyörät',help:'Ohje & FAQ',helpBtn:'Ohje',upd:'Uusi sovellusversio saatavilla',updBtn:'Päivitä'},
+  hu:{title:'Melyik rendszered van?',intro:'Válaszd ki a Bosch-rendszered. Nem vagy biztos benne? Nézd meg a demót – ott kerékpár nélkül is látsz mindent.',open:'Megnyitás',demo:'Demó megtekintése',support:'Támogatás',disp:'Kijelzők',year:'Gyártási év',since:'ettől:',pcOnly:'PC/laptop (Chrome/Edge) vagy Android-app',pcPhone:'PC-n és telefonon',preSmart:'Smart System előtt',compat:'Tesztelt kerékpárok',help:'Súgó és GYIK',helpBtn:'Súgó',upd:'Elérhető az app új verziója',updBtn:'Frissítés'}
 };
 
 // Kopfzeile über der System-Auswahl: worum es bei SelfBike geht (Wartung, kein Tuning).
@@ -48,6 +49,7 @@ const HERO = {
   da:{t:'Din elcykel. Dine indstillinger.',p:'SelfBike læser din Bosch-elcykel og indstiller det, du ellers skulle på værksted for: lys, servicepåmindelse, sprog, enhed, fejlhukommelse. Ingen tuning, ingen tricks. Kun vedligeholdelse. Også praktisk ved brugtkøb: læs cyklen inden køb for at se, hvordan den har det – eller print en PDF-rapport ved salg og læg den ved.'},
   sv:{t:'Din elcykel. Dina inställningar.',p:'SelfBike läser av din Bosch-elcykel och ställer in det du annars hade behövt verkstaden för: ljus, servicepåminnelse, språk, enhet, felminne. Ingen trimning, inga knep. Bara underhåll. Praktiskt även vid begagnatköp: läs av cykeln före köp för att se hur den mår – eller skriv ut ett PDF-protokoll vid försäljning och bifoga det.'},
   fi:{t:'Sinun sähköpyöräsi. Sinun asetuksesi.',p:'SelfBike lukee Bosch-sähköpyöräsi ja säätää asiat, joiden takia joutuisit muuten korjaamolle: valot, huoltomuistutus, kieli, yksikkö, vikamuisti. Ei virityksiä, ei temppuja. Vain huoltoa. Kätevä myös käytetyn ostoon: lue pyörä ennen ostoa ja näe sen kunto – tai tulosta myydessäsi PDF-raportti ja liitä se mukaan.'},
+  hu:{t:'A te e-bike-od. A te beállításaid.',p:'A SelfBike kiolvassa a Bosch e-bike-odat, és beállítja azt, amiért egyébként szervizbe kellene menned: világítás, szerviz-emlékeztető, nyelv, mértékegység, hibatár. Semmi tuning, semmi trükk. Csak karbantartás. Használt kerékpárnál is praktikus: vásárlás előtt olvasd ki, és nézd meg, hogyan áll a kerékpár – vagy eladáskor nyomtass egy PDF-jegyzőkönyvet, és mellékeld.'},
 };
 
 // „APK"-Knopf oben: Android-App herunterladen (GitHub-Release). In der App selbst und auf iPhone/iPad ausgeblendet.
@@ -56,6 +58,7 @@ const APK = {
   it:'Scarica l’app Android (APK)', es:'Descargar la app de Android (APK)', pt:'Transferir a app Android (APK)',
   nl:'Android-app downloaden (APK)', pl:'Pobierz aplikację na Androida (APK)', cs:'Stáhnout aplikaci pro Android (APK)',
   da:'Download Android-appen (APK)', sv:'Ladda ner Android-appen (APK)', fi:'Lataa Android-sovellus (APK)',
+  hu:'Android-app letöltése (APK)',
 };
 // Anleitung zur Android-App (Info-Knopf „i" neben „APK"). Links sind Beispiele, keine Affiliate-Links.
 // Download mit Version im Dateinamen (SelfBike-<version>.apk), damit man Versionen am Gerät unterscheidet.
@@ -159,6 +162,14 @@ const APKI = {
     noaff:'Ei kumppanilinkkejä – en ansaitse niistä mitään. Jos sinulla on nämä jo, käytä niitä.',
     s3t:'3. Yhdistäminen',s3:'Kytke pyörä päälle, puhelin → OTG-sovitin → kaapeli → näyttö tai ohjausyksikkö. Avaa sovellus, valitse järjestelmäsi ja napauta ”Yhdistä”. Android kysyy kerran, saako sovellus käyttää USB-laitetta.',
     btn:'Lataa APK'},
+  hu:{info:'Útmutató az Android-apphoz',t:'SelfBike Androidra',
+    intro:'Az app ugyanazt a weboldalt mutatja, mint a böngésző, és ezen felül magával hozza az USB-kapcsolatot mindkét rendszerhez – a régebbi, BES2-es kerékpárokhoz is (Kiox, Nyon, Intuvia). Az új SelfBike-verziók automatikusan érkeznek; internetkapcsolat szükséges.',
+    s1t:'1. Telepítés',s1:'Töltsd le és nyisd meg az APK-t. Az Android egyszer rákérdez, hogy telepíthetők-e appok ebből a forrásból. Ha a Play Protect ismeretlen appra figyelmeztet, koppints a „Telepítés mindenképp” lehetőségre. Csak Android – iPhone-on sajnos nem megy.',
+    s2t:'2. Amire szükséged van',s2:'A legtöbb telefon csak OTG-adapterrel ismeri fel a kerékpárt (USB-C-csatlakozó USB-A-aljzatra). Ebbe jön a kerékpárodhoz illő kábel. Példák az Amazonon:',
+    otg:'OTG-adapter USB-C-ről USB-A-ra (mindkét rendszerhez)',b2:'Kábel USB-A-ról Micro-USB-re a BES2-höz (Kiox, Nyon, Intuvia)',b3:'Kábel USB-A-ról USB-C-re a Smart Systemhez (BES3)',
+    noaff:'Nem partneri linkek – semmit nem keresek rajtuk. Akinek már van ilyen, egyszerűen használja.',
+    s3t:'3. Csatlakozás',s3:'Kapcsold be a kerékpárt, telefon → OTG-adapter → kábel → kijelző vagy kezelőegység. Nyisd meg az appot, válaszd ki a rendszered, és koppints a „Csatlakozás” gombra. Az Android egyszer rákérdez, hogy az app hozzáférhet-e az USB-eszközhöz.',
+    btn:'APK letöltése'},
 };
 const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function renderApkInfo(code){
