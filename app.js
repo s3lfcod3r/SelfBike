@@ -9,7 +9,7 @@ import {
 } from './lib/bike-writer.js';
 import { DemoUsb } from './lib/demo-usb.js';
 import { savePending, loadPending, clearPending, checkPending, batteryChecks, rangeEstimate, fullCycles } from './lib/care.js';
-import { createBackup, backupFileName, pickBackupFile, writeBackupFile, parseBackup, recordOutcome, storedBackups } from './lib/backup.js';
+import { createBackup, backupFileName, pickBackupFile, writeBackupFile, parseBackup, recordOutcome, storedBackups, usesSavePicker } from './lib/backup.js';
 import { readFaults, readFaultSource, FAULT_SOURCES, decodeFaultReply } from './lib/diagnostics.js';
 import { loadCatalog, lookupIssue } from './lib/issue-catalog.js';
 import { describeFault, codeHex, bySeverity } from './lib/fault-categories.js';
@@ -711,7 +711,7 @@ const PAGES = {
           <label class="row${powerFixed ? ' hidden' : ''}" id="lampsRow"><span class="t" style="font-size:15px">${esc(t('ui.lampsOk'))}</span><input type="checkbox" class="sw" id="lampsOk"${can ? '' : ' disabled'}></label>
         </div>
         <p class="foot">${esc(t('ui.lightPowerHint'))}</p>
-        ${locked(!can)}${saveBtn('save', !can)}`,
+        ${locked(!can)}${!can ? `<p class="foot">${esc(t('ui.lightLockedWhy'))}</p>` : ''}${saveBtn('save', !can)}`,
       bind() {
         let mode = cur >= 1 && cur <= 4 ? cur : 3;
         $('lmList').onclick = (e) => {
@@ -1197,7 +1197,9 @@ function showSuccessKofi(title, statusText, { closeOnDone = true, onDone = null 
 
 // onStatus: Fortschritt für die Anzeige (Speicherort wählen, dann „lese n/gesamt“)
 async function saveBackup(change, onStatus = () => {}) {
-  if (!demo) onStatus(t('msg.backupWhere'));
+  // „Speicherort wählen" nur, wenn es den Ordner-Dialog wirklich gibt (Desktop). Auf dem Handy
+  // gibt es ihn nicht – dort wird ohne Dialog gespeichert (in der App nach Downloads/SelfBike).
+  if (!demo) onStatus(t(usesSavePicker() ? 'msg.backupWhere' : 'msg.backupSaving'));
   const handle = demo ? null : await pickBackupFile(backupFileName({ createdAt: new Date().toISOString() }));
   // Während der Dateiauswahl kann die Verbindung abbrechen
   if (!reader) throw new Error(t('msg.hbLost'));

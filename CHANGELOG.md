@@ -5,6 +5,14 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.93 · November 2026
+- 🇬🇧 Saving changes now works on the phone again: the backup before a change no longer uses the desktop-only "Save as" dialog (which Android rejects instantly with "aborted", so nothing could be changed). On Android the backup is now saved straight to Downloads/SelfBike, like the support package and the PDF report.
+- 🇩🇪 Ändern am Handy geht wieder: Das Backup vor einer Änderung nutzt nicht mehr den reinen Desktop-Dialog „Speichern unter" (den Android sofort mit „abgebrochen" ablehnt, sodass gar nichts geändert werden konnte). Auf Android wird das Backup jetzt direkt nach Downloads/SelfBike gespeichert – wie Support-Paket und PDF-Bericht.
+- 🇬🇧 Light: when the light is locked by the manufacturer, a short note now explains why (e.g. speed pedelecs, where the light must stay on at all times).
+- 🇩🇪 Licht: Wenn das Licht vom Hersteller gesperrt ist, erklärt jetzt ein kurzer Hinweis warum (z. B. S-Pedelecs, wo durchgehend Licht Pflicht ist).
+
+---
+
 ## 1.10.92 · November 2026
 - 🇬🇧 USB connection hardened (especially on Android): all device operations now run strictly one after another (no overlapping transfers that Android rejects), no transfers are attempted after the connection closes, and a briefly lost USB interface is re-claimed once automatically before giving up – fewer crashes and error floods on flaky connections.
 - 🇩🇪 USB-Verbindung gehärtet (vor allem auf Android): Alle Geräte-Operationen laufen jetzt strikt nacheinander (keine überlappenden Transfers, die Android ablehnt), nach dem Schließen werden keine Transfers mehr versucht, und eine kurz verlorene USB-Schnittstelle wird einmal automatisch neu beansprucht, bevor aufgegeben wird – weniger Abstürze und Fehlerfluten bei wackeligen Verbindungen.
