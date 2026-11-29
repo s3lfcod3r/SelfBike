@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.9 · November 2026
+- 🇬🇧 Report layout (BES2 + Smart): with two batteries, the second battery's health block now sits directly beneath the first one in the same column, instead of stretching across the full width below.
+- 🇩🇪 Bericht-Layout (BES2 + Smart): bei zwei Akkus steht der Gesundheits-Block des Zusatzakkus jetzt direkt unter dem von Akku 1 in derselben Spalte, statt als breiter Block über die volle Breite darunter.
+
+---
+
 ## 1.11.8 · November 2026
 - 🇬🇧 Smart report (Gen 5): the second battery now gets its own full "Battery health" section — state of health, charge cycles, temperature min/max and capacity, the same as on BES2. Previously it was shown as a single line only.
 - 🇩🇪 Smart-Bericht (Gen 5): der Zusatzakku bekommt jetzt einen eigenen vollen „Akku-Gesundheit"-Block — Zustand, Ladezyklen, Temperatur min/max und Kapazität, genau wie bei BES2. Vorher stand er nur als einzelne Zeile da.
