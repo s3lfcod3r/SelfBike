@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.98 · November 2026
+- 🇬🇧 Smart System fault list: the obsolete-code block list now also covers codes whose number contains hex letters (e.g. 1B0000) — before, only all-digit codes were hidden (264). All 340 obsolete "old codes" from Bosch's catalog are now reliably hidden.
+- 🇩🇪 Smart-System-Fehlerliste: Die Sperrliste für veraltete Codes erfasst jetzt auch Codes mit Buchstaben in der Nummer (z. B. 1B0000) — vorher nur reine Ziffern-Codes (264). Alle 340 veralteten „alten Codes" aus dem Bosch-Katalog werden jetzt zuverlässig ausgeblendet.
+
+---
+
 ## 1.10.97 · November 2026
 - 🇬🇧 Smart System fault list: the obsolete "old codes" that Bosch marks as no longer used (e.g. 120112, 542001) are actually hidden again. A mismatch (the codes are shown in hex but were compared as decimal) had let them slip through the filter despite being on the hide list. They can't be cleared on the bike and only caused confusion.
 - 🇩🇪 Smart-System-Fehlerliste: Die veralteten „alten Codes", die Bosch als nicht mehr verwendet führt (z. B. 120112, 542001), werden jetzt wieder wirklich ausgeblendet. Ein Vergleichsfehler (die Codes werden als Hex angezeigt, wurden aber dezimal verglichen) hatte sie trotz Sperrliste durchrutschen lassen. Sie sind am Rad nicht löschbar und sorgten nur für Verwirrung.
