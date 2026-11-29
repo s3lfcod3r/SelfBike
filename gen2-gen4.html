@@ -1054,6 +1054,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const sohRaw=num('A','027c'); const cyc=(num('A','0312')!=null||num('A','0313')!=null)?(num('A','0312')||0)+(num('A','0313')||0):null;
     const soc=batSoc();
     const sohP=batSoh('A'); const bat={sohOk:sohRaw==null?null:sohRaw===1, sohPct:sohP!=null?Math.round(sohP):null, soc, cycles:cyc, nominalWh:num('A','02a0')};
+    // Zusatzakku-Gesundheit (nur bei 2 Akkus): dieselben Werte wie Akku 1, aus den bereits gelesenen A2-DIDs.
+    const sohP2=hasA2?batSoh('A2'):null;
+    const cyc2=(hasA2&&(num('A2','0312')!=null||num('A2','0313')!=null))?(num('A2','0312')||0)+(num('A2','0313')||0):null;
     // 5 Baujahre
     const dates=[{k:'cBike',v:pdfDate('M','0182')},{k:'cMotor',v:pdfDate('M','014c')},{k:'cBattery',v:pdfDate('A','0120')},{k:'cDisplay',v:pdfDate('D','0222')}];
     // 6 Akku-km gegen Motor-km (nur mit genau einem Akku aussagekräftig)
@@ -1113,6 +1116,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       usage:{note:useTable2?T('useModeTbl'):T('useModes'), table:useTable2, bars:[['Off','022a'],['Eco','0226'],['Tour','0227'],['Sport/eMTB','0228'],['Turbo','0247']].map(([l,d])=>[l,(num('M',d)||0)/1000]).filter(x=>x[1]>=0.5),
         rows:[[T('runtime'),(num('M','016b')!=null&&num('M','016c')!=null)?nf(num('M','016b'))+' / '+nf(num('M','016c'))+' h':null], [T('maxTorque'),num('M','0165')!=null?nf(num('M','0165'))+' Nm':null], [T('emergency'),num('M','0179')!=null?nf(num('M','0179'))+' h':null], [T('derate'),num('M','0270')!=null?nf(num('M','0270'))+' h':null]]},
       batRows:[bat.sohPct!=null?[T('tBat'),nf(bat.sohPct)+' %',bat.sohPct>=80?'ok':bat.sohPct>=70?'warn':'bad']:[T('tBat'),bat.sohOk==null?null:(bat.sohOk?T('okWord'):T('notOk')),bat.sohOk==null?'':(bat.sohOk?'ok':'bad')], [T('cyclesL'),cyc!=null?nf(cyc,1):null], [T('tempMM'),(num('A','0224')!=null&&num('A','0222')!=null)?nf(num('A','0224'))+' / '+nf(num('A','0222'))+' °C':null], [T('minCell'),num('A','07a0')!=null?nf(num('A','07a0'),2)+' V':null], [T('cellDiff'),num('A','da10')!=null?nf(num('A','da10'),3)+' V':null], [T('capacity'),bat.nominalWh!=null?nf(bat.nominalWh)+' Wh':null], [tb('st.dualReadyL'),num('A','01a4')==null?null:(num('A','01a4')?tb('st.dualReadyYes'):tb('st.dualReadyNo')),num('A','01a4')?'ok':'']],
+      // Zusatzakku-Gesundheit (nur bei 2 Akkus): dieselben Zeilen wie Akku 1 (ohne Dual-Ready). Fehlt ein Wert → entfällt.
+      batRows2:hasA2?[sohP2!=null?[T('tBat'),nf(Math.round(sohP2))+' %',sohP2>=80?'ok':sohP2>=70?'warn':'bad']:null, [T('cyclesL'),cyc2!=null?nf(cyc2,1):null], [T('tempMM'),(num('A2','0224')!=null&&num('A2','0222')!=null)?nf(num('A2','0224'))+' / '+nf(num('A2','0222'))+' °C':null], [T('minCell'),num('A2','07a0')!=null?nf(num('A2','07a0'),2)+' V':null], [T('cellDiff'),num('A2','da10')!=null?nf(num('A2','da10'),3)+' V':null], [T('capacity'),num('A2','02a0')!=null?nf(num('A2','02a0'))+' Wh':null]].filter(Boolean):[],
       setRows:[[T('light'),lightCap], [T('lightAuto'),val('M','0211',0)], [T('lightPow'),lightWatt!=null?nf(lightWatt,1)+' W':null], [T('language'),val('D','0252')||val('D','024a')], [T('unit'),val('D','0253')||val('D','024b')], [T('clock'),val('D','0243')], [T('autoOff'),num('D','024d')!=null?nf(num('D','024d'))+' min':null], [T('startGear'),num('M','0225')?nf(num('M','0225')):null]],
       svcRows:[[T('svcNext'),serviceKm>0?T('svcAt',{k:nf(serviceKm)})+(svcDate?' · '+T('svcOn',{d:svcDate}):''):T('tSvcNoneSub')], [T('svcHist'),hist?T('svcHistN',{n:hist}):T('svcHistNone')]],
     };
@@ -1602,7 +1607,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
           {req:[3,0x60,1],rid:'0360',dec:{parts:[{name:'year',num:2021,val:'2021'},{name:'month',num:4,val:'4'},{name:'day',num:3,val:'3'},{name:'odometer',num:600000,val:'600000'}]}}]},
     A:{dids:{'01a4':P(1),'0318':P(1),'0227':P(13.8),'0250':P(12.8),'0510':P(81),'0413':P(36.2),'0433':P(24),'02a0':P(597),'0312':P(120),'0313':P(8),'07a1':P(3.78),'0610':P(3.81),'5b7c':S('PowerPack 400'),
       '027c':P(1),'0120':PP(['Day',9,'9'],['Month',2,'2'],['Year',2021,'2021']),'0103':V(1,10,0),'0150':S('4PT1B00815'),'0520':P(2139500),'0224':P(-3),'0222':P(41),'07a0':P(2.95),'da10':P(0.018)}, rc:[]},
-    A2:{dids:{'0227':P(11.0),'0250':P(10.6),'02a0':P(500),'0510':P(64),'0413':P(39.0),'0433':P(22),'0121':P(5),'0312':P(60),'0313':P(5),'5b7c':S('PowerPack 500'),
+    A2:{dids:{'0227':P(11.0),'0250':P(10.6),'02a0':P(500),'0510':P(64),'0413':P(39.0),'0433':P(22),'0121':P(5),'0312':P(60),'0313':P(5),'5b7c':S('PowerPack 500'),'027c':P(1),'0224':P(2),'0222':P(38),'07a0':P(3.65),'da10':P(0.012),
       '0120':{dec:{parts:[{name:'Tag',num:11,val:'11'},{name:'Monat',num:9,val:'9'},{name:'Jahr',num:2021,val:'2021'}]}},
       '0103':{dec:{parts:[{name:'Major',num:1,val:'1'},{name:'Minor',num:8,val:'8'},{name:'Bugfix',num:0,val:'0'},{name:'Internal',num:0,val:'0'}]}},
       '0110':P(151338680)}, rc:[]},
