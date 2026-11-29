@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.5 · November 2026
+- 🇬🇧 BES2 report & ride stats (Gen 2–4): riding modes now match Bosch's own dealer report — OFF/ECO/TOUR/eMTB/TURBO plus an "Other" row that gathers the user modes 1–4 and any untracked kilometres. The rows now add up exactly to the total distance (odometer) and the total motor energy.
+- 🇩🇪 BES2-Bericht & Fahr-Statistik (Gen 2–4): die Fahrmodi sind jetzt wie in Boschs eigenem Händlerbericht — OFF/ECO/TOUR/eMTB/TURBO plus eine Zeile „Andere", die die User-Modi 1–4 und nicht zugeordnete Kilometer zusammenfasst. Die Zeilen summieren sich jetzt exakt auf die Gesamtstrecke (Tacho) und die Gesamt-Motor-Energie.
+
+---
+
 ## 1.11.4 · November 2026
 - 🇬🇧 BES2 PDF report (Gen 2–4): you can now type the bike's brand & model right in the report bar – it's saved per bike and appears in the report and the PDF file name. Until you enter it, "Brand/model" stays empty ("—") instead of wrongly showing the motor type (e.g. BDU450CX) as the bike name. Energy per riding mode now adds up exactly to the total distance.
 - 🇩🇪 BES2-PDF-Bericht (Gen 2–4): Marke & Modell des Rads lassen sich jetzt direkt in der Bericht-Leiste eintippen – pro Rad gespeichert, im Bericht und im PDF-Dateinamen. Bis du es einträgst, bleibt „Marke/Modell" leer („—"), statt fälschlich den Motortyp (z. B. BDU450CX) als Radnamen zu zeigen. Die Energie je Fahrmodus summiert sich jetzt exakt zur Gesamtstrecke.

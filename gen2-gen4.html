@@ -707,10 +707,14 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         +'</div><p class="foot">'+esc(tb('chgNote'))+'</p>';
     }
     // Fahr-Statistik pro Modus (Strecke; Werte sind Meter → km)
-    const MODES=[['022a',tb('modeOff')],['0226','Eco'],['0227','Tour'],['0228','Sport / eMTB'],['0247','Turbo'],['0229',tb('modeUser',{n:1})],['0240',tb('modeUser',{n:2})],['0241',tb('modeUser',{n:3})],['0242',tb('modeUser',{n:4})]];
+    // Nur die Werks-Modi (wie im Bosch-Bericht); User-Modi 1–4 + nicht zugeordnete km fallen in „Andere".
+    const MODES=[['022a',tb('modeOff')],['0226','Eco'],['0227','Tour'],['0228','Sport / eMTB'],['0247','Turbo']];
     const stats=MODES.map(([did,name])=>({name,km:(num('M',did)||0)/1000})).filter(x=>x.km>=0.5).sort((a,b)=>b.km-a.km);
+    const statOdoKm=num('M','0167'), statShown=stats.reduce((s,x)=>s+x.km,0);
+    const statOther=(statOdoKm!=null)?statOdoKm-statShown:null;
+    if(stats.length && statOther!=null && statOther>=0.1) stats.push({name:((window.SBReport&&SBReport.t)?SBReport.t('modeOther',null,curLang):'Andere')||'Andere', km:statOther});
     let sh='';
-    if(stats.length){ const tot=stats.reduce((s,x)=>s+x.km,0)||1;
+    if(stats.length){ const tot=(statOdoKm!=null&&statOdoKm>0)?statOdoKm:(stats.reduce((s,x)=>s+x.km,0)||1);
       sh='<div class="group noico">';
       stats.forEach(x=>{ const pct=Math.round(x.km/tot*100);
         sh+='<div class="statrow"><div class="sr-top"><span>'+esc(x.name)+'</span><span class="sr-km">'+nf(x.km,0)+' km · '+pct+'%</span></div><div class="meter"><i style="width:'+Math.max(2,pct)+'%;background:var(--self-teal-bright)"></i></div></div>';
@@ -1070,15 +1074,28 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const val=(tk,did,i)=>{ const v=str(tk,did,i); return (v==null||v==='')?null:v; };
     const lightCap=val('M','0113');
     const lightWatt=(lightW!=null)?lightW:num('M','0280'); // Scan-Wert als Rückfall, falls der Live-Zweit-Read fehlschlug
-    // Nutzung je Fahrmodus: Strecke (Meter) + Energie. Energie-Rohwert ist in 100-Joule-Einheiten
-    // (ODX des BES2-Motors: distance_m_t / energy_100J_t, belegt) → Wh = Rohwert × 100 / 3600.
-    const USE_MODES=[['OFF','022a','0251'],['Eco','0226','0243'],['Tour','0227','0244'],['Sport/eMTB','0228','0245'],['Turbo','0247','0246'],['User 1','0229','0248'],['User 2','0240','0249'],['User 3','0241','024a'],['User 4','0242','024b']];
-    const whOf=(eDid)=>{ const r=num('M',eDid); return r!=null?r*100/3600:null; };
+    // Nutzung je Fahrmodus wie im Bosch-BES2-Händlerbericht: nur die Werks-Modi OFF/ECO/TOUR/eMTB/TURBO
+    // als eigene Zeile; alles andere (User-Modi 1–4 + nicht zugeordnete km vor Zählbeginn) fällt in „Andere".
+    // So summieren sich die Zeilen genau auf Tacho (Strecke) bzw. Gesamt-Motor-Energie 016a (Energie).
+    // Strecke in Metern; Energie-Rohwert in 100-Joule-Einheiten (ODX distance_m_t / energy_100J_t) → Wh = Roh×100/3600.
+    const NAMED_MODES=[['OFF','022a','0251'],['Eco','0226','0243'],['Tour','0227','0244'],['Sport/eMTB','0228','0245'],['Turbo','0247','0246']];
+    const whR=(r)=>r!=null?r*100/3600:null;                    // 100-J-Rohwert → Wh
     const fmtE2=(wh)=>wh==null?null:(wh>=1000?nf(wh/1000,2)+' kWh':nf(Math.round(wh),0)+' Wh');
     const whkm2=(wh,m)=>(m>=100&&wh!=null)?nf(wh/(m/1000),2):null;
-    const useRows=[]; let totUD=0,totUE=0;
-    USE_MODES.forEach(([l,dD,eD])=>{ const m=num('M',dD)||0; if(m<500)return; const wh=whOf(eD); useRows.push([l, nf(m/1000,m<1000000?1:0)+' km', fmtE2(wh), whkm2(wh,m)]); totUD+=m; if(wh!=null)totUE+=wh; });
-    const useTable2=useRows.length?{head:[T('mode'),T('colDist'),T('colEnergy'),T('colCons')], rows:useRows, foot:[T('totalModes'), nf(totUD/1000,totUD<1000000?1:0)+' km', fmtE2(totUE), whkm2(totUE,totUD)]}:null;
+    const useRows=[]; let shownD=0, shownER=0;                 // Summe der angezeigten Modi (Meter / Energie-Roh)
+    NAMED_MODES.forEach(([l,dD,eD])=>{ const m=num('M',dD)||0; if(m<500)return; const r=num('M',eD); const wh=whR(r);
+      useRows.push([l, nf(m/1000,m<1000000?1:0)+' km', fmtE2(wh), whkm2(wh,m)]); shownD+=m; if(r!=null)shownER+=r; });
+    // „Andere" = Rest zur echten Gesamtsumme (= User-Modi 1–4 + nicht zugeordnete km). Strecke aus Tacho 0167 (km),
+    // Energie aus Gesamt-Motor-Energie 016a (beide bereits gelesen). Negative Energie-Reste auf 0 begrenzen.
+    const odoM=(num('M','0167')!=null)?Math.round(num('M','0167')*1000):null;
+    const totER=num('M','016a');                              // Gesamt-Motor-Energie (100-J-Roh)
+    const otherM=(odoM!=null)?odoM-shownD:null;
+    const otherER=(totER!=null)?totER-shownER:null;
+    if(useRows.length && otherM!=null && otherM>=100){ const owh=whR(otherER==null?null:(otherER>0?otherER:0));
+      useRows.push([T('modeOther'), nf(otherM/1000,otherM<1000000?1:0)+' km', fmtE2(owh), whkm2(owh,otherM)]); }
+    // Fuß = echte Gesamtsummen (Tacho bzw. 016a), nicht nur die Summe der gezeigten Zeilen.
+    const totD=(odoM!=null)?odoM:shownD, totEwh=whR((totER!=null)?totER:shownER);
+    const useTable2=useRows.length?{head:[T('mode'),T('colDist'),T('colEnergy'),T('colCons')], rows:useRows, foot:[T('totalModes'), nf(totD/1000,totD<1000000?1:0)+' km', fmtE2(totEwh), whkm2(totEwh,totD)]}:null;
     const n={
       sys:'bes2', bike:typed||null, created:new Date(), km, motorHours:num('M','016b'),
       manip, speed, wheel, bat, dates, match, theft, faults:{list, unread:readable===0}, service:{km:serviceKm>0?serviceKm:null},
@@ -1093,7 +1110,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         M().C?{t:T('cCharger'), code:str('C','5b7c'), name:'', rows:[[T('software'),pdfVer('C','0103')], [T('hardware'),pdfVer('C','0104')], [T('built'),pdfDate('C','0120')?R.ym(pdfDate('C','0120')):null]]}:null,
         lightCap?{t:T('light'), code:'', name:lightCap, rows:[[T('lightAuto'),val('M','0211',0)]]}:null,
       ],
-      usage:{note:useTable2?T('useModeTbl'):T('useModes'), table:useTable2, bars:[['Off','022a'],['Eco','0226'],['Tour','0227'],['Sport/eMTB','0228'],['Turbo','0247'],['User 1','0229'],['User 2','0240'],['User 3','0241'],['User 4','0242']].map(([l,d])=>[l,(num('M',d)||0)/1000]).filter(x=>x[1]>=0.5),
+      usage:{note:useTable2?T('useModeTbl'):T('useModes'), table:useTable2, bars:[['Off','022a'],['Eco','0226'],['Tour','0227'],['Sport/eMTB','0228'],['Turbo','0247']].map(([l,d])=>[l,(num('M',d)||0)/1000]).filter(x=>x[1]>=0.5),
         rows:[[T('runtime'),(num('M','016b')!=null&&num('M','016c')!=null)?nf(num('M','016b'))+' / '+nf(num('M','016c'))+' h':null], [T('maxTorque'),num('M','0165')!=null?nf(num('M','0165'))+' Nm':null], [T('emergency'),num('M','0179')!=null?nf(num('M','0179'))+' h':null], [T('derate'),num('M','0270')!=null?nf(num('M','0270'))+' h':null]]},
       batRows:[bat.sohPct!=null?[T('tBat'),nf(bat.sohPct)+' %',bat.sohPct>=80?'ok':bat.sohPct>=70?'warn':'bad']:[T('tBat'),bat.sohOk==null?null:(bat.sohOk?T('okWord'):T('notOk')),bat.sohOk==null?'':(bat.sohOk?'ok':'bad')], [T('cyclesL'),cyc!=null?nf(cyc,1):null], [T('tempMM'),(num('A','0224')!=null&&num('A','0222')!=null)?nf(num('A','0224'))+' / '+nf(num('A','0222'))+' °C':null], [T('minCell'),num('A','07a0')!=null?nf(num('A','07a0'),2)+' V':null], [T('cellDiff'),num('A','da10')!=null?nf(num('A','da10'),3)+' V':null], [T('capacity'),bat.nominalWh!=null?nf(bat.nominalWh)+' Wh':null], [tb('st.dualReadyL'),num('A','01a4')==null?null:(num('A','01a4')?tb('st.dualReadyYes'):tb('st.dualReadyNo')),num('A','01a4')?'ok':'']],
       setRows:[[T('light'),lightCap], [T('lightAuto'),val('M','0211',0)], [T('lightPow'),lightWatt!=null?nf(lightWatt,1)+' W':null], [T('language'),val('D','0252')||val('D','024a')], [T('unit'),val('D','0253')||val('D','024b')], [T('clock'),val('D','0243')], [T('autoOff'),num('D','024d')!=null?nf(num('D','024d'))+' min':null], [T('startGear'),num('M','0225')?nf(num('M','0225')):null]],
@@ -1575,12 +1592,12 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function PP(...a){ return {dec:{parts:a.map(([name,num,val])=>({name,num,val:val!=null?val:String(num)}))}}; }
   function DEMO(){ return { __demo:true,
     M:{dids:{'0510':null,'0167':P(2140),'0181':S('WCU21A0471'),'0180':S('CBX-2021-0815'),'014a':S('••••••••'),'0143':P(27.5),'0210':P(25),'0272':P(0),'0274':P(0),'5b7c':S('BDU450CX'),
-      '0243':P(162360),'0244':P(195840),'0245':P(77760),'0246':P(73440),'0251':P(0),'0280':P(5.5),
+      '0243':P(138600),'0244':P(122400),'0245':P(51840),'0246':P(55080),'0251':P(0),'016a':P(578520),'0280':P(5.5),
       '0271':PP(['AccelerationTuningDetected',0],['GpsTuningDetected',0],['EnergyTuningDetected',0]),
       '0172':P(2290),'0170':P(2290),'014e':P(250),'0125':P(1),'016b':P(84),'016c':P(196),'0165':P(118),'0179':P(0),'0270':P(0),
       '0103':V(1,1,5),'0104':V(0,0,6),'0150':S('4CX7Z00042'),'014c':DT(21,3,12),'0182':DT(21,4,20),'0113':S('Licht möglich'),'0223':P(14),'0221':V(1,2,0),'0217':S('4711347'),'0211':PP(['AutoSwitching',1,'An'],['DriverSwitchingAllowed',1,'Ja']),'0225':P(0),
       '024d':PP(['year',2027,'2027'],['month',3,'3'],['day',1,'1'],['odometer',3000,'3000']),
-      '022a':P(380000),'0226':P(820000),'0227':P(640000),'0228':P(180000),'0247':P(120000),'0229':P(0)},
+      '022a':P(380000),'0226':P(700000),'0227':P(400000),'0228':P(120000),'0247':P(90000),'0229':P(300000),'0240':P(150000)},
       rc:[{req:[3,0x60,0],rid:'0360',dec:{parts:[{name:'year',num:2023,val:'2023'},{name:'month',num:5,val:'5'},{name:'day',num:14,val:'14'},{name:'odometer',num:1500000,val:'1500000'}]}},
           {req:[3,0x60,1],rid:'0360',dec:{parts:[{name:'year',num:2021,val:'2021'},{name:'month',num:4,val:'4'},{name:'day',num:3,val:'3'},{name:'odometer',num:600000,val:'600000'}]}}]},
     A:{dids:{'01a4':P(1),'0318':P(1),'0227':P(13.8),'0250':P(12.8),'0510':P(81),'0413':P(36.2),'0433':P(24),'02a0':P(597),'0312':P(120),'0313':P(8),'07a1':P(3.78),'0610':P(3.81),'5b7c':S('PowerPack 400'),
