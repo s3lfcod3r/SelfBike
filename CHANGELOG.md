@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.88 · November 2026
+- 🇬🇧 Ride-mode usage in the PDF report now covers all available riding modes, not only the active ones – modes you used earlier (e.g. Tour+, Sport) now appear with their distance instead of going missing.
+- 🇩🇪 Die Fahrmodus-Nutzung im PDF-Bericht deckt jetzt alle verfügbaren Fahrmodi ab, nicht nur die aktiven – früher genutzte Modi (z. B. Tour+, Sport) erscheinen so mit ihrer Strecke, statt zu fehlen.
+
+---
+
 ## 1.10.87 · November 2026
 - 🇬🇧 PDF service report: the riding-mode settings column is now labelled „Extended Boost" (Bosch's official term) instead of „Boost".
 - 🇩🇪 PDF-Servicebericht: Die Fahrmodus-Spalte heißt jetzt „Extended Boost" (offizielle Bosch-Bezeichnung) statt „Boost".
