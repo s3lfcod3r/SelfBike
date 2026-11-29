@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.6 · November 2026
+- 🇬🇧 BES2 report (Gen 2–4): the second battery now gets its own full "Battery health" section — state of health, charge cycles, min/max temperature, lowest cell voltage, cell imbalance and capacity, the same detail as the main battery. The values are already read, so there is nothing extra to scan.
+- 🇩🇪 BES2-Bericht (Gen 2–4): der Zusatzakku bekommt jetzt einen eigenen vollen „Akku-Gesundheit"-Block — Zustand, Ladezyklen, Temperatur min/max, niedrigste Zellspannung, Zellabweichung und Kapazität, dieselbe Tiefe wie der Hauptakku. Die Werte werden schon gelesen, es braucht keine zusätzliche Abfrage.
+
+---
+
 ## 1.11.5 · November 2026
 - 🇬🇧 BES2 report & ride stats (Gen 2–4): riding modes now match Bosch's own dealer report — OFF/ECO/TOUR/eMTB/TURBO plus an "Other" row that gathers the user modes 1–4 and any untracked kilometres. The rows now add up exactly to the total distance (odometer) and the total motor energy.
 - 🇩🇪 BES2-Bericht & Fahr-Statistik (Gen 2–4): die Fahrmodi sind jetzt wie in Boschs eigenem Händlerbericht — OFF/ECO/TOUR/eMTB/TURBO plus eine Zeile „Andere", die die User-Modi 1–4 und nicht zugeordnete Kilometer zusammenfasst. Die Zeilen summieren sich jetzt exakt auf die Gesamtstrecke (Tacho) und die Gesamt-Motor-Energie.
