@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.2 · November 2026
+- 🇬🇧 Smart System ride stats (in the app): the "Other" category is back – riding modes you used earlier that are no longer active are summed up and shown as "Other" (as in the Bosch report), with a short note explaining it. The PDF report already showed it.
+- 🇩🇪 Smart-System-Fahrstatistik (in der App): Die Kategorie „Andere" ist wieder da – früher genutzte, nicht mehr aktive Fahrmodi werden zusammengerechnet und als „Andere" angezeigt (wie im Bosch-Bericht), mit einem kurzen erklärenden Hinweis. Im PDF-Bericht war sie schon.
+
+---
+
 ## 1.11.1 · November 2026
 - 🇬🇧 Contribute to the list: new entries are now tidied automatically the same way – the year is moved to the end and capitalisation is normalised per word – so the tested-bikes list stays clean going forward.
 - 🇩🇪 Zur Liste beitragen: Neue Einträge werden jetzt automatisch genauso aufgeräumt – Baujahr ans Ende, Schreibweise pro Wort vereinheitlicht – damit die Getestete-Räder-Liste dauerhaft sauber bleibt.

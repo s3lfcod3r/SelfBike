@@ -269,12 +269,21 @@ function modeStatsHtml() {
   const head = `<p class="section-title" style="margin:18px 4px 6px;font-weight:700">${esc(t('ride.modesTitle'))}</p>`;
   if (modeStats == null) return head + `<p class="explain">${esc(t('msg.readingModes'))}</p>`;
   const list = modeStats.filter((m) => m.distance > 0 && m.name !== m.id); // nur benannte, aktive Modi – keine Code-Einträge
-  if (!list.length) return head + `<p class="explain">${esc(t('ride.noModes'))}</p>`;
-  const max = Math.max(...list.map((m) => m.distance));
-  return head + `<div class="group noico">${list.map((m) => `<div class="row static" style="flex-direction:column;align-items:stretch;gap:5px">
-    <span style="display:flex;justify-content:space-between"><span class="t">${esc(m.name)}</span><span class="kvv" style="color:var(--self-text);font-weight:600">${esc(km(m.distance, 1))}${m.energy ? ` · ${esc(fmtNum(m.energy))} Wh` : ''}${m.energy && m.distance >= 100 ? ` · ${esc(fmtNum(m.energy / (m.distance / 1000), 2))} Wh/km` : ''}</span></span>
-    <span style="height:6px;border-radius:6px;background:var(--self-bg-3,#1c2333);overflow:hidden"><span style="display:block;height:100%;width:${(m.distance / max * 100).toFixed(1)}%;background:var(--self-teal)"></span></span></div>`).join('')}</div>
-    <p class="explain">${esc(t('ride.modesFoot'))}</p>`;
+  // „Andere" = früher genutzte, jetzt nicht mehr aktive Modi, aus der Gesamt-Statistik abgeleitet (wie im Bosch-Bericht).
+  const rs = val('rideStats');
+  const actD = list.reduce((a, m) => a + m.distance, 0), actE = list.reduce((a, m) => a + (m.energy || 0), 0);
+  const otherD = rs ? Math.max(0, rs.distance - (rs.offDistance || 0) - actD) : 0;
+  const otherE = rs ? Math.max(0, rs.motorWh - actE) : 0;
+  const showOther = otherD >= 100; // ab ~0,1 km
+  if (!list.length && !showOther) return head + `<p class="explain">${esc(t('ride.noModes'))}</p>`;
+  const rows = list.map((m) => ({ name: m.name, distance: m.distance, energy: m.energy, other: false }));
+  if (showOther) rows.push({ name: t('ride.other'), distance: otherD, energy: otherE, other: true });
+  const max = Math.max(...rows.map((m) => m.distance));
+  const row = (m) => `<div class="row static" style="flex-direction:column;align-items:stretch;gap:5px">
+    <span style="display:flex;justify-content:space-between"><span class="t"${m.other ? ' style="color:var(--self-text-2)"' : ''}>${esc(m.name)}</span><span class="kvv" style="color:var(--self-text);font-weight:600">${esc(km(m.distance, 1))}${m.energy ? ` · ${esc(fmtNum(m.energy))} Wh` : ''}${m.energy && m.distance >= 100 ? ` · ${esc(fmtNum(m.energy / (m.distance / 1000), 2))} Wh/km` : ''}</span></span>
+    <span style="height:6px;border-radius:6px;background:var(--self-bg-3,#1c2333);overflow:hidden"><span style="display:block;height:100%;width:${(m.distance / max * 100).toFixed(1)}%;background:${m.other ? 'var(--self-text-3,#64748b)' : 'var(--self-teal)'}"></span></span></div>`;
+  return head + `<div class="group noico">${rows.map(row).join('')}</div>
+    <p class="explain">${esc(t('ride.modesFoot'))}</p>${showOther ? `<p class="explain">${esc(t('ride.otherNote'))}</p>` : ''}`;
 }
 
 // Fahrstatistik je Fahrmodus zurücksetzen (Beta, Smart System). Parameterloser Callable am Antrieb (4237).
