@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.0 · November 2026
+- 🇬🇧 Tested-bikes list: the bike names are tidier now – the year always comes at the end (not sometimes in front), odd capitalisation is fixed (e.g. "2024 reaction" → "Reaction 2024", "EDITOR HYBRID" → "Editor Hybrid"), and more multi-word brands (Tern, Tour de Suisse, HNF Nicolai, Urban Jungle …) group correctly.
+- 🇩🇪 Getestete-Räder-Liste: Die Rad-Namen sind aufgeräumt – das Baujahr steht jetzt immer hinten (nicht mal vorne), schiefe Groß-/Kleinschreibung ist korrigiert (z. B. „2024 reaction" → „Reaction 2024", „EDITOR HYBRID" → „Editor Hybrid"), und mehr mehrwortige Marken (Tern, Tour de Suisse, HNF Nicolai, Urban Jungle …) werden richtig gruppiert.
+
+---
+
 ## 1.10.99 · November 2026
 - 🇬🇧 Contribute to the list: the bike is now entered as brand + model separately. The brand comes from a suggestion list (pick or type), prefilled from the bike where possible. If your brand isn't listed yet, just type it — a note says it will be reviewed and added by the admin.
 - 🇩🇪 Zur Liste beitragen: Das Rad wird jetzt als Marke + Modell getrennt eingegeben. Die Marke kommt aus einer Vorschlagsliste (auswählen oder tippen), wo möglich aus dem Rad vorausgefüllt. Ist deine Marke noch nicht dabei, tipp sie einfach – ein Hinweis sagt, dass der Admin sie prüft und ergänzt.
