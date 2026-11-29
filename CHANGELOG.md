@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.7 · November 2026
+- 🇬🇧 BES2 demo (Gen 2–4): the demo read now ends with the same "done ✓ + Ko-fi support" card as a real readout and as the Smart system. On a real BES2 readout this card already appeared — only the demo had closed the window too early.
+- 🇩🇪 BES2-Demo (Gen 2–4): der Demo-Auslesevorgang endet jetzt mit derselben „fertig ✓ + Ko-fi-Unterstützen"-Karte wie ein echtes Auslesen und wie beim Smart System. Beim echten BES2-Auslesen kam die Karte schon immer — nur die Demo hatte das Fenster zu früh geschlossen.
+
+---
+
 ## 1.11.6 · November 2026
 - 🇬🇧 BES2 report (Gen 2–4): the second battery now gets its own full "Battery health" section — state of health, charge cycles, min/max temperature, lowest cell voltage, cell imbalance and capacity, the same detail as the main battery. The values are already read, so there is nothing extra to scan.
 - 🇩🇪 BES2-Bericht (Gen 2–4): der Zusatzakku bekommt jetzt einen eigenen vollen „Akku-Gesundheit"-Block — Zustand, Ladezyklen, Temperatur min/max, niedrigste Zellspannung, Zellabweichung und Kapazität, dieselbe Tiefe wie der Hauptakku. Die Werte werden schon gelesen, es braucht keine zusätzliche Abfrage.

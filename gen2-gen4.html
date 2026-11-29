@@ -599,7 +599,11 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       if(arc) arc.style.strokeDashoffset=(RC*(1-p/100)).toFixed(1);
       if(pct) pct.textContent=p+'%';
       if(s[0]) el('progStat').textContent=s[0]+' …';
-      if(++i>=steps.length){ clearInterval(tmr); setTimeout(()=>{ window.__model=DEMO(); buildHome(); m.classList.remove('open'); }, 420); }
+      if(++i>=steps.length){ clearInterval(tmr); setTimeout(()=>{ window.__model=DEMO(); buildHome();
+        // Wie beim echten Auslesen abschließen: „fertig ✓" + Ko-fi-Karte + „Fertig"-Knopf. Fenster bleibt offen,
+        // der Nutzer schließt es mit „Fertig" (progDone → progClose). Vorher wurde hier nur geschlossen → keine Ko-fi-Karte.
+        if(typeof window.__progFinish==='function'){ window.__progFinish('ok','Auslesen fertig ✓', true); if(typeof window.__progMsg==='function') window.__progMsg('Alle Werte stehen bereit. Protokoll kannst du unten speichern.'); }
+        else { m.classList.remove('open'); } }, 420); }
     }, 420);
   }
   el('showLegal').onclick=()=>openDisc(true);
