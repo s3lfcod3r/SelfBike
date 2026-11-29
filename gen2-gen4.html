@@ -535,6 +535,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   // Ersatz-Name für Dateien/Protokolle ohne eingetippten Rad-Namen: Motor-Typ + km-Stand.
   // NIE die Rad-Kennung (DID 0181) – die darf in keinem Dateinamen oder Export stehen.
   const autoBikeName=()=>{ const t=str('M','5b7c')||''; const o=num('M','0167'); return t?(t+(o!=null?' '+Math.round(o)+' km':'')):''; };
+  // Merker für den vom Nutzer getippten Rad-Namen (Marke & Modell) – pro Rad (Rahmennr./Seriennr.), damit er nur einmal getippt werden muss.
+  const bikeNameKey=()=>'selfbike-bikename-'+((str('M','0181')||str('M','0150')||'bes2').replace(/[^a-z0-9]+/gi,'').toLowerCase());
   // Ladezustand robust: manche (ältere Gen2-)Akkus liefern bei 0510 den Sentinel 255 (0xFF = nicht verfügbar) –
   // das zeigte SelfBike früher als „255 %". Nur 0..100 gilt; sonst nächste Quelle: Akku 0415, dann Display 0004.
   // Akku-Gesundheit in %: volle Kapazität (0250) ÷ Nennkapazität (0227). 0250 ist die Vollkapazität, nicht die aktuelle Ladung.
@@ -993,14 +995,15 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         +'#reportOverlay .rtop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--self-bg-1);color:var(--self-text);border-bottom:1px solid #000}'
         +'#reportOverlay .rtop button{background:var(--self-teal);color:#042;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}'
         +'#reportOverlay .rtop button#rClose,#reportOverlay .rtop button#rTheme{background:transparent;color:var(--self-text);border:1px solid var(--self-line-strong)}'
+        +'#reportOverlay .rtop input#bikeName{flex:1;min-width:80px;max-width:420px;background:var(--self-bg-2,#fff);color:var(--self-text);border:1px solid var(--self-line-strong);border-radius:8px;padding:8px 10px;font:inherit}'
         +'#reportOverlay iframe{flex:1;width:100%;border:0;background:#fff}';
       document.head.appendChild(st);
       ov=document.createElement('div'); ov.id='reportOverlay';
-      ov.innerHTML='<div class="rtop"><button id="rClose" data-tip="tip.rClose">Schließen</button><button id="rTheme" data-tip="tip.rTheme"></button><button id="rPrint" data-tip="tip.rPrint">Als PDF speichern</button></div><iframe id="rFrame" title="Bericht"></iframe>';
+      ov.innerHTML='<div class="rtop"><button id="rClose" data-tip="tip.rClose">Schließen</button><input id="bikeName" maxlength="80" autocomplete="off"><button id="rTheme" data-tip="tip.rTheme"></button><button id="rPrint" data-tip="tip.rPrint">Als PDF speichern</button></div><iframe id="rFrame" title="Bericht"></iframe>';
       document.body.appendChild(ov);
       el('rClose').onclick=()=>ov.classList.remove('open');
       el('rTheme').onclick=()=>{ reportTheme=reportTheme==='dark'?'light':'dark'; renderReport(); };
-      const bn=el('bikeName'); if(bn && !bn._rptWired){ bn._rptWired=1; bn.addEventListener('input', ()=>{ if(ov.classList.contains('open')) renderReport(); }); } // Name nachtippen → Bericht aktualisiert Marke/Modell
+      const bn=el('bikeName'); if(bn && !bn._rptWired){ bn._rptWired=1; bn.placeholder=(window.SBReport?SBReport.t('brandModel',null,curLang):'')||'Marke / Modell'; bn.addEventListener('input', ()=>{ try{ localStorage.setItem(bikeNameKey(), bn.value); }catch(e){} if(ov.classList.contains('open')) renderReport(); }); } // Name tippen → Bericht aktualisiert Marke/Modell, Merker pro Rad
       el('rPrint').onclick=()=>{ const f=el('rFrame'); const prev=document.title;
         const nm=((el('bikeName')&&el('bikeName').value.trim())||str('M','5b7c')||'').trim();
         document.title=('SelfBike '+(nm?nm+' ':'')+new Date().toISOString().slice(0,10)).trim();
@@ -1008,6 +1011,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         setTimeout(()=>{ document.title=prev; },1500); };
     }
     ov._dtc=dtc; ov._svc=serviceKm; ov._lightW=lightW;
+    { const bn=el('bikeName'); if(bn){ if(!bn.placeholder) bn.placeholder=(window.SBReport?SBReport.t('brandModel',null,curLang):'')||'Marke / Modell'; if(!bn.value){ try{ const s=localStorage.getItem(bikeNameKey()); if(s) bn.value=s; }catch(e){} } } }
     try{ if(!(M()&&M().__demo)){ const bike=(el('bikeName')?el('bikeName').value.trim():'')||autoBikeName()||''; if(typeof window.__buildReport==='function') archiveProto('bes2',bike,window.__buildReport(dtc)); } }catch(e){}
     renderReport();
     ov.classList.add('open');
@@ -1027,7 +1031,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function buildPdfHtml(dtc,serviceKm,theme,lightW){
     const R=window.SBReport; const L=curLang; const T=(k,v)=>R.t(k,v,L); const nf=(v,d)=>{ R.setLang(L); return R.nf(v,d); };
     dtc=dtc||{};
-    const typed=((el('bikeName')?el('bikeName').value.trim():'')||(typeof autoBikeName==='function'?autoBikeName():'')||'');
+    // Marke/Modell steht NICHT im Motor (5b7c = Motortyp wie BDU450CX, kein Rad-Name). Nur der vom Nutzer
+    // getippte Name zählt; sonst „—". Kein Rückfall auf autoBikeName(), das sonst den Motortyp als Marke ausgäbe.
+    const typed=(el('bikeName')?el('bikeName').value.trim():'')||'';
     const km=num('M','0167');
     const motorCode=str('M','5b7c')||null, akkuCode=str('A','5b7c')||null, dispCode=str('D','5b7c')||null;
     const hasA2=!!(M()['A2']);
@@ -1569,7 +1575,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function PP(...a){ return {dec:{parts:a.map(([name,num,val])=>({name,num,val:val!=null?val:String(num)}))}}; }
   function DEMO(){ return { __demo:true,
     M:{dids:{'0510':null,'0167':P(2140),'0181':S('WCU21A0471'),'0180':S('CBX-2021-0815'),'014a':S('••••••••'),'0143':P(27.5),'0210':P(25),'0272':P(0),'0274':P(0),'5b7c':S('BDU450CX'),
-      '0226':P(60000),'0243':P(11880),'0227':P(40000),'0244':P(11520),'0228':P(15000),'0245':P(6480),'0247':P(8000),'0246':P(4896),'022a':P(20000),'0251':P(0),'0280':P(5.5),
+      '0243':P(162360),'0244':P(195840),'0245':P(77760),'0246':P(73440),'0251':P(0),'0280':P(5.5),
       '0271':PP(['AccelerationTuningDetected',0],['GpsTuningDetected',0],['EnergyTuningDetected',0]),
       '0172':P(2290),'0170':P(2290),'014e':P(250),'0125':P(1),'016b':P(84),'016c':P(196),'0165':P(118),'0179':P(0),'0270':P(0),
       '0103':V(1,1,5),'0104':V(0,0,6),'0150':S('4CX7Z00042'),'014c':DT(21,3,12),'0182':DT(21,4,20),'0113':S('Licht möglich'),'0223':P(14),'0221':V(1,2,0),'0217':S('4711347'),'0211':PP(['AutoSwitching',1,'An'],['DriverSwitchingAllowed',1,'Ja']),'0225':P(0),
