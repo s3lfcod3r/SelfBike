@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.89 · November 2026
+- 🇬🇧 Outdated BES3 fault codes that Bosch marks as „no longer used / can be ignored" (e.g. 120112) are no longer shown – they also appear on current software and can't be cleared on the bike, so they only caused confusion.
+- 🇩🇪 Veraltete BES3-Fehlercodes, die Bosch als „nicht mehr verwendet / kann ignoriert werden" führt (z. B. 120112), werden nicht mehr angezeigt – sie tauchen auch mit aktueller Software auf und sind am Rad nicht löschbar, sorgten also nur für Verwirrung.
+
+---
+
 ## 1.10.88 · November 2026
 - 🇬🇧 Ride-mode usage in the PDF report now covers all available riding modes, not only the active ones – modes you used earlier (e.g. Tour+, Sport) now appear with their distance instead of going missing.
 - 🇩🇪 Die Fahrmodus-Nutzung im PDF-Bericht deckt jetzt alle verfügbaren Fahrmodi ab, nicht nur die aktiven – früher genutzte Modi (z. B. Tour+, Sport) erscheinen so mit ihrer Strecke, statt zu fehlen.
