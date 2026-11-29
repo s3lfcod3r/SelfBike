@@ -242,20 +242,20 @@ function ensureModeStats() {
   if (!modeStatsP) {
     modeStatsP = ensureLazy(['activeModes', 'modeNames', 'assistModesUpper', 'assistModesLower'])
       .then(() => {
-        // Alle installierten Fahrmodi (verfügbar = Obermenge der aktiven), damit auch
-        // nicht-aktive Modi mit Fahrstatistik (z. B. Tour+/Sport) in der Nutzung auftauchen.
-        const avail = [...(val('assistModesUpper') ?? []), ...(val('assistModesLower') ?? [])];
-        const seen = new Set(); const ids = []; const names = [];
-        for (const m of avail) {
-          if (!m || !m.id || seen.has(m.id)) continue;
-          seen.add(m.id); ids.push(m.id); names.push(m.name || m.id);
-        }
-        // Aktive Modi ergänzen, die (ausnahmsweise) nicht in der Verfügbar-Liste stehen
         const active = val('activeModes') ?? [];
         const aNames = val('modeNames') ?? [];
-        const an = (aNames.length === active.length + 1) ? aNames.slice(1) : aNames; // evtl. führendes OFF
-        active.forEach((id, i) => { if (id && !seen.has(id)) { seen.add(id); ids.push(id); names.push(an[i] || id); } });
-        // Ältere Firmware ohne Verfügbar-Liste: auf aktive Modi zurückfallen
+        // modeNames (6157, Lang-Namen) ist an die aktiven Kennungen ausgerichtet, evtl. mit führendem „OFF".
+        const an = (aNames.length === active.length + 1 && /^off$/i.test(String(aNames[0] ?? '').trim())) ? aNames.slice(1) : aNames;
+        const nameOf = new Map();
+        active.forEach((id, i) => { if (id && an[i]) nameOf.set(id, an[i]); });
+        // Verfügbare Modi (Obermenge der aktiven) ergänzen, damit auch nicht-aktive Modi mit Fahrstatistik auftauchen.
+        const avail = [...(val('assistModesUpper') ?? []), ...(val('assistModesLower') ?? [])];
+        const availName = new Map(avail.filter((m) => m && m.id).map((m) => [m.id, m.name]));
+        const ids = []; const names = []; const seen = new Set();
+        // Name IMMER bevorzugt aus modeNames (echter Name), dann Verfügbar-Name, zuletzt die Kennung.
+        const add = (id) => { if (id && !seen.has(id)) { seen.add(id); ids.push(id); names.push(nameOf.get(id) || availName.get(id) || id); } };
+        active.forEach(add);               // aktive Modi zuerst (mit echten Namen)
+        avail.forEach((m) => add(m && m.id)); // dann weitere verfügbare Modi
         return ids.length ? readModeStats(reader, ids, names) : readModeStats(reader, active, aNames);
       })
       .then((m) => { modeStats = m; })

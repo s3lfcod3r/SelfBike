@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.90 · November 2026
+- 🇬🇧 Fixed: riding modes showed as internal codes instead of their names in the PDF report (regression from 1.10.88). Names come from the bike's mode-name list again, and the settings table no longer lists unnamed, unused modes.
+- 🇩🇪 Behoben: Fahrmodi wurden im PDF-Bericht als interne Kennungen statt mit ihren Namen angezeigt (Regression aus 1.10.88). Die Namen kommen wieder aus der Modus-Namensliste des Rads, und die Einstellungstabelle listet keine namenlosen, ungenutzten Modi mehr.
+
+---
+
 ## 1.10.89 · November 2026
 - 🇬🇧 Outdated BES3 fault codes that Bosch marks as „no longer used / can be ignored" (e.g. 120112) are no longer shown – they also appear on current software and can't be cleared on the bike, so they only caused confusion.
 - 🇩🇪 Veraltete BES3-Fehlercodes, die Bosch als „nicht mehr verwendet / kann ignoriert werden" führt (z. B. 120112), werden nicht mehr angezeigt – sie tauchen auch mit aktueller Software auf und sind am Rad nicht löschbar, sorgten also nur für Verwirrung.
