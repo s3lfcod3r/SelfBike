@@ -240,8 +240,24 @@ let modeStatsP = null;
 function ensureModeStats() {
   if (modeStats || !reader) return Promise.resolve();
   if (!modeStatsP) {
-    modeStatsP = ensureLazy(['activeModes', 'modeNames'])
-      .then(() => readModeStats(reader, val('activeModes') ?? [], val('modeNames') ?? []))
+    modeStatsP = ensureLazy(['activeModes', 'modeNames', 'assistModesUpper', 'assistModesLower'])
+      .then(() => {
+        // Alle installierten Fahrmodi (verfügbar = Obermenge der aktiven), damit auch
+        // nicht-aktive Modi mit Fahrstatistik (z. B. Tour+/Sport) in der Nutzung auftauchen.
+        const avail = [...(val('assistModesUpper') ?? []), ...(val('assistModesLower') ?? [])];
+        const seen = new Set(); const ids = []; const names = [];
+        for (const m of avail) {
+          if (!m || !m.id || seen.has(m.id)) continue;
+          seen.add(m.id); ids.push(m.id); names.push(m.name || m.id);
+        }
+        // Aktive Modi ergänzen, die (ausnahmsweise) nicht in der Verfügbar-Liste stehen
+        const active = val('activeModes') ?? [];
+        const aNames = val('modeNames') ?? [];
+        const an = (aNames.length === active.length + 1) ? aNames.slice(1) : aNames; // evtl. führendes OFF
+        active.forEach((id, i) => { if (id && !seen.has(id)) { seen.add(id); ids.push(id); names.push(an[i] || id); } });
+        // Ältere Firmware ohne Verfügbar-Liste: auf aktive Modi zurückfallen
+        return ids.length ? readModeStats(reader, ids, names) : readModeStats(reader, active, aNames);
+      })
       .then((m) => { modeStats = m; })
       .catch((e) => { log(`modeStats: ${e.message}`); modeStats = []; })
       .finally(() => { modeStatsP = null; });
