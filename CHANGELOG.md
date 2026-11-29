@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.97 · November 2026
+- 🇬🇧 Smart System fault list: the obsolete "old codes" that Bosch marks as no longer used (e.g. 120112, 542001) are actually hidden again. A mismatch (the codes are shown in hex but were compared as decimal) had let them slip through the filter despite being on the hide list. They can't be cleared on the bike and only caused confusion.
+- 🇩🇪 Smart-System-Fehlerliste: Die veralteten „alten Codes", die Bosch als nicht mehr verwendet führt (z. B. 120112, 542001), werden jetzt wieder wirklich ausgeblendet. Ein Vergleichsfehler (die Codes werden als Hex angezeigt, wurden aber dezimal verglichen) hatte sie trotz Sperrliste durchrutschen lassen. Sie sind am Rad nicht löschbar und sorgten nur für Verwirrung.
+
+---
+
 ## 1.10.96 · November 2026
 - 🇬🇧 Compatibility list: known brand spellings are unified on contribution now (e.g. "R&M"/"Riese Müller" → "Riese & Müller", "Ktm" → "KTM", "Isy" → "i:SY"), so new entries stay consistent.
 - 🇩🇪 Kompatibilitätsliste: Bekannte Marken-Schreibweisen werden beim Beitragen jetzt vereinheitlicht (z. B. „R&M"/„Riese Müller" → „Riese & Müller", „Ktm" → „KTM", „Isy" → „i:SY"), damit neue Einträge einheitlich bleiben.
