@@ -43,6 +43,7 @@ const logChange = (createdAt, title, steps, outcome) => sessionChanges.push({
   createdAt, title, steps: steps.map(({ key, before, after, label }) => ({ key, before, after, label })), outcome,
 });
 let hbTimer = null;
+let hbRunning = false;
 let hbFailures = 0;
 const logLines = [];
 
@@ -1762,6 +1763,8 @@ function openSupport() {
 // ---------- Verbinden und Auslesen ----------
 
 async function refresh() {
+  // Nach einem Verbindungsabbruch ist reader = null – dann NICHT abstürzen, sondern sauber zum Neu-Verbinden führen.
+  if (!reader) { toast(t('msg.hbLost'), 'warn'); $('connect').disabled = !usbUsable(); renderAll(); return; }
   busy = true;
   renderHead();
   // Verbinden / Neu auslesen: runder 0–100%-Fortschritt im selben Popup wie beim Speichern, am Ende automatisch weiter.
@@ -1868,12 +1871,16 @@ $('demoStart').onclick = async () => {
 function startHeartbeat() {
   clearInterval(hbTimer);
   hbFailures = 0;
+  hbRunning = false;
   hbTimer = setInterval(async () => {
-    if (busy || !reader || performance.now() - reader.lastActivity < 1100) return;
+    // Nur EIN Lebenszeichen gleichzeitig (kein Stau, falls das Rad langsam/stumm ist) und nicht während anderer Aktivität.
+    if (hbRunning || busy || !reader || performance.now() - reader.lastActivity < 1100) return;
+    hbRunning = true;
     try { await heartbeat(reader); hbFailures = 0; } catch (e) {
       log(`Lebenszeichen fehlgeschlagen (${++hbFailures}): ${e.message}`);
-      if (hbFailures >= 3 && !busy) { await disconnect(); toast(t('msg.hbLost'), 'warn'); }
-    }
+      // Bei anhaltenden Fehlern Timer SOFORT stoppen, damit keine Lebenszeichen auf die wegbrechende USB-Schnittstelle prasseln.
+      if (hbFailures >= 3 && !busy) { clearInterval(hbTimer); hbTimer = null; await disconnect(); toast(t('msg.hbLost'), 'warn'); }
+    } finally { hbRunning = false; }
   }, 1500);
 }
 
