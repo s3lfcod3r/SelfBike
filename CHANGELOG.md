@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.95 · November 2026
+- 🇬🇧 Compatibility list: contributed bike names are tidied up automatically now — article/order numbers are stripped from the model field (brand + year kept) and all-lowercase names are capitalised. Real model names (e.g. R960i, ONE77, 920) are preserved. Keeps the public list clean.
+- 🇩🇪 Kompatibilitätsliste: Beigetragene Rad-Namen werden jetzt automatisch aufgeräumt — Artikel-/Bestellnummern werden aus dem Modellfeld entfernt (Marke + Jahr bleiben), komplett klein getippte Namen groß geschrieben. Echte Modellkürzel (z. B. R960i, ONE77, 920) bleiben erhalten. Hält die öffentliche Liste sauber.
+
+---
+
 ## 1.10.94 · November 2026
 - 🇬🇧 Riding modes (Smart System): only the currently active modes are now shown by name (in the app and the PDF report). Old/unconfigured mode slots that the bike only keeps statistics for – but gives no name for – are no longer listed as a cryptic code; in the PDF their distance is counted under "Other", so the totals still add up.
 - 🇩🇪 Fahrmodi (Smart System): Es werden nur noch die aktuell aktiven Modi mit Namen angezeigt (in der App und im PDF-Bericht). Alte/nicht konfigurierte Modus-Slots, für die das Rad nur noch eine Statistik, aber keinen Namen hat, erscheinen nicht mehr als kryptischer Code; im PDF zählt ihre Strecke unter „Andere", damit die Summen weiter stimmen.
