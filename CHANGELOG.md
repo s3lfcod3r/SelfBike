@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.91 · November 2026
+- 🇬🇧 More robust connection: only one keepalive runs at a time and it times out faster (no pile-up if the bike is slow or unresponsive), the keepalive timer stops immediately when the connection drops, and „Read again" after a lost connection no longer crashes – it cleanly leads back to reconnecting.
+- 🇩🇪 Robustere Verbindung: Es läuft nur noch ein Lebenszeichen gleichzeitig und mit kürzerem Timeout (kein Stau bei langsamem/stummem Rad), der Keepalive-Timer stoppt sofort beim Abbruch, und „Neu auslesen" nach Verbindungsverlust stürzt nicht mehr ab – es führt sauber zum Neu-Verbinden.
+
+---
+
 ## 1.10.90 · November 2026
 - 🇬🇧 Fixed: riding modes showed as internal codes instead of their names in the PDF report (regression from 1.10.88). Names come from the bike's mode-name list again, and the settings table no longer lists unnamed, unused modes.
 - 🇩🇪 Behoben: Fahrmodi wurden im PDF-Bericht als interne Kennungen statt mit ihren Namen angezeigt (Regression aus 1.10.88). Die Namen kommen wieder aus der Modus-Namensliste des Rads, und die Einstellungstabelle listet keine namenlosen, ungenutzten Modi mehr.
