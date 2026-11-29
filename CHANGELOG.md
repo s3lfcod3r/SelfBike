@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.94 · November 2026
+- 🇬🇧 Riding modes (Smart System): only the currently active modes are now shown by name (in the app and the PDF report). Old/unconfigured mode slots that the bike only keeps statistics for – but gives no name for – are no longer listed as a cryptic code; in the PDF their distance is counted under "Other", so the totals still add up.
+- 🇩🇪 Fahrmodi (Smart System): Es werden nur noch die aktuell aktiven Modi mit Namen angezeigt (in der App und im PDF-Bericht). Alte/nicht konfigurierte Modus-Slots, für die das Rad nur noch eine Statistik, aber keinen Namen hat, erscheinen nicht mehr als kryptischer Code; im PDF zählt ihre Strecke unter „Andere", damit die Summen weiter stimmen.
+
+---
+
 ## 1.10.93 · November 2026
 - 🇬🇧 Saving changes now works on the phone again: the backup before a change no longer uses the desktop-only "Save as" dialog (which Android rejects instantly with "aborted", so nothing could be changed). On Android the backup is now saved straight to Downloads/SelfBike, like the support package and the PDF report.
 - 🇩🇪 Ändern am Handy geht wieder: Das Backup vor einer Änderung nutzt nicht mehr den reinen Desktop-Dialog „Speichern unter" (den Android sofort mit „abgebrochen" ablehnt, sodass gar nichts geändert werden konnte). Auf Android wird das Backup jetzt direkt nach Downloads/SelfBike gespeichert – wie Support-Paket und PDF-Bericht.

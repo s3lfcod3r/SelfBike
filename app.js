@@ -249,14 +249,14 @@ function ensureModeStats() {
         const an = (aNames.length === active.length + 1 && /^off$/i.test(String(aNames[0] ?? '').trim())) ? aNames.slice(1) : aNames;
         const nameOf = new Map();
         active.forEach((id, i) => { if (id && an[i]) nameOf.set(id, an[i]); });
-        // Verfügbare Modi (Obermenge der aktiven) ergänzen, damit auch nicht-aktive Modi mit Fahrstatistik auftauchen.
+        // Verfügbar-Liste NUR zum Nachschlagen von Namen nutzen – nicht als eigene Zeilen.
+        // Angezeigt werden ausschließlich die aktuell aktiven Modi (6222); namenlose/alte Slots bleiben raus.
         const avail = [...(val('assistModesUpper') ?? []), ...(val('assistModesLower') ?? [])];
         const availName = new Map(avail.filter((m) => m && m.id).map((m) => [m.id, m.name]));
         const ids = []; const names = []; const seen = new Set();
-        // Name IMMER bevorzugt aus modeNames (echter Name), dann Verfügbar-Name, zuletzt die Kennung.
+        // Name bevorzugt aus modeNames (echter Name), dann Verfügbar-Name, zuletzt die Kennung.
         const add = (id) => { if (id && !seen.has(id)) { seen.add(id); ids.push(id); names.push(nameOf.get(id) || availName.get(id) || id); } };
-        active.forEach(add);               // aktive Modi zuerst (mit echten Namen)
-        avail.forEach((m) => add(m && m.id)); // dann weitere verfügbare Modi
+        active.forEach(add);               // nur die aktuell aktiven Modi
         return ids.length ? readModeStats(reader, ids, names) : readModeStats(reader, active, aNames);
       })
       .then((m) => { modeStats = m; })
@@ -268,7 +268,7 @@ function ensureModeStats() {
 function modeStatsHtml() {
   const head = `<p class="section-title" style="margin:18px 4px 6px;font-weight:700">${esc(t('ride.modesTitle'))}</p>`;
   if (modeStats == null) return head + `<p class="explain">${esc(t('msg.readingModes'))}</p>`;
-  const list = modeStats.filter((m) => m.distance > 0);
+  const list = modeStats.filter((m) => m.distance > 0 && m.name !== m.id); // nur benannte, aktive Modi – keine Code-Einträge
   if (!list.length) return head + `<p class="explain">${esc(t('ride.noModes'))}</p>`;
   const max = Math.max(...list.map((m) => m.distance));
   return head + `<div class="group noico">${list.map((m) => `<div class="row static" style="flex-direction:column;align-items:stretch;gap:5px">
