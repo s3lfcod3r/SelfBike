@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.96 · November 2026
+- 🇬🇧 Compatibility list: known brand spellings are unified on contribution now (e.g. "R&M"/"Riese Müller" → "Riese & Müller", "Ktm" → "KTM", "Isy" → "i:SY"), so new entries stay consistent.
+- 🇩🇪 Kompatibilitätsliste: Bekannte Marken-Schreibweisen werden beim Beitragen jetzt vereinheitlicht (z. B. „R&M"/„Riese Müller" → „Riese & Müller", „Ktm" → „KTM", „Isy" → „i:SY"), damit neue Einträge einheitlich bleiben.
+
+---
+
 ## 1.10.95 · November 2026
 - 🇬🇧 Compatibility list: contributed bike names are tidied up automatically now — article/order numbers are stripped from the model field (brand + year kept) and all-lowercase names are capitalised. Real model names (e.g. R960i, ONE77, 920) are preserved. Keeps the public list clean.
 - 🇩🇪 Kompatibilitätsliste: Beigetragene Rad-Namen werden jetzt automatisch aufgeräumt — Artikel-/Bestellnummern werden aus dem Modellfeld entfernt (Marke + Jahr bleiben), komplett klein getippte Namen groß geschrieben. Echte Modellkürzel (z. B. R960i, ONE77, 920) bleiben erhalten. Hält die öffentliche Liste sauber.
