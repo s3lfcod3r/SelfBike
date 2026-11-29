@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.4 · November 2026
+- 🇬🇧 BES2 PDF report (Gen 2–4): you can now type the bike's brand & model right in the report bar – it's saved per bike and appears in the report and the PDF file name. Until you enter it, "Brand/model" stays empty ("—") instead of wrongly showing the motor type (e.g. BDU450CX) as the bike name. Energy per riding mode now adds up exactly to the total distance.
+- 🇩🇪 BES2-PDF-Bericht (Gen 2–4): Marke & Modell des Rads lassen sich jetzt direkt in der Bericht-Leiste eintippen – pro Rad gespeichert, im Bericht und im PDF-Dateinamen. Bis du es einträgst, bleibt „Marke/Modell" leer („—"), statt fälschlich den Motortyp (z. B. BDU450CX) als Radnamen zu zeigen. Die Energie je Fahrmodus summiert sich jetzt exakt zur Gesamtstrecke.
+
+---
+
 ## 1.11.3 · November 2026
 - 🇬🇧 BES2 PDF report (Gen 2–4) – several fixes: (1) the light power (W) shows reliably again; (2) energy per riding mode and Wh/km are now included – the unit was verified from Bosch's own ODX (energy is stored in 100-joule units, so Wh = raw × 100 ÷ 3600); (3) the empty "Battery health" section is hidden on older batteries that report no health data, and the display's unreliable charge reading is no longer shown as a wrong percentage; (4) brand/model now updates live when you type the bike name.
 - 🇩🇪 BES2-PDF-Bericht (Gen 2–4) – mehrere Korrekturen: (1) die Lichtleistung (W) wird wieder zuverlässig angezeigt; (2) Energie je Fahrmodus und Wh/km sind jetzt enthalten – die Einheit ist aus Boschs eigener ODX belegt (Energie in 100-Joule-Einheiten, also Wh = Rohwert × 100 ÷ 3600); (3) der leere „Akku-Gesundheit"-Block wird bei älteren Akkus ohne Gesundheitsdaten ausgeblendet, und der unzuverlässige Display-Ladewert wird nicht mehr als falscher Prozentwert gezeigt; (4) Marke/Modell aktualisiert sich jetzt live beim Eintippen des Radnamens.
