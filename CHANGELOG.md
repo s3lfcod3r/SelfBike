@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.92 · November 2026
+- 🇬🇧 USB connection hardened (especially on Android): all device operations now run strictly one after another (no overlapping transfers that Android rejects), no transfers are attempted after the connection closes, and a briefly lost USB interface is re-claimed once automatically before giving up – fewer crashes and error floods on flaky connections.
+- 🇩🇪 USB-Verbindung gehärtet (vor allem auf Android): Alle Geräte-Operationen laufen jetzt strikt nacheinander (keine überlappenden Transfers, die Android ablehnt), nach dem Schließen werden keine Transfers mehr versucht, und eine kurz verlorene USB-Schnittstelle wird einmal automatisch neu beansprucht, bevor aufgegeben wird – weniger Abstürze und Fehlerfluten bei wackeligen Verbindungen.
+
+---
+
 ## 1.10.91 · November 2026
 - 🇬🇧 More robust connection: only one keepalive runs at a time and it times out faster (no pile-up if the bike is slow or unresponsive), the keepalive timer stops immediately when the connection drops, and „Read again" after a lost connection no longer crashes – it cleanly leads back to reconnecting.
 - 🇩🇪 Robustere Verbindung: Es läuft nur noch ein Lebenszeichen gleichzeitig und mit kürzerem Timeout (kein Stau bei langsamem/stummem Rad), der Keepalive-Timer stoppt sofort beim Abbruch, und „Neu auslesen" nach Verbindungsverlust stürzt nicht mehr ab – es führt sauber zum Neu-Verbinden.
