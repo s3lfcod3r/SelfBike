@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.87 · November 2026
+- 🇬🇧 PDF service report: the riding-mode settings column is now labelled „Extended Boost" (Bosch's official term) instead of „Boost".
+- 🇩🇪 PDF-Servicebericht: Die Fahrmodus-Spalte heißt jetzt „Extended Boost" (offizielle Bosch-Bezeichnung) statt „Boost".
+
+---
+
 ## 1.10.86 · November 2026
 - 🇬🇧 Fixed the BES2/BES3 system icons on the start page not showing in the installed app – they were missing from the offline cache (service worker precache).
 - 🇩🇪 BES2/BES3-System-Icons auf der Startseite, die in der installierten App nicht angezeigt wurden, behoben – sie fehlten im Offline-Cache (Service-Worker-Precache).
