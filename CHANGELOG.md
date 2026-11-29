@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.8 · November 2026
+- 🇬🇧 Smart report (Gen 5): the second battery now gets its own full "Battery health" section — state of health, charge cycles, temperature min/max and capacity, the same as on BES2. Previously it was shown as a single line only.
+- 🇩🇪 Smart-Bericht (Gen 5): der Zusatzakku bekommt jetzt einen eigenen vollen „Akku-Gesundheit"-Block — Zustand, Ladezyklen, Temperatur min/max und Kapazität, genau wie bei BES2. Vorher stand er nur als einzelne Zeile da.
+
+---
+
 ## 1.11.7 · November 2026
 - 🇬🇧 BES2 demo (Gen 2–4): the demo read now ends with the same "done ✓ + Ko-fi support" card as a real readout and as the Smart system. On a real BES2 readout this card already appeared — only the demo had closed the window too early.
 - 🇩🇪 BES2-Demo (Gen 2–4): der Demo-Auslesevorgang endet jetzt mit derselben „fertig ✓ + Ko-fi-Unterstützen"-Karte wie ein echtes Auslesen und wie beim Smart System. Beim echten BES2-Auslesen kam die Karte schon immer — nur die Demo hatte das Fenster zu früh geschlossen.
