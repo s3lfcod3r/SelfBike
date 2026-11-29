@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.10.99 · November 2026
+- 🇬🇧 Contribute to the list: the bike is now entered as brand + model separately. The brand comes from a suggestion list (pick or type), prefilled from the bike where possible. If your brand isn't listed yet, just type it — a note says it will be reviewed and added by the admin.
+- 🇩🇪 Zur Liste beitragen: Das Rad wird jetzt als Marke + Modell getrennt eingegeben. Die Marke kommt aus einer Vorschlagsliste (auswählen oder tippen), wo möglich aus dem Rad vorausgefüllt. Ist deine Marke noch nicht dabei, tipp sie einfach – ein Hinweis sagt, dass der Admin sie prüft und ergänzt.
+
+---
+
 ## 1.10.98 · November 2026
 - 🇬🇧 Smart System fault list: the obsolete-code block list now also covers codes whose number contains hex letters (e.g. 1B0000) — before, only all-digit codes were hidden (264). All 340 obsolete "old codes" from Bosch's catalog are now reliably hidden.
 - 🇩🇪 Smart-System-Fehlerliste: Die Sperrliste für veraltete Codes erfasst jetzt auch Codes mit Buchstaben in der Nummer (z. B. 1B0000) — vorher nur reine Ziffern-Codes (264). Alle 340 veralteten „alten Codes" aus dem Bosch-Katalog werden jetzt zuverlässig ausgeblendet.
