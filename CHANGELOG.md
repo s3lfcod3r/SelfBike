@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.3 · November 2026
+- 🇬🇧 BES2 PDF report (Gen 2–4) – several fixes: (1) the light power (W) shows reliably again; (2) energy per riding mode and Wh/km are now included – the unit was verified from Bosch's own ODX (energy is stored in 100-joule units, so Wh = raw × 100 ÷ 3600); (3) the empty "Battery health" section is hidden on older batteries that report no health data, and the display's unreliable charge reading is no longer shown as a wrong percentage; (4) brand/model now updates live when you type the bike name.
+- 🇩🇪 BES2-PDF-Bericht (Gen 2–4) – mehrere Korrekturen: (1) die Lichtleistung (W) wird wieder zuverlässig angezeigt; (2) Energie je Fahrmodus und Wh/km sind jetzt enthalten – die Einheit ist aus Boschs eigener ODX belegt (Energie in 100-Joule-Einheiten, also Wh = Rohwert × 100 ÷ 3600); (3) der leere „Akku-Gesundheit"-Block wird bei älteren Akkus ohne Gesundheitsdaten ausgeblendet, und der unzuverlässige Display-Ladewert wird nicht mehr als falscher Prozentwert gezeigt; (4) Marke/Modell aktualisiert sich jetzt live beim Eintippen des Radnamens.
+
+---
+
 ## 1.11.2 · November 2026
 - 🇬🇧 Smart System ride stats (in the app): the "Other" category is back – riding modes you used earlier that are no longer active are summed up and shown as "Other" (as in the Bosch report), with a short note explaining it. The PDF report already showed it.
 - 🇩🇪 Smart-System-Fahrstatistik (in der App): Die Kategorie „Andere" ist wieder da – früher genutzte, nicht mehr aktive Fahrmodi werden zusammengerechnet und als „Andere" angezeigt (wie im Bosch-Bericht), mit einem kurzen erklärenden Hinweis. Im PDF-Bericht war sie schon.

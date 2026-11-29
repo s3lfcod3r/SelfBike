@@ -539,7 +539,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   // das zeigte SelfBike früher als „255 %". Nur 0..100 gilt; sonst nächste Quelle: Akku 0415, dann Display 0004.
   // Akku-Gesundheit in %: volle Kapazität (0250) ÷ Nennkapazität (0227). 0250 ist die Vollkapazität, nicht die aktuelle Ladung.
   function batSoh(tk){ const r=num(tk||'A','0250'), n=num(tk||'A','0227'); if(!(r>0&&n>0)) return null; const p=r/n*100; return p>120?null:Math.min(100,p); }
-  function batSoc(){ for(const [tk,did] of [['A','0510'],['A','0415'],['D','0004']]){ const v=num(tk,did); if(v!=null&&v>=0&&v<=100) return v; } return null; }
+  // Ladung NUR aus dem Akku (0510 echter SoC, 0415 Spannung-basiert). Der Display-Wert 0004 ist bei älteren
+  // Akkus (z. B. BBP281) unzuverlässig (meldet teils 99 %, obwohl der Akku z. B. 37 % hat) → NICHT verwenden.
+  function batSoc(){ for(const [tk,did] of [['A','0510'],['A','0415']]){ const v=num(tk,did); if(v!=null&&v>=0&&v<=100) return v; } return null; }
   const nf=(v,d=1)=>v==null?'—':v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
   const ni=v=>v==null?'—':Math.round(v).toLocaleString('de-DE');
   // Smart-Icon-Set (gleiche SVG-Glyphen wie das Smart-System) für einheitliche blaue Buttons
@@ -998,6 +1000,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       document.body.appendChild(ov);
       el('rClose').onclick=()=>ov.classList.remove('open');
       el('rTheme').onclick=()=>{ reportTheme=reportTheme==='dark'?'light':'dark'; renderReport(); };
+      const bn=el('bikeName'); if(bn && !bn._rptWired){ bn._rptWired=1; bn.addEventListener('input', ()=>{ if(ov.classList.contains('open')) renderReport(); }); } // Name nachtippen → Bericht aktualisiert Marke/Modell
       el('rPrint').onclick=()=>{ const f=el('rFrame'); const prev=document.title;
         const nm=((el('bikeName')&&el('bikeName').value.trim())||str('M','5b7c')||'').trim();
         document.title=('SelfBike '+(nm?nm+' ':'')+new Date().toISOString().slice(0,10)).trim();
@@ -1024,7 +1027,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function buildPdfHtml(dtc,serviceKm,theme,lightW){
     const R=window.SBReport; const L=curLang; const T=(k,v)=>R.t(k,v,L); const nf=(v,d)=>{ R.setLang(L); return R.nf(v,d); };
     dtc=dtc||{};
-    const typed=(el('bikeName')?el('bikeName').value.trim():'');
+    const typed=((el('bikeName')?el('bikeName').value.trim():'')||(typeof autoBikeName==='function'?autoBikeName():'')||'');
     const km=num('M','0167');
     const motorCode=str('M','5b7c')||null, akkuCode=str('A','5b7c')||null, dispCode=str('D','5b7c')||null;
     const hasA2=!!(M()['A2']);
@@ -1060,6 +1063,16 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const gen=R.motorGeneration(motorCode);
     const val=(tk,did,i)=>{ const v=str(tk,did,i); return (v==null||v==='')?null:v; };
     const lightCap=val('M','0113');
+    const lightWatt=(lightW!=null)?lightW:num('M','0280'); // Scan-Wert als Rückfall, falls der Live-Zweit-Read fehlschlug
+    // Nutzung je Fahrmodus: Strecke (Meter) + Energie. Energie-Rohwert ist in 100-Joule-Einheiten
+    // (ODX des BES2-Motors: distance_m_t / energy_100J_t, belegt) → Wh = Rohwert × 100 / 3600.
+    const USE_MODES=[['OFF','022a','0251'],['Eco','0226','0243'],['Tour','0227','0244'],['Sport/eMTB','0228','0245'],['Turbo','0247','0246'],['User 1','0229','0248'],['User 2','0240','0249'],['User 3','0241','024a'],['User 4','0242','024b']];
+    const whOf=(eDid)=>{ const r=num('M',eDid); return r!=null?r*100/3600:null; };
+    const fmtE2=(wh)=>wh==null?null:(wh>=1000?nf(wh/1000,2)+' kWh':nf(Math.round(wh),0)+' Wh');
+    const whkm2=(wh,m)=>(m>=100&&wh!=null)?nf(wh/(m/1000),2):null;
+    const useRows=[]; let totUD=0,totUE=0;
+    USE_MODES.forEach(([l,dD,eD])=>{ const m=num('M',dD)||0; if(m<500)return; const wh=whOf(eD); useRows.push([l, nf(m/1000,m<1000000?1:0)+' km', fmtE2(wh), whkm2(wh,m)]); totUD+=m; if(wh!=null)totUE+=wh; });
+    const useTable2=useRows.length?{head:[T('mode'),T('colDist'),T('colEnergy'),T('colCons')], rows:useRows, foot:[T('totalModes'), nf(totUD/1000,totUD<1000000?1:0)+' km', fmtE2(totUE), whkm2(totUE,totUD)]}:null;
     const n={
       sys:'bes2', bike:typed||null, created:new Date(), km, motorHours:num('M','016b'),
       manip, speed, wheel, bat, dates, match, theft, faults:{list, unread:readable===0}, service:{km:serviceKm>0?serviceKm:null},
@@ -1074,10 +1087,10 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         M().C?{t:T('cCharger'), code:str('C','5b7c'), name:'', rows:[[T('software'),pdfVer('C','0103')], [T('hardware'),pdfVer('C','0104')], [T('built'),pdfDate('C','0120')?R.ym(pdfDate('C','0120')):null]]}:null,
         lightCap?{t:T('light'), code:'', name:lightCap, rows:[[T('lightAuto'),val('M','0211',0)]]}:null,
       ],
-      usage:{note:T('useModes'), bars:[['Off','022a'],['Eco','0226'],['Tour','0227'],['Sport/eMTB','0228'],['Turbo','0247'],['User 1','0229'],['User 2','0240'],['User 3','0241'],['User 4','0242']].map(([l,d])=>[l,(num('M',d)||0)/1000]).filter(x=>x[1]>=0.5),
+      usage:{note:useTable2?T('useModeTbl'):T('useModes'), table:useTable2, bars:[['Off','022a'],['Eco','0226'],['Tour','0227'],['Sport/eMTB','0228'],['Turbo','0247'],['User 1','0229'],['User 2','0240'],['User 3','0241'],['User 4','0242']].map(([l,d])=>[l,(num('M',d)||0)/1000]).filter(x=>x[1]>=0.5),
         rows:[[T('runtime'),(num('M','016b')!=null&&num('M','016c')!=null)?nf(num('M','016b'))+' / '+nf(num('M','016c'))+' h':null], [T('maxTorque'),num('M','0165')!=null?nf(num('M','0165'))+' Nm':null], [T('emergency'),num('M','0179')!=null?nf(num('M','0179'))+' h':null], [T('derate'),num('M','0270')!=null?nf(num('M','0270'))+' h':null]]},
       batRows:[bat.sohPct!=null?[T('tBat'),nf(bat.sohPct)+' %',bat.sohPct>=80?'ok':bat.sohPct>=70?'warn':'bad']:[T('tBat'),bat.sohOk==null?null:(bat.sohOk?T('okWord'):T('notOk')),bat.sohOk==null?'':(bat.sohOk?'ok':'bad')], [T('cyclesL'),cyc!=null?nf(cyc,1):null], [T('tempMM'),(num('A','0224')!=null&&num('A','0222')!=null)?nf(num('A','0224'))+' / '+nf(num('A','0222'))+' °C':null], [T('minCell'),num('A','07a0')!=null?nf(num('A','07a0'),2)+' V':null], [T('cellDiff'),num('A','da10')!=null?nf(num('A','da10'),3)+' V':null], [T('capacity'),bat.nominalWh!=null?nf(bat.nominalWh)+' Wh':null], [tb('st.dualReadyL'),num('A','01a4')==null?null:(num('A','01a4')?tb('st.dualReadyYes'):tb('st.dualReadyNo')),num('A','01a4')?'ok':'']],
-      setRows:[[T('light'),lightCap], [T('lightAuto'),val('M','0211',0)], [T('lightPow'),lightW!=null?nf(lightW,1)+' W':null], [T('language'),val('D','0252')||val('D','024a')], [T('unit'),val('D','0253')||val('D','024b')], [T('clock'),val('D','0243')], [T('autoOff'),num('D','024d')!=null?nf(num('D','024d'))+' min':null], [T('startGear'),num('M','0225')?nf(num('M','0225')):null]],
+      setRows:[[T('light'),lightCap], [T('lightAuto'),val('M','0211',0)], [T('lightPow'),lightWatt!=null?nf(lightWatt,1)+' W':null], [T('language'),val('D','0252')||val('D','024a')], [T('unit'),val('D','0253')||val('D','024b')], [T('clock'),val('D','0243')], [T('autoOff'),num('D','024d')!=null?nf(num('D','024d'))+' min':null], [T('startGear'),num('M','0225')?nf(num('M','0225')):null]],
       svcRows:[[T('svcNext'),serviceKm>0?T('svcAt',{k:nf(serviceKm)})+(svcDate?' · '+T('svcOn',{d:svcDate}):''):T('tSvcNoneSub')], [T('svcHist'),hist?T('svcHistN',{n:hist}):T('svcHistNone')]],
     };
     const html=R.build(n,{lang:L, theme, ver:VERSION, logo:new URL('brand/favicon-192.png',location.href).href,
@@ -1556,6 +1569,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function PP(...a){ return {dec:{parts:a.map(([name,num,val])=>({name,num,val:val!=null?val:String(num)}))}}; }
   function DEMO(){ return { __demo:true,
     M:{dids:{'0510':null,'0167':P(2140),'0181':S('WCU21A0471'),'0180':S('CBX-2021-0815'),'014a':S('••••••••'),'0143':P(27.5),'0210':P(25),'0272':P(0),'0274':P(0),'5b7c':S('BDU450CX'),
+      '0226':P(60000),'0243':P(11880),'0227':P(40000),'0244':P(11520),'0228':P(15000),'0245':P(6480),'0247':P(8000),'0246':P(4896),'022a':P(20000),'0251':P(0),'0280':P(5.5),
       '0271':PP(['AccelerationTuningDetected',0],['GpsTuningDetected',0],['EnergyTuningDetected',0]),
       '0172':P(2290),'0170':P(2290),'014e':P(250),'0125':P(1),'016b':P(84),'016c':P(196),'0165':P(118),'0179':P(0),'0270':P(0),
       '0103':V(1,1,5),'0104':V(0,0,6),'0150':S('4CX7Z00042'),'014c':DT(21,3,12),'0182':DT(21,4,20),'0113':S('Licht möglich'),'0223':P(14),'0221':V(1,2,0),'0217':S('4711347'),'0211':PP(['AutoSwitching',1,'An'],['DriverSwitchingAllowed',1,'Ja']),'0225':P(0),
