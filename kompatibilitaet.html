@@ -211,9 +211,10 @@ function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {'&':'&a
 // Räder nach Marke bündeln. Die Marke steht vorn im Namen; mehrteilige Marken und Schreibweisen stehen in BRANDS.
 var BRANDS = { 'riese & müller':'Riese & Müller', 'riese&müller':'Riese & Müller', 'riese und müller':'Riese & Müller',
   'riese müller':'Riese & Müller', 'r&m':'Riese & Müller', 'riese':'Riese & Müller',
-  'santa cruz':'Santa Cruz', 'urban arrow':'Urban Arrow', 'rock machine':'Rock Machine', 'moustache bikes':'Moustache',
-  'cube':'Cube', 'ktm':'KTM', 'hnf':'HNF', 'bmc':'BMC', 'qio':'QIO', 'hsd':'HSD', 'bulls':'Bulls', 'haibike':'Haibike',
-  'pegasus':'Pegasus', 'velodeville':'VELOdeVILLE', 'fatbike':'FatBike', 'scott':'Scott' };
+  'santa cruz':'Santa Cruz', 'urban arrow':'Urban Arrow', 'urban jungle':'Urban Jungle', 'tour de suisse':'Tour de Suisse',
+  'hnf nicolai':'HNF Nicolai', 'vsf fahrradmanufaktur':'VSF Fahrradmanufaktur', 'moustache bikes':'Moustache', 'rock machine':'Rock Machine',
+  'cube':'Cube', 'ktm':'KTM', 'hnf':'HNF', 'bmc':'BMC', 'qio':'QIO', 'bulls':'Bulls', 'haibike':'Haibike', 'tern':'Tern',
+  'pegasus':'Pegasus', 'velodeville':'VELOdeVILLE', 'scott':'Scott', 'i:sy':'i:SY' };
 var BRAND_KEYS = Object.keys(BRANDS).sort(function(a,b){ return b.length - a.length; });
 function splitBrand(name){
   var s = String(name).replace(/\s+/g,' ').trim(), low = s.toLowerCase();
