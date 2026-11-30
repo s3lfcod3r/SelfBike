@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.10 · November 2026
+- 🇬🇧 Start page: the BES2 and BES3 cards are cleaner and consistent. Each now shows an "On the handlebar: …" box (the displays you recognise), the motor lines, the model year (BES2 from 2014, BES3 from 2022) and one identical connection line. Icons and buttons unchanged. All 13 languages.
+- 🇩🇪 Startseite: die BES2- und BES3-Karten sind aufgeräumter und einheitlich. Jede zeigt jetzt eine „Am Lenker: …"-Box (die Displays, die du erkennst), die Motorlinien, das Baujahr (BES2 ab 2014, BES3 ab 2022) und eine identische Verbindungszeile. Icons und Buttons unverändert. In allen 13 Sprachen.
+
+---
+
 ## 1.11.9 · November 2026
 - 🇬🇧 Report layout (BES2 + Smart): with two batteries, the second battery's health block now sits directly beneath the first one in the same column, instead of stretching across the full width below.
 - 🇩🇪 Bericht-Layout (BES2 + Smart): bei zwei Akkus steht der Gesundheits-Block des Zusatzakkus jetzt direkt unter dem von Akku 1 in derselben Spalte, statt als breiter Block über die volle Breite darunter.
