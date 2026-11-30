@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.13 · November 2026
+- 🇬🇧 Start page footer: added Instagram and TikTok links (with icons) to the SelfBike channels.
+- 🇩🇪 Startseiten-Fußzeile: Instagram- und TikTok-Links (mit Icon) zu den SelfBike-Kanälen ergänzt.
+
+---
+
 ## 1.11.12 · November 2026
 - 🇬🇧 Report (components): the second battery now lists its rows in the same order as the main battery (charge cycles, then state of health) — before it looked swapped. Cosmetic only, same for BES2 and Smart.
 - 🇩🇪 Bericht (Komponenten): der Zusatzakku listet seine Zeilen jetzt in derselben Reihenfolge wie der Hauptakku (Ladungen verbraucht, dann Gesundheit/SOH) — vorher wirkte es vertauscht. Nur optisch, bei BES2 und Smart gleich.
