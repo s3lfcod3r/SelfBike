@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.12 · November 2026
+- 🇬🇧 Report (components): the second battery now lists its rows in the same order as the main battery (charge cycles, then state of health) — before it looked swapped. Cosmetic only, same for BES2 and Smart.
+- 🇩🇪 Bericht (Komponenten): der Zusatzakku listet seine Zeilen jetzt in derselben Reihenfolge wie der Hauptakku (Ladungen verbraucht, dann Gesundheit/SOH) — vorher wirkte es vertauscht. Nur optisch, bei BES2 und Smart gleich.
+
+---
+
 ## 1.11.11 · November 2026
 - 🇬🇧 Start page: the two system cards are now row-aligned — each line (Displays / Motors / Model year / Connection) sits at the same height in both cards, even when one line wraps to more rows. Measured synchronously so it also works when the tab is in the background.
 - 🇩🇪 Startseite: die beiden System-Karten stehen jetzt Zeile für Zeile exakt nebeneinander — jede Zeile (Displays / Motoren / Baujahr / Verbindung) auf gleicher Höhe in beiden Karten, auch wenn eine Zeile mehr umbricht. Synchron gemessen, damit es auch im Hintergrund-Tab klappt.
