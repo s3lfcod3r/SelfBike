@@ -222,6 +222,20 @@ function applyCards(code){
   { const ht = $('helpTop'); if (ht) { ht.setAttribute('aria-label', s.help); ht.setAttribute('title', s.help); } const hx = $('helpTxt'); if (hx) hx.textContent = s.helpBtn; }
   { const dl = $('apkDl'); if (dl) dl.href = APK_URL; }
   { const bar = $('updBar'); if (bar) { bar.href = APK_URL; if (appUpdateNeeded()) { const ut = $('updTxt'), ub = $('updBtn'); if (ut) ut.textContent = s.upd; if (ub) ub.textContent = s.updBtn; bar.hidden = false; } else bar.hidden = true; } }
+  syncRows();
+}
+
+// Die vier Karten-Zeilen (Displays/Motoren/Baujahr/Verbindung) paarweise auf gleiche Höhe bringen, damit beide
+// Karten Zeile für Zeile synchron nebeneinander stehen – auch wenn eine Zeile (z. B. BES3-Displays) mehr umbricht.
+// Sprach-robust (misst die echten Höhen). Einspaltig (Handy) nicht nötig.
+const ROW_PAIRS = [['t-bes2f1','t-ssf1'],['t-bes2f2','t-ssf2'],['t-bes2f3','t-ssf3'],['t-bes2f4','t-ssf4']];
+function syncRows(){
+  // Erst alle Mindesthöhen zurücksetzen (natürliche Höhe), dann messen und auf die größere setzen. Synchron,
+  // damit es auch bei versteckter Seite läuft (requestAnimationFrame pausiert im Hintergrund). Erneute Aufrufe
+  // bei load / Schriften-fertig / resize korrigieren, falls der Text beim ersten Lauf noch nicht final umbrach.
+  ROW_PAIRS.forEach(([a,b]) => { const ea = $(a), eb = $(b); if (ea) ea.style.minHeight = ''; if (eb) eb.style.minHeight = ''; });
+  if (window.innerWidth <= 400) return;
+  ROW_PAIRS.forEach(([a,b]) => { const ea = $(a), eb = $(b); if (!ea || !eb) return; const h = Math.max(ea.offsetHeight, eb.offsetHeight); ea.style.minHeight = h + 'px'; eb.style.minHeight = h + 'px'; });
 }
 
 // Rechtshinweis-Fenster
@@ -243,6 +257,9 @@ async function init(){
   applyCards(cur);
 
   $('lang').onchange = async (e) => { cur = e.target.value; await setLang(cur); applyCards(cur); };
+  let rzTmr; window.addEventListener('resize', () => { clearTimeout(rzTmr); rzTmr = setTimeout(syncRows, 120); });
+  window.addEventListener('load', syncRows);
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncRows).catch(() => {}); } catch (e) {}
 
   $('legalLink').onclick = (e) => { e.preventDefault(); openLegal(false); };
   $('legalX').onclick = closeLegal;
