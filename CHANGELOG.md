@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.15 · November 2026
+- 🇬🇧 Help & FAQ: new "Good to know" section with 7 entries — which system (BES2/BES3, incl. display + charging-port shape), missing km in the usage table, what "Other" means, connection drop when opening the PDF, third-party displays (COBI/SmartphoneHub), dual battery, and iPhone/Mac support. In all 12 FAQ languages.
+- 🇩🇪 Hilfe & FAQ: neuer Abschnitt „Gut zu wissen" mit 7 Einträgen — welches System (BES2/BES3, inkl. Display + Steckerform), fehlende km in der Nutzung, was „Andere" bedeutet, Verbindungsabbruch beim PDF, Fremd-Displays (COBI/SmartphoneHub), Zusatzakku und iPhone/Mac. In allen 12 FAQ-Sprachen.
+
+---
+
 ## 1.11.14 · November 2026
 - 🇬🇧 Start page footer: tidier 3-line layout (links · legal · version) and the Instagram + TikTok icons now show in their brand colours.
 - 🇩🇪 Startseiten-Fußzeile: aufgeräumtes 3-Zeilen-Layout (Links · Rechtliches · Version) und die Instagram- + TikTok-Icons jetzt in Markenfarben.
