@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.14 · November 2026
+- 🇬🇧 Start page footer: tidier 3-line layout (links · legal · version) and the Instagram + TikTok icons now show in their brand colours.
+- 🇩🇪 Startseiten-Fußzeile: aufgeräumtes 3-Zeilen-Layout (Links · Rechtliches · Version) und die Instagram- + TikTok-Icons jetzt in Markenfarben.
+
+---
+
 ## 1.11.13 · November 2026
 - 🇬🇧 Start page footer: added Instagram and TikTok links (with icons) to the SelfBike channels.
 - 🇩🇪 Startseiten-Fußzeile: Instagram- und TikTok-Links (mit Icon) zu den SelfBike-Kanälen ergänzt.
