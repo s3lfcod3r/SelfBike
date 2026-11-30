@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.11 · November 2026
+- 🇬🇧 Start page: the two system cards are now row-aligned — each line (Displays / Motors / Model year / Connection) sits at the same height in both cards, even when one line wraps to more rows. Measured synchronously so it also works when the tab is in the background.
+- 🇩🇪 Startseite: die beiden System-Karten stehen jetzt Zeile für Zeile exakt nebeneinander — jede Zeile (Displays / Motoren / Baujahr / Verbindung) auf gleicher Höhe in beiden Karten, auch wenn eine Zeile mehr umbricht. Synchron gemessen, damit es auch im Hintergrund-Tab klappt.
+
+---
+
 ## 1.11.10 · November 2026
 - 🇬🇧 Start page: the BES2 and BES3 cards are cleaner and consistent. Each now shows an "On the handlebar: …" box (the displays you recognise), the motor lines, the model year (BES2 from 2014, BES3 from 2022) and one identical connection line. Icons and buttons unchanged. All 13 languages.
 - 🇩🇪 Startseite: die BES2- und BES3-Karten sind aufgeräumter und einheitlich. Jede zeigt jetzt eine „Am Lenker: …"-Box (die Displays, die du erkennst), die Motorlinien, das Baujahr (BES2 ab 2014, BES3 ab 2022) und eine identische Verbindungszeile. Icons und Buttons unverändert. In allen 13 Sprachen.
