@@ -99,9 +99,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 .btn-ghost:hover{border-color:var(--self-teal);color:var(--self-text)}
 
 /* Fuß */
-.foot{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;
+.foot{display:flex;flex-direction:column;align-items:center;gap:11px;
   padding:16px 18px 20px;margin-top:8px;border-top:1px solid var(--self-line)}
+.foot-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
 .foot .ver{font-family:var(--self-font-mono);font-size:11px;color:var(--self-text-3)}
+.foot a.soc svg{display:block}
 .foot a{font-size:12px;color:var(--self-text-2);text-decoration:none;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
 .foot a.kofi{color:var(--self-teal)}
 .foot a:hover{color:var(--self-text)}
@@ -185,14 +187,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
   </div>
 
   <div class="foot">
-    <span class="ver" id="verLabel">SelfBike</span>
-    <a href="kompatibilitaet.html" id="compatLink">✅ <span id="t-compat"></span></a>
-    <a class="kofi" href="https://ko-fi.com/s3lfcod3r" target="_blank" rel="noopener">☕ <span id="t-support"></span></a>
-    <a href="https://www.instagram.com/selfcod3r/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor" stroke="none"/></svg>Instagram</a>
-    <a href="https://www.tiktok.com/@s3lfcod3r" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12.9 2h2.9c.2 1.3.8 2.4 1.8 3.2.7.5 1.5.8 2.4.9v2.9a6.9 6.9 0 0 1-4-1.3v6a5.4 5.4 0 1 1-5.4-5.4c.27 0 .53.02.8.06v3a2.4 2.4 0 1 0 1.7 2.29V2z"/></svg>TikTok</a>
-    <a href="#" id="legalLink"><span data-i18n="tools.legal"></span></a>
-    <a href="https://selfcoder.de/impressum/" data-legal="impressum">Impressum</a>
-    <a href="https://selfcoder.de/datenschutz/" data-legal="datenschutz">Datenschutz</a>
+    <div class="foot-row">
+      <a href="kompatibilitaet.html" id="compatLink">✅ <span id="t-compat"></span></a>
+      <a class="kofi" href="https://ko-fi.com/s3lfcod3r" target="_blank" rel="noopener">☕ <span id="t-support"></span></a>
+      <a class="soc" href="https://www.instagram.com/selfcod3r/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="url(#ig-g)" stroke-width="2" aria-hidden="true"><defs><linearGradient id="ig-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".8" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="url(#ig-g)" stroke="none"/></svg>Instagram</a>
+      <a class="soc" href="https://www.tiktok.com/@s3lfcod3r" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><defs><linearGradient id="tt-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#25f4ee"/><stop offset="1" stop-color="#fe2c55"/></linearGradient></defs><path d="M12.9 2h2.9c.2 1.3.8 2.4 1.8 3.2.7.5 1.5.8 2.4.9v2.9a6.9 6.9 0 0 1-4-1.3v6a5.4 5.4 0 1 1-5.4-5.4c.27 0 .53.02.8.06v3a2.4 2.4 0 1 0 1.7 2.29V2z" fill="url(#tt-g)"/></svg>TikTok</a>
+    </div>
+    <div class="foot-row">
+      <a href="#" id="legalLink"><span data-i18n="tools.legal"></span></a>
+      <a href="https://selfcoder.de/impressum/" data-legal="impressum">Impressum</a>
+      <a href="https://selfcoder.de/datenschutz/" data-legal="datenschutz">Datenschutz</a>
+    </div>
+    <div class="foot-row"><span class="ver" id="verLabel">SelfBike</span></div>
   </div>
 </div>
   <div class="footnote" style="margin:14px 2px 28px;padding:0 14px;text-align:center;font-size:12px;line-height:1.5;color:var(--self-text-2,#8a9caa)">
