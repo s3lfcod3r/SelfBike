@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.16 · November 2026
+- 🇬🇧 After every read-out, the "support the project" box now also invites you to follow SelfBike for free on Instagram (@selfcod3r) and TikTok (@s3lfcod3r) — with coloured brand icons. In Smart (BES3) and Classic (BES2), all 13 languages.
+- 🇩🇪 Nach jedem Auslesen lädt der „Projekt unterstützen"-Block jetzt auch ein, SelfBike kostenlos auf Instagram (@selfcod3r) und TikTok (@s3lfcod3r) zu folgen — mit farbigen Marken-Icons. In Smart (BES3) und Classic (BES2), alle 13 Sprachen.
+
+---
+
 ## 1.11.15 · November 2026
 - 🇬🇧 Help & FAQ: new "Good to know" section with 7 entries — which system (BES2/BES3, incl. display + charging-port shape), missing km in the usage table, what "Other" means, connection drop when opening the PDF, third-party displays (COBI/SmartphoneHub), dual battery, and iPhone/Mac support. In all 12 FAQ languages.
 - 🇩🇪 Hilfe & FAQ: neuer Abschnitt „Gut zu wissen" mit 7 Einträgen — welches System (BES2/BES3, inkl. Display + Steckerform), fehlende km in der Nutzung, was „Andere" bedeutet, Verbindungsabbruch beim PDF, Fremd-Displays (COBI/SmartphoneHub), Zusatzakku und iPhone/Mac. In allen 12 FAQ-Sprachen.
