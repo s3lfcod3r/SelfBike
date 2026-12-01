@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.19 · Dezember 2026
+- 🇬🇧 The PDF report now also shows the statistics reset date next to the per-mode usage table (previously it only appeared in the fallback view).
+- 🇩🇪 Der PDF-Bericht zeigt das Datum des Statistik-Resets jetzt auch an der Fahrmodus-Tabelle (vorher nur in der Ersatzansicht).
+
+---
+
 ## 1.11.18 · Dezember 2026
 - 🇬🇧 Distance per riding mode is now identical in the app and the PDF report: both show OFF, the modes and "Other". "Other" is no longer dropped from the PDF when its energy rounds slightly negative – so no kilometres go missing and the total adds up again.
 - 🇩🇪 Strecke je Fahrmodus ist jetzt in App und PDF-Bericht identisch: beide zeigen OFF, die Modi und „Andere". „Andere" fällt im PDF nicht mehr weg, wenn seine Energie minimal negativ ist – so gehen keine Kilometer verloren und das Gesamt stimmt wieder.
