@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.21 · Dezember 2026
+- 🇬🇧 Removed the "no advertising" wording from the privacy notice and the README (there are no ads; this just keeps options open). "No cookies / no tracking" stays.
+- 🇩🇪 Formulierung „ohne Werbung" aus dem Datenschutz-Hinweis und der README entfernt (es gibt keine Werbung; das hält nur Optionen offen). „Keine Cookies / kein Tracking" bleibt.
+
+---
+
 ## 1.11.20 · Dezember 2026
 - 🇬🇧 Added an anonymous page-view counter (visits per session + total hits, by country), shown only in the admin view. No IP, no cookies. Privacy policy updated accordingly.
 - 🇩🇪 Anonyme Seitenaufruf-Zählung ergänzt (Besuche pro Sitzung + Aufrufe gesamt, nach Land) – nur in der Admin-Ansicht sichtbar. Keine IP, keine Cookies. Datenschutz entsprechend angepasst.
