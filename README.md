@@ -5,7 +5,7 @@
 **Read out your Bosch e-bike in the browser — the Smart System (BES3) and the older BES2 (Gen 2–4) — and change a few settings safely. WebUSB, no install, no account.**<br>
 *Dein Bosch-E-Bike im Browser auslesen — Smart System (BES3) und das ältere BES2 (Gen 2–4) — und wenige Einstellungen sicher ändern. WebUSB, ohne Installation, ohne Konto.*
 
-![Version](https://img.shields.io/badge/version-1.11.20-33A78C)
+![Version](https://img.shields.io/badge/version-1.11.21-33A78C)
 [![Live](https://img.shields.io/badge/live-bike.selfcoder.de-33A78C?logo=githubpages&logoColor=white)](https://bike.selfcoder.de)
 [![License](https://img.shields.io/badge/license-All%20rights%20reserved-8A9CAA)](LICENSE)
 ![Web](https://img.shields.io/badge/web-HTML%20%2B%20JS-43D3AD)
@@ -183,7 +183,7 @@ Trademarks belong to their owners and are only named to describe compatibility.
 
 ### ☕ Support
 
-SelfBike is free and without ads. If it helps you and you'd like to support further development:
+SelfBike is free. If it helps you and you'd like to support further development:
 
 [☕ Support SelfBike on Ko-fi](https://ko-fi.com/s3lfcod3r)
 
@@ -352,7 +352,7 @@ Marken gehören ihren Inhabern und werden nur genannt, um die Kompatibilität zu
 
 ### ☕ Unterstützen
 
-SelfBike ist kostenlos und ohne Werbung. Wenn es dir hilft und du die Weiterentwicklung unterstützen möchtest:
+SelfBike ist kostenlos. Wenn es dir hilft und du die Weiterentwicklung unterstützen möchtest:
 
 [☕ SelfBike auf Ko-fi unterstützen](https://ko-fi.com/s3lfcod3r)
 
@@ -362,9 +362,9 @@ SelfBike ist kostenlos und ohne Werbung. Wenn es dir hilft und du die Weiterentw
 
 ## ☕ Support / Unterstützen
 
-**🇬🇧** SelfBike is free, without ads, and built in my spare time. If it helps you, a coffee keeps the next update coming. No pressure, a ⭐ on the repo helps too!
+**🇬🇧** SelfBike is free and built in my spare time. If it helps you, a coffee keeps the next update coming. No pressure, a ⭐ on the repo helps too!
 
-**🇩🇪** SelfBike ist kostenlos, ohne Werbung und entsteht in meiner Freizeit. Wenn es dir hilft, hält ein Kaffee das nächste Update am Laufen. Kein Muss, ein ⭐ auf dem Repo hilft auch!
+**🇩🇪** SelfBike ist kostenlos und entsteht in meiner Freizeit. Wenn es dir hilft, hält ein Kaffee das nächste Update am Laufen. Kein Muss, ein ⭐ auf dem Repo hilft auch!
 
 <a href="https://ko-fi.com/s3lfcod3r"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" /></a>
 
