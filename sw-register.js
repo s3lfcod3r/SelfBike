@@ -20,3 +20,16 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+// Anonymer Seitenaufruf-Ping (serverseitig gezählt): Aufruf = jeder Load, Besuch = einer pro Sitzung
+// (sessionStorage). Keine IP, kein Cookie, keine persönlichen Daten. Läuft auch ohne Service Worker.
+(function () {
+  try {
+    var fresh = false;
+    try { if (!sessionStorage.getItem('sb-pv')) { sessionStorage.setItem('sb-pv', '1'); fresh = true; } } catch (e) {}
+    fetch('https://bike-list.s3lfcod3r.workers.dev/view', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fresh: fresh }), keepalive: true
+    }).catch(function () {});
+  } catch (e) {}
+})();

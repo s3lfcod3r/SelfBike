@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.20 · Dezember 2026
+- 🇬🇧 Added an anonymous page-view counter (visits per session + total hits, by country), shown only in the admin view. No IP, no cookies. Privacy policy updated accordingly.
+- 🇩🇪 Anonyme Seitenaufruf-Zählung ergänzt (Besuche pro Sitzung + Aufrufe gesamt, nach Land) – nur in der Admin-Ansicht sichtbar. Keine IP, keine Cookies. Datenschutz entsprechend angepasst.
+
+---
+
 ## 1.11.19 · Dezember 2026
 - 🇬🇧 The PDF report now also shows the statistics reset date next to the per-mode usage table (previously it only appeared in the fallback view).
 - 🇩🇪 Der PDF-Bericht zeigt das Datum des Statistik-Resets jetzt auch an der Fahrmodus-Tabelle (vorher nur in der Ersatzansicht).
