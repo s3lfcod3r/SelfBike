@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.18 · Dezember 2026
+- 🇬🇧 Distance per riding mode is now identical in the app and the PDF report: both show OFF, the modes and "Other". "Other" is no longer dropped from the PDF when its energy rounds slightly negative – so no kilometres go missing and the total adds up again.
+- 🇩🇪 Strecke je Fahrmodus ist jetzt in App und PDF-Bericht identisch: beide zeigen OFF, die Modi und „Andere". „Andere" fällt im PDF nicht mehr weg, wenn seine Energie minimal negativ ist – so gehen keine Kilometer verloren und das Gesamt stimmt wieder.
+
+---
+
 ## 1.11.17 · November 2026
 - 🇬🇧 Used-bike check: corrected the eBike Lock tip. With the Smart System the display is the key, so a bike isn't simply "locked" — the point is that the seller must remove it from their Flow account, otherwise they keep control (can lock it or report it stolen). In all 13 languages.
 - 🇩🇪 Gebrauchtrad-Check: eBike-Lock-Hinweis korrigiert. Beim Smart System ist das Display der Schlüssel, das Rad bleibt also nicht einfach „gesperrt" — wichtig ist, dass der Verkäufer es aus seinem Flow-Konto entfernt, sonst behält er die Kontrolle (kann sperren oder als gestohlen melden). In allen 13 Sprachen.

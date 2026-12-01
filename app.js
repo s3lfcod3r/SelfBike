@@ -268,15 +268,18 @@ function ensureModeStats() {
 function modeStatsHtml() {
   const head = `<p class="section-title" style="margin:18px 4px 6px;font-weight:700">${esc(t('ride.modesTitle'))}</p>`;
   if (modeStats == null) return head + `<p class="explain">${esc(t('msg.readingModes'))}</p>`;
-  const list = modeStats.filter((m) => m.distance > 0 && m.name !== m.id); // nur benannte, aktive Modi – keine Code-Einträge
+  const list = modeStats.filter((m) => m.distance >= 500 && m.name !== m.id); // nur benannte, aktive Modi (≥0,5 km, wie im PDF) – keine Code-Einträge
   // „Andere" = früher genutzte, jetzt nicht mehr aktive Modi, aus der Gesamt-Statistik abgeleitet (wie im Bosch-Bericht).
   const rs = val('rideStats');
+  const offD = rs && rs.offDistance > 0 ? rs.offDistance : 0; // OFF (ohne Unterstützung) – wie im PDF-Bericht
   const actD = list.reduce((a, m) => a + m.distance, 0), actE = list.reduce((a, m) => a + (m.energy || 0), 0);
-  const otherD = rs ? Math.max(0, rs.distance - (rs.offDistance || 0) - actD) : 0;
+  const otherD = rs ? Math.max(0, rs.distance - offD - actD) : 0;
   const otherE = rs ? Math.max(0, rs.motorWh - actE) : 0;
   const showOther = otherD >= 100; // ab ~0,1 km
-  if (!list.length && !showOther) return head + `<p class="explain">${esc(t('ride.noModes'))}</p>`;
-  const rows = list.map((m) => ({ name: m.name, distance: m.distance, energy: m.energy, other: false }));
+  if (!list.length && !showOther && !offD) return head + `<p class="explain">${esc(t('ride.noModes'))}</p>`;
+  const rows = [];
+  if (offD > 0) rows.push({ name: 'OFF', distance: offD, energy: 0, other: false });
+  rows.push(...list.map((m) => ({ name: m.name, distance: m.distance, energy: m.energy, other: false })));
   if (showOther) rows.push({ name: t('ride.other'), distance: otherD, energy: otherE, other: true });
   const max = Math.max(...rows.map((m) => m.distance));
   const row = (m) => `<div class="row static" style="flex-direction:column;align-items:stretch;gap:5px">
