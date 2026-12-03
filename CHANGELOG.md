@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.22 · Dezember 2026
+- 🇬🇧 Added 106 more BES2 / Classic Line fault codes to the error catalogue in all 13 languages, so fewer codes appear as "—" when reading the error memory. Thanks to the forum contributor who shared the list.
+- 🇩🇪 106 weitere BES2-/Classic-Line-Fehlercodes in den Fehlerkatalog aufgenommen, in allen 13 Sprachen – so erscheinen beim Auslesen des Fehlerspeichers weniger Codes als „—". Danke an den Forum-Nutzer, der die Liste geschickt hat.
+
+---
+
 ## 1.11.21 · Dezember 2026
 - 🇬🇧 Removed the "no advertising" wording from the privacy notice and the README (there are no ads; this just keeps options open). "No cookies / no tracking" stays.
 - 🇩🇪 Formulierung „ohne Werbung" aus dem Datenschutz-Hinweis und der README entfernt (es gibt keine Werbung; das hält nur Optionen offen). „Keine Cookies / kein Tracking" bleibt.
