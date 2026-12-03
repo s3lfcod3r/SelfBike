@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.23 · Dezember 2026
+- 🇬🇧 BES2 readout: the saved protocol now shows the current cell voltage (lowest/highest cell + imbalance) as a clear line – not only in the on-screen overview. Thanks to the forum contributor for the suggestion.
+- 🇩🇪 BES2-Auslesung: Das gespeicherte Protokoll zeigt jetzt die aktuelle Zellspannung (niedrigste/höchste Zelle + Abweichung) als klare Zeile – nicht mehr nur in der Bildschirm-Übersicht. Danke an den Forum-Nutzer für den Hinweis.
+
+---
+
 ## 1.11.22 · Dezember 2026
 - 🇬🇧 Added 106 more BES2 / Classic Line fault codes to the error catalogue in all 13 languages, so fewer codes appear as "—" when reading the error memory. Thanks to the forum contributor who shared the list.
 - 🇩🇪 106 weitere BES2-/Classic-Line-Fehlercodes in den Fehlerkatalog aufgenommen, in allen 13 Sprachen – so erscheinen beim Auslesen des Fehlerspeichers weniger Codes als „—". Danke an den Forum-Nutzer, der die Liste geschickt hat.

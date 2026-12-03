@@ -513,10 +513,14 @@ function buildReport(dtc){
   dtc=dtc||{};
   const names={M:'Motor',A:'Akku',A2:'Akku 2',D:'Display',C:'Fast Charger'};
   const bike=(el('bikeName')?el('bikeName').value.trim():'')||'—';
+  // Zellspannung (aktuell): niedrigste/höchste Zelle + Abweichung – als klare Zeile ins Protokoll (bisher nur in der Übersicht).
+  const _mc=num('A','07a1'), _mcx=num('A','0610'), _deb=num('A','da10');
+  const _cd=_deb!=null?_deb*1000:(_mcx!=null&&_mc!=null?(_mcx-_mc)*1000:null);
   const L=['SelfBike · BES2 (Gen2–4) — Auslese-Protokoll','Fahrrad: '+bike,'Datum: '+new Date().toLocaleString('de-DE'),
     'Seriennummern/IDs sind zum Schutz ausgeblendet. Senden an: info@selfcoder.de','',
     'Typ: '+(str('M','5b7c')||'unbekannt')+' / '+(str('A','5b7c')||'unbekannt')+' / '+(str('D','5b7c')||'unbekannt'),
     'Gesamt-km: '+(num('M','0167')!=null?nf(num('M','0167'),1):'—'),''];
+  if(_mc!=null||_mcx!=null) L.splice(7,0,'Zellspannung aktuell: min '+(_mc!=null?nf(_mc,2)+' V':'—')+' · max '+(_mcx!=null?nf(_mcx,2)+' V':'—')+(_cd!=null?' · Delta '+Math.round(_cd)+' mV':''));
   for(const tk of ['M','A','A2','D','C']){ const m=model[tk]; if(!m)continue;
     L.push('=== '+names[tk]+' ===');
     for(const [did,o] of Object.entries(m.dids)){
