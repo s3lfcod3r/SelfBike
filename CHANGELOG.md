@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.27 · Dezember 2026
+- 🇬🇧 Smart System: removed the "current campaign" box from the support card – leaner and more compact.
+- 🇩🇪 Smart System: Den „Aktuelle Aktion"-Kasten aus der Unterstützungs-Karte entfernt – schlanker und kompakter.
+
+---
+
 ## 1.11.26 · Dezember 2026
 - 🇬🇧 Smart System: tidier support card in the "done" window (reading and changes) – smaller ring, shorter wording, colored Ko-fi cup on the button, with the live donation bar and the Instagram/TikTok icons kept.
 - 🇩🇪 Smart System: aufgeräumtere Unterstützungs-Karte im „Fertig"-Fenster (Auslesen und Ändern) – kleinerer Ring, kürzerer Text, farbiger Ko-fi-Becher auf dem Button; der Live-Spendenbalken und die Instagram-/TikTok-Icons bleiben.
