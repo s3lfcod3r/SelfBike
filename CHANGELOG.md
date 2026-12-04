@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.25 · Dezember 2026
+- 🇬🇧 Smart System: the diagnostic export now also contains the raw per-ride-mode settings (address 4240), including the not-yet-decoded CX Gen5 fields (traction control / drivetrain tensioner) – so they can be added verified later. Plus a gentler connect (short settle delay) and a fix against a crash when the connection drops mid-read.
+- 🇩🇪 Smart System: Der Diagnose-Export enthält jetzt auch die rohen Fahrmodus-Einstellungen (Adresse 4240), inklusive der noch nicht gedeuteten CX-Gen5-Felder (Traktionskontrolle / Drivetrain Tensioner) – damit sie später gesichert ergänzt werden können. Dazu ein sanfterer Verbindungsaufbau (kurze Einschwing-Pause) und ein Fix gegen einen Absturz, wenn die Verbindung mitten im Lesen abbricht.
+
+---
+
 ## 1.11.24 · Dezember 2026
 - 🇬🇧 Battery health report: the second battery (range extender / PowerMore) now also shows deep discharges and time in overheat protection – the same six lines as the main battery. Thanks to the forum contributor for the complete scan.
 - 🇩🇪 Akku-Report: Der Zusatzakku (Range-Extender / PowerMore) zeigt jetzt auch Tiefentladungen und Zeit im Überhitzungsschutz – dieselben sechs Zeilen wie der Hauptakku. Danke an den Forum-Nutzer für den Komplett-Scan.

@@ -1154,12 +1154,13 @@ const PAGES = {
           b.onclick = () => { const band = DIAG_BANDS.find((x) => x.key === b.dataset.band); if (band) diagScanRange(band.from, band.to); };
         }
         $('diagStop').onclick = () => { diag.stop = true; };
-        const save = $('diagSave'); if (save) save.onclick = () => {
+        const save = $('diagSave'); if (save) save.onclick = async () => {
+          try { if (reader) await ensureModeStats(); } catch (e) {} // Fahrmodus-Rohfelder (4240) für den Export laden
           // Dateiname mit Fahrrad-Modell voran, damit zugeschickte Dateien gleich zuzuordnen sind (keine privaten Daten – nur Marke + Modell).
           const bike = [txt('oemBrand', ''), txt('oemModel', '')].join(' ').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim();
           downloadTextFile(`${bike ? bike + ' - ' : ''}selfbike-diagnose-${VERSION}.txt`, diagText());
         };
-        const copy = $('diagCopy'); if (copy) copy.onclick = async () => { try { await navigator.clipboard.writeText(diagText()); toast(t('diag.copied'), 'ok'); } catch { toast(t('diag.copyFail'), 'warn'); } };
+        const copy = $('diagCopy'); if (copy) copy.onclick = async () => { try { if (reader) await ensureModeStats(); } catch (e) {} try { await navigator.clipboard.writeText(diagText()); toast(t('diag.copied'), 'ok'); } catch { toast(t('diag.copyFail'), 'warn'); } };
         const clear = $('diagClear'); if (clear) clear.onclick = () => { diag.map.clear(); redrawDiag(); };
       },
     };
@@ -1576,6 +1577,23 @@ function protoList() {
     ? { address: r.address, status: r.status, code: null, fields: r.fields || '', error: r.error || '' }
     : { address: r.address, status: 'private', fields: t('diag.hidden') });
 }
+// Fahrmodus-Einstellungen roh (aus Adresse 4240 je Modus) für den Export. Der Komplett-Scan erreicht 4240
+// ohne Modus-Kennung nicht, darum stehen diese Werte sonst nirgends im Export. Enthält auch noch nicht
+// gedeutete Zusatzfelder (ab F7, z. B. Traktionskontrolle/Drivetrain Tensioner beim CX Gen5) – roh, ungedeutet.
+function modeRawText() {
+  if (!Array.isArray(modeStats) || !modeStats.length) return '';
+  const lines = [];
+  for (const m of modeStats) {
+    const r = m && m.settings && m.settings.raw;
+    if (!r) continue;
+    const fields = Object.keys(r).map(Number).filter((f) => Number.isFinite(f)).sort((a, b) => a - b)
+      .map((f) => `F${f}=${r[f]}`).join(' · ');
+    if (fields) lines.push(`${m.name || m.id}\t${fields}`);
+  }
+  if (!lines.length) return '';
+  return ['', '', 'Fahrmodus-Einstellungen (roh, Adresse 4240 je Modus; F7+ noch nicht gedeutet)',
+    ['Modus', 'Felder'].join('\t'), ...lines].join('\n');
+}
 function diagText() {
   const name = [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim();
   const list = protoList().sort((a, b) => a.address - b.address);
@@ -1590,7 +1608,7 @@ function diagText() {
   ].filter((l) => l !== null);
   const body = list.map((r) => [r.address, ADDR_LABEL.get(r.address) || '',
     r.status + (r.code != null ? ' ' + r.code : ''), r.fields || r.error].join('\t'));
-  return [...header, ...body].join('\n');
+  return [...header, ...body].join('\n') + modeRawText();
 }
 function downloadTextFile(fileName, text) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
@@ -1738,6 +1756,9 @@ function supportInfoTextSmart() {
 }
 async function buildSupportZip(attachments) {
   const enc = new TextEncoder(); const files = [];
+  // Fahrmodus-Einstellungen (Adresse 4240 je Modus) vorher nachladen, damit die rohen Zusatzfelder (F7+)
+  // im beigelegten Protokoll stehen – sonst fehlen sie, weil der Komplett-Scan 4240 nicht erreicht.
+  try { if (reader && !demo) await ensureModeStats(); } catch (e) {}
   // aktuelles Protokoll archivieren (keine Demo-Daten), dann ALLE gespeicherten Protokolle (beider Systeme) beilegen
   try { if (!demo) { const name = [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim(); archiveProto('smart', name, diagText()); } } catch (e) {}
   for (const f of protoFiles()) files.push(f);
@@ -1840,6 +1861,9 @@ async function connectWith(u, isDemo) {
   try {
     usb = u;
     await usb.open();
+    // Kurz einschwingen lassen, bevor der erste Lese-Schwung startet. Auf manchen Rechnern (v. a. Mac) zuckt
+    // die Bosch-Brücke sonst direkt nach dem Verbinden und die Verbindung bricht im ersten Scan ab.
+    if (!isDemo) await sleep(350);
     reader = new BikeReader(usb);
     modeStats = null; // neues Rad → Fahrmodus-Statistik neu lesen
     await refresh();
