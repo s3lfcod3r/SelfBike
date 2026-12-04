@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.26 · Dezember 2026
+- 🇬🇧 Smart System: tidier support card in the "done" window (reading and changes) – smaller ring, shorter wording, colored Ko-fi cup on the button, with the live donation bar and the Instagram/TikTok icons kept.
+- 🇩🇪 Smart System: aufgeräumtere Unterstützungs-Karte im „Fertig"-Fenster (Auslesen und Ändern) – kleinerer Ring, kürzerer Text, farbiger Ko-fi-Becher auf dem Button; der Live-Spendenbalken und die Instagram-/TikTok-Icons bleiben.
+
+---
+
 ## 1.11.25 · Dezember 2026
 - 🇬🇧 Smart System: the diagnostic export now also contains the raw per-ride-mode settings (address 4240), including the not-yet-decoded CX Gen5 fields (traction control / drivetrain tensioner) – so they can be added verified later. Plus a gentler connect (short settle delay) and a fix against a crash when the connection drops mid-read.
 - 🇩🇪 Smart System: Der Diagnose-Export enthält jetzt auch die rohen Fahrmodus-Einstellungen (Adresse 4240), inklusive der noch nicht gedeuteten CX-Gen5-Felder (Traktionskontrolle / Drivetrain Tensioner) – damit sie später gesichert ergänzt werden können. Dazu ein sanfterer Verbindungsaufbau (kurze Einschwing-Pause) und ein Fix gegen einen Absturz, wenn die Verbindung mitten im Lesen abbricht.
