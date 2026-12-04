@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.24 · Dezember 2026
+- 🇬🇧 Battery health report: the second battery (range extender / PowerMore) now also shows deep discharges and time in overheat protection – the same six lines as the main battery. Thanks to the forum contributor for the complete scan.
+- 🇩🇪 Akku-Report: Der Zusatzakku (Range-Extender / PowerMore) zeigt jetzt auch Tiefentladungen und Zeit im Überhitzungsschutz – dieselben sechs Zeilen wie der Hauptakku. Danke an den Forum-Nutzer für den Komplett-Scan.
+
+---
+
 ## 1.11.23 · Dezember 2026
 - 🇬🇧 BES2 readout: the saved protocol now shows the current cell voltage (lowest/highest cell + imbalance) as a clear line – not only in the on-screen overview. Thanks to the forum contributor for the suggestion.
 - 🇩🇪 BES2-Auslesung: Das gespeicherte Protokoll zeigt jetzt die aktuelle Zellspannung (niedrigste/höchste Zelle + Abweichung) als klare Zeile – nicht mehr nur in der Bildschirm-Übersicht. Danke an den Forum-Nutzer für den Hinweis.
