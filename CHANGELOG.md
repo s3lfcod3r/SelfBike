@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.28 · Dezember 2026
+- 🇬🇧 Smart System: new seasonal winter tip on the start page (1 Oct–31 Mar) with Bosch-based battery care – store at 30–60 %, keep it out of the cold at room temperature, charge only at 0–40 °C. Dismissible per season, in all 13 languages.
+- 🇩🇪 Smart System: neuer saisonaler Winter-Hinweis auf der Startseite (1. Okt–31. März) mit Akkupflege nach Bosch – bei 30–60 % lagern, nicht in der Kälte (Zimmertemperatur), nur bei 0–40 °C laden. Pro Saison schließbar, in allen 13 Sprachen.
+
+---
+
 ## 1.11.27 · Dezember 2026
 - 🇬🇧 Smart System: removed the "current campaign" box from the support card – leaner and more compact.
 - 🇩🇪 Smart System: Den „Aktuelle Aktion"-Kasten aus der Unterstützungs-Karte entfernt – schlanker und kompakter.

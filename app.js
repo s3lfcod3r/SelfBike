@@ -2027,6 +2027,18 @@ if (isIos()) {
   $('insecure').classList.remove('hidden');
 }
 renderAll();
+// Winter-Hinweis (Akkupflege) auf der Startseite: automatisch 1. Okt–31. März, pro Saison wegklickbar.
+function initWinterTip() {
+  const el = $('winterTip'); if (!el) return;
+  const d = new Date(), m = d.getMonth() + 1;
+  const season = m >= 10 ? d.getFullYear() : (m <= 3 ? d.getFullYear() - 1 : null); // Apr–Sep: keine Saison
+  let dismissed = null; try { dismissed = localStorage.getItem('selfbike-winter-dismissed'); } catch (e) {}
+  el.classList.toggle('hidden', !(season != null && String(dismissed) !== String(season)));
+  const hide = () => { try { localStorage.setItem('selfbike-winter-dismissed', String(season)); } catch (e) {} el.classList.add('hidden'); };
+  $('winterClose')?.addEventListener('click', hide);
+  $('winterDismiss')?.addEventListener('click', hide);
+}
+initWinterTip();
 // Rechtshinweis kommt erst beim „Verbinden" (nicht beim Laden der Seite).
 // Von der Startseite kommend: Demo direkt starten (?demo)
 if (new URLSearchParams(location.search).has('demo')) $('demoStart').click();
