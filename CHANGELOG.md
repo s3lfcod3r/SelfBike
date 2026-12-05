@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.29 · Dezember 2026
+- 🇬🇧 Smart System: the ride-mode settings table in the report now also shows Traction control (off/low/medium/high) and Drivetrain Tensioner (on/off) for CX Gen5 motors – matched against the Bosch Flow app. Columns appear only when the bike reports these values.
+- 🇩🇪 Smart System: Die Fahrmodus-Einstellungen im Report zeigen jetzt auch Traktionskontrolle (Aus/Niedrig/Mittel/Hoch) und Drivetrain Tensioner (An/Aus) für CX-Gen5-Motoren – abgeglichen mit der Bosch-Flow-App. Die Spalten erscheinen nur, wenn das Rad die Werte liefert.
+
+---
+
 ## 1.11.28 · Dezember 2026
 - 🇬🇧 Smart System: new seasonal winter tip on the start page (1 Oct–31 Mar) with Bosch-based battery care – store at 30–60 %, keep it out of the cold at room temperature, charge only at 0–40 °C. Dismissible per season, in all 13 languages.
 - 🇩🇪 Smart System: neuer saisonaler Winter-Hinweis auf der Startseite (1. Okt–31. März) mit Akkupflege nach Bosch – bei 30–60 % lagern, nicht in der Kälte (Zimmertemperatur), nur bei 0–40 °C laden. Pro Saison schließbar, in allen 13 Sprachen.
