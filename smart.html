@@ -68,6 +68,14 @@
   .socfollow-row svg { width: 26px; height: 26px; flex: 0 0 26px; }
   .socfollow-row b { font-size: 13px; line-height: 1.15; }
   .socfollow-row small { color: var(--self-text-3); font-size: 11px; }
+  .wintertip { position: relative; background: #1a1708; border: 1px solid rgba(229,163,59,.35); border-left: 3px solid var(--self-yellow); border-radius: 12px; padding: 13px 15px; margin: 0 0 14px; }
+  .wintertip .wt-head { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #f3d79a; margin: 0 0 9px; }
+  .wintertip .wt-head svg { width: 20px; height: 20px; color: var(--self-yellow); flex: 0 0 20px; }
+  .wintertip ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .wintertip li { position: relative; padding-left: 14px; font-size: 12.5px; line-height: 1.45; color: #d7cfb9; }
+  .wintertip li::before { content: "–"; position: absolute; left: 0; color: var(--self-yellow); }
+  .wintertip .wt-dismiss { margin-top: 11px; background: transparent; border: 0; color: var(--self-yellow); font: inherit; font-size: 12px; cursor: pointer; padding: 0; }
+  .wintertip .wt-x { position: absolute; top: 7px; right: 10px; background: transparent; border: 0; color: #8a7a50; font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px; }
   .sub { color: var(--self-text-2); margin: 1px 0 0; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* Kacheln */
@@ -221,6 +229,16 @@
       <button class="btn-big" id="connect" data-i18n="ui.connect" data-tip="tip.connect"></button>
       <button class="btn-text" id="demoStart" data-i18n="ui.demo" data-tip="tip.demo"></button>
       <a class="btn-text" href="hilfe.html" data-i18n="ui.helpLink" style="text-decoration:none"></a>
+    </div>
+    <div class="wintertip hidden" id="winterTip" role="note">
+      <button type="button" class="wt-x" id="winterClose" data-i18n-title="tip.close">×</button>
+      <div class="wt-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M4.6 7.2l14.8 9.6M19.4 7.2L4.6 16.8"/></svg><span data-i18n="winter.title"></span></div>
+      <ul>
+        <li data-i18n="winter.cold"></li>
+        <li data-i18n="winter.charge"></li>
+        <li data-i18n="winter.chargeTemp"></li>
+      </ul>
+      <button type="button" class="wt-dismiss" id="winterDismiss" data-i18n="winter.dismiss"></button>
     </div>
     <div id="home" class="hidden">
       <div class="alert hidden" id="pendingHint"></div>
