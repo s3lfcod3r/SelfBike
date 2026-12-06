@@ -12,7 +12,8 @@ const out = [];
 const add = (f) => { if (fs.existsSync(f)) out.push(f.split('\\').join('/')); };
 
 for (const f of fs.readdirSync('.')) if (f.endsWith('.html')) add(f);
-['app.js', 'chooser.js', 'gen2-gen4-engine.js', 'sw-register.js', 'lib/version.js'].forEach(add);
+['app.js', 'chooser.js', 'gen2-gen4-engine.js', 'gen2-gen4.js', 'gen2-gen4-loader.js', 'hilfe.js', 'kompatibilitaet.js',
+  'sw-register.js', 'lib/version.js'].forEach(add);
 
 const walkJs = (d) => {
   for (const f of fs.readdirSync(d)) {

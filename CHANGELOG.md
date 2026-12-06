@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.30 · Dezember 2026
+- 🇬🇧 Security: all pages (start, BES2, help, compatibility list) now have a strict Content Security Policy like the Smart page – only SelfBike's own scripts may run and data may only go to SelfBike's own services. Page scripts moved from the HTML into separate files for this. No visible change.
+- 🇩🇪 Sicherheit: Alle Seiten (Start, BES2, Hilfe, Kompatibilitätsliste) haben jetzt eine strenge Sicherheitsrichtlinie (CSP) wie die Smart-Seite – nur SelfBikes eigene Skripte dürfen laufen und Daten nur an SelfBikes eigene Dienste gehen. Die Seiten-Skripte stehen dafür jetzt in eigenen Dateien statt im HTML. Optisch ändert sich nichts.
+
+---
+
 ## 1.11.29 · Dezember 2026
 - 🇬🇧 Smart System: the ride-mode settings table in the report now also shows Traction control (off/low/medium/high) and Drivetrain Tensioner (on/off) for CX Gen5 motors – matched against the Bosch Flow app. Columns appear only when the bike reports these values.
 - 🇩🇪 Smart System: Die Fahrmodus-Einstellungen im Report zeigen jetzt auch Traktionskontrolle (Aus/Niedrig/Mittel/Hoch) und Drivetrain Tensioner (An/Aus) für CX-Gen5-Motoren – abgeglichen mit der Bosch-Flow-App. Die Spalten erscheinen nur, wenn das Rad die Werte liefert.
