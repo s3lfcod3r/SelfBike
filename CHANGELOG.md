@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.31 · Dezember 2026
+- 🇬🇧 Winter battery tip rewritten with more precise advice: cool & dry storage is fine (even light frost down to about −10 °C does no harm), charge to 30–60 %, let a cold battery acclimatise 2–3 h before charging, and the risky direction is warm→cold, not cold→warm. The tip now also appears on the BES2 page, in all 13 languages.
+- 🇩🇪 Winter-Akkutipp mit genaueren Infos überarbeitet: kühl & trocken lagern ist in Ordnung (auch leichter Frost bis etwa −10 °C schadet nicht), auf 30–60 % laden, kalten Akku vor dem Laden 2–3 h akklimatisieren lassen, und heikel ist warm→kalt, nicht kalt→warm. Der Tipp erscheint jetzt auch auf der BES2-Seite, in allen 13 Sprachen.
+
+---
+
 ## 1.11.30 · Dezember 2026
 - 🇬🇧 Security: all pages (start, BES2, help, compatibility list) now have a strict Content Security Policy like the Smart page – only SelfBike's own scripts may run and data may only go to SelfBike's own services. Page scripts moved from the HTML into separate files for this. No visible change.
 - 🇩🇪 Sicherheit: Alle Seiten (Start, BES2, Hilfe, Kompatibilitätsliste) haben jetzt eine strenge Sicherheitsrichtlinie (CSP) wie die Smart-Seite – nur SelfBikes eigene Skripte dürfen laufen und Daten nur an SelfBikes eigene Dienste gehen. Die Seiten-Skripte stehen dafür jetzt in eigenen Dateien statt im HTML. Optisch ändert sich nichts.
