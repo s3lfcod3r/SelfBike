@@ -1321,6 +1321,17 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
 
   showTab('home');
   initI18n();
+  // Winter-Hinweis (Akkupflege): automatisch 1. Okt–31. März, pro Saison wegklickbar (gleicher Merker wie Smart-Seite).
+  (function initWinterTip(){
+    const wt=el('winterTip'); if(!wt) return;
+    const d=new Date(), mo=d.getMonth()+1;
+    const season = mo>=10 ? d.getFullYear() : (mo<=3 ? d.getFullYear()-1 : null); // Apr–Sep: keine Saison
+    let dismissed=null; try{ dismissed=localStorage.getItem('selfbike-winter-dismissed'); }catch(e){}
+    wt.classList.toggle('hidden', !(season!=null && String(dismissed)!==String(season)));
+    const hide=()=>{ try{ localStorage.setItem('selfbike-winter-dismissed', String(season)); }catch(e){} wt.classList.add('hidden'); };
+    el('winterClose')?.addEventListener('click', hide);
+    el('winterDismiss')?.addEventListener('click', hide);
+  })();
   // Erklär-Modus (Tooltips) starten
   if(window.SelfBikeTips){ window.SelfBikeTips.init({ resolve: tipResolve }); const ht=el('helpToggle'); if(ht) window.SelfBikeTips.registerToggle(ht); }
   if(new URLSearchParams(location.search).has('demo')) el('demoStart').onclick();
