@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.32 · Dezember 2026
+- 🇬🇧 PDF report now flags an ID conflict even when the control unit returns no valid bike ID: if the control unit responds but is not paired to this bike (swapped or retrofitted), the report shows "parts do not match" instead of staying silent. Until now this only showed on screen, not in the PDF. All 13 languages.
+- 🇩🇪 PDF-Bericht meldet den ID-Konflikt jetzt auch, wenn die Bedieneinheit keine gültige Bike-ID liefert: Antwortet die Bedieneinheit, ist aber nicht zu diesem Rad eingelernt (getauscht oder nachgerüstet), steht im Bericht „Teile passen nicht zusammen" statt bisher nichts. Vorher war das nur am Bildschirm sichtbar, nicht im PDF. Alle 13 Sprachen.
+
+---
+
 ## 1.11.31 · Dezember 2026
 - 🇬🇧 Winter battery tip rewritten with more precise advice: cool & dry storage is fine (even light frost down to about −10 °C does no harm), charge to 30–60 %, let a cold battery acclimatise 2–3 h before charging, and the risky direction is warm→cold, not cold→warm. The tip now also appears on the BES2 page, in all 13 languages.
 - 🇩🇪 Winter-Akkutipp mit genaueren Infos überarbeitet: kühl & trocken lagern ist in Ordnung (auch leichter Frost bis etwa −10 °C schadet nicht), auf 30–60 % laden, kalten Akku vor dem Laden 2–3 h akklimatisieren lassen, und heikel ist warm→kalt, nicht kalt→warm. Der Tipp erscheint jetzt auch auf der BES2-Seite, in allen 13 Sprachen.
