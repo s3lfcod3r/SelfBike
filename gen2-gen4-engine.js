@@ -266,7 +266,7 @@ async function scan(){
     // aufs echte Engine-Modell zeigen, sonst zeigte „Mein E-Bike" nach dem Lesen weiter die Demo.
     window.__model=model;
     el('scan').disabled=true; const s2d=el('scan2'); if(s2d)s2d.disabled=true;
-    PROG.t=0; PROG.d=0; SEEDS.length=0; DTC_CACHE=null; progOpen('eBike wird ausgelesen …');
+    PROG.t=0; PROG.d=0; SEEDS.length=0; DTC_CACHE=null; progOpen('E-Bike wird ausgelesen …');
     progMsg('Schlüssel-Dienst prüfen …'); setStatus('Schlüssel-Dienst prüfen …','busy');
     if(!(await keyServiceOk())) throw new Error('Schlüssel-Dienst nicht erreichbar');
     // „Erneut auslesen" nach USB-Abgang: alten, toten Geräte-Zugriff erkennen und verwerfen → unten frisch anfordern
@@ -364,7 +364,7 @@ function render(){
   // Banner
   h+=`<div class="banner">`;
   h+=`
-    <div class="eyebrow">${esc(str('M','5b7c')||'eBike')} · ${esc(str('A','5b7c')||'')} · ${esc(str('D','5b7c')||'')}</div>
+    <div class="eyebrow">${esc(str('M','5b7c')||'E-Bike')} · ${esc(str('A','5b7c')||'')} · ${esc(str('D','5b7c')||'')}</div>
     <div class="frame">${esc(frame)}</div>
     <div class="sub">Modell-ID ${esc(str('M','0180')||'—')} · Motor-Nr. ${esc(str('M','014a')||'—')}</div>
     <div class="odo"><div class="num">${odo==null?'—':nf(odo,1)}</div><div class="unit">km Gesamtlaufleistung</div></div>

@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.36 · Dezember 2026
+- 🇬🇧 Consistency: German generic references now consistently spelled "E-Bike" in both systems (BES2 and BES3); Bosch product names (eBike Lock, eBike ABS, Bosch eBike Systems) keep their original spelling. Other languages unchanged.
+- 🇩🇪 Konsistenz: Generische Erwähnungen heißen im Deutschen jetzt durchgängig „E-Bike" in beiden Systemen (BES2 und BES3); Bosch-Produktnamen (eBike Lock, eBike ABS, Bosch eBike Systems) bleiben in ihrer Schreibweise. Andere Sprachen unverändert.
+
+---
+
 ## 1.11.35 · Dezember 2026
 - 🇬🇧 The header now shows "Last read: <date/time>" after a readout, in both systems (BES2 and BES3), in all 13 languages. Added a release-time i18n check (tools/check-i18n.mjs) that verifies every language is complete.
 - 🇩🇪 Der Kopf zeigt jetzt „Zuletzt gelesen: <Datum/Uhrzeit>" nach dem Auslesen, in beiden Systemen (BES2 und BES3), in allen 13 Sprachen. i18n-Vollständigkeits-Check fürs Release ergänzt (tools/check-i18n.mjs).
