@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.35 · Dezember 2026
+- 🇬🇧 The header now shows "Last read: <date/time>" after a readout, in both systems (BES2 and BES3), in all 13 languages. Added a release-time i18n check (tools/check-i18n.mjs) that verifies every language is complete.
+- 🇩🇪 Der Kopf zeigt jetzt „Zuletzt gelesen: <Datum/Uhrzeit>" nach dem Auslesen, in beiden Systemen (BES2 und BES3), in allen 13 Sprachen. i18n-Vollständigkeits-Check fürs Release ergänzt (tools/check-i18n.mjs).
+
+---
+
 ## 1.11.34 · Dezember 2026
 - 🇬🇧 Error banner now uses the language system in both systems (message, "support package" button, aria-label) instead of hardcoded German. Long bike names in the header wrap to two lines instead of being cut off. Filled a localisation gap: 84 previously German-only strings (fault-memory clearing, ride modes, bike categories, session log and more) are now translated in all 13 languages.
 - 🇩🇪 Fehler-Banner läuft jetzt in beiden Systemen übers Sprachsystem (Meldung, „Support-Paket"-Knopf, aria-label) statt fest auf Deutsch. Lange Fahrradnamen im Kopf brechen auf zwei Zeilen um, statt abgeschnitten zu werden. Übersetzungslücke geschlossen: 84 bisher nur deutsche Texte (Fehlerspeicher löschen, Fahrmodi, Fahrrad-Kategorien, Protokoll u. a.) sind jetzt in allen 13 Sprachen übersetzt.

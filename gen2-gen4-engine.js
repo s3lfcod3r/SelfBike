@@ -296,7 +296,7 @@ async function scan(){
     try{ DTC_CACHE = await readDTC(); }catch(e){ DTC_CACHE=null; }
     progMsg('Werte dekodieren …'); setStatus('Werte dekodieren …','busy'); await decodeAll();
     PROG.d=PROG.t; progTick();
-    setStatus('fertig ✓','on'); render();
+    window.__readTs=Date.now(); setStatus('fertig ✓','on'); render();
     try{ if(typeof window.__afterRead==='function') window.__afterRead(); }catch(e){}
     progFinish('ok','Auslesen fertig ✓', true); progMsg('Alle Werte stehen bereit. Protokoll kannst du unten speichern.');
   }catch(e){ setStatus('Fehler: '+e.message,'err'); log(e.message,'no'); try{ if(typeof window.recordError==='function') window.recordError('auslesen', e.message); }catch(_){ } progFinish('err','Fehler beim Auslesen',false); progMsg(e.message); }

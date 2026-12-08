@@ -1,5 +1,5 @@
 // Seiten-Logik der BES2-Seite (früher inline in gen2-gen4.html; ausgelagert wegen CSP – Änderungen HIER, nicht im HTML).
-import { LANGS, t, setLang, detectLang, applyStatic } from './lib/i18n.js';
+import { LANGS, t, setLang, detectLang, applyStatic, fmtDateTime } from './lib/i18n.js';
 import { VERSION, CHANGELOG_URL } from './lib/version.js';
 window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
 (function(){
@@ -281,7 +281,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   el('discSheet').onclick=e=>{ if(e.target===el('discSheet')) closeDisc(); };
   el('demoStart').onclick=()=>{ runDemo(); };
   function runDemo(){
-    const m=el('prog'); if(!m){ window.__model=DEMO(); buildHome(); return; }
+    const m=el('prog'); if(!m){ window.__model=DEMO(); window.__readTs=Date.now(); buildHome(); return; }
     const arc=el('progArc'), pct=el('progPct'), RC=326.7;
     el('progTitle').textContent=tb('reading');
     el('progKofi').classList.remove('show'); el('progDone').style.display='none';
@@ -296,7 +296,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       if(arc) arc.style.strokeDashoffset=(RC*(1-p/100)).toFixed(1);
       if(pct) pct.textContent=p+'%';
       if(s[0]) el('progStat').textContent=s[0]+' …';
-      if(++i>=steps.length){ clearInterval(tmr); setTimeout(()=>{ window.__model=DEMO(); buildHome();
+      if(++i>=steps.length){ clearInterval(tmr); setTimeout(()=>{ window.__model=DEMO(); window.__readTs=Date.now(); buildHome();
         // Wie beim echten Auslesen abschließen: „fertig ✓" + Ko-fi-Karte + „Fertig"-Knopf. Fenster bleibt offen,
         // der Nutzer schließt es mit „Fertig" (progDone → progClose). Vorher wurde hier nur geschlossen → keine Ko-fi-Karte.
         if(typeof window.__progFinish==='function'){ window.__progFinish('ok','Auslesen fertig ✓', true); if(typeof window.__progMsg==='function') window.__progMsg('Alle Werte stehen bereit. Protokoll kannst du unten speichern.'); }
@@ -345,7 +345,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const cyc=(num('A','0312')||0)+(num('A','0313')||0), mcell=num('A','07a1'), mcellMax=num('A','0610');
     const assist=num('M','0143'), dmax=num('M','0210'), manip=num('M','0272');
     const bike=str('M','5b7c')||str('M','0181')||'Dein eBike';
-    el('pageTitle').textContent=bike; el('pageSub').textContent=t('ui.homeSub');
+    el('pageTitle').textContent=bike; el('pageSub').textContent=window.__readTs?t('ui.lastRead',{time:fmtDateTime(window.__readTs)}):t('ui.homeSub');
     el('conn').className='conn on'; el('connText').textContent=t('conn.on');
     el('demoBadge').classList.toggle('hidden', !M().__demo);
     const ok=(manip===0||manip==null);
