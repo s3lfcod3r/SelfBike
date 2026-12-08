@@ -13,7 +13,7 @@
 // WICHTIG: Bei jedem Web-Release den Cache-Namen mit hochziehen (am einfachsten die Version).
 // Nur so bemerkt der Service Worker eine neue Fassung, lädt ALLE Dateien frisch vor und wirft den
 // alten Cache weg. Ohne Änderung hier bleiben App-Nutzer ewig auf dem alten, eingefrorenen Stand.
-const CACHE = 'selfbike-1.11.32';
+const CACHE = 'selfbike-1.11.33';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

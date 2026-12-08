@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.33 · Dezember 2026
+- 🇬🇧 Service tile in the PDF report now also shows a service due by date only: if only a date is set (no kilometres), the tile shows the date and "in X days" / "X days overdue" instead of "none, not set". Affects both systems (BES2 and BES3). All 13 languages.
+- 🇩🇪 Service-Kachel im PDF-Bericht zeigt jetzt auch einen reinen Datums-Service: Ist nur ein Datum gesetzt (keine Kilometer), steht in der Kachel das Datum und „in X Tagen" / „seit X Tagen fällig" statt „keiner, nicht eingestellt". Betrifft beide Systeme (BES2 und BES3). Alle 13 Sprachen.
+
+---
+
 ## 1.11.32 · Dezember 2026
 - 🇬🇧 PDF report now flags an ID conflict even when the control unit returns no valid bike ID: if the control unit responds but is not paired to this bike (swapped or retrofitted), the report shows "parts do not match" instead of staying silent. Until now this only showed on screen, not in the PDF. All 13 languages.
 - 🇩🇪 PDF-Bericht meldet den ID-Konflikt jetzt auch, wenn die Bedieneinheit keine gültige Bike-ID liefert: Antwortet die Bedieneinheit, ist aber nicht zu diesem Rad eingelernt (getauscht oder nachgerüstet), steht im Bericht „Teile passen nicht zusammen" statt bisher nichts. Vorher war das nur am Bildschirm sichtbar, nicht im PDF. Alle 13 Sprachen.

@@ -802,7 +802,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const useTable2=useRows.length?{head:[T('mode'),T('colDist'),T('colEnergy'),T('colCons')], rows:useRows, foot:[T('totalModes'), nf(totD/1000,totD<1000000?1:0)+' km', fmtE2(totEwh), whkm2(totEwh,totD)]}:null;
     const n={
       sys:'bes2', bike:typed||null, created:new Date(), km, motorHours:num('M','016b'),
-      manip, speed, wheel, bat, dates, match, theft, faults:{list, unread:readable===0}, service:{km:serviceKm>0?serviceKm:null},
+      manip, speed, wheel, bat, dates, match, theft, faults:{list, unread:readable===0}, service:{km:serviceKm>0?serviceKm:null, date:(svcY>0)?new Date(svcY<100?2000+svcY:svcY,(svcM||1)-1,svcD||1).getTime():null},
       bikeL:[[T('brandModel'), typed||'—'], [T('built'), dates[0].v?R.ym(dates[0].v):null], gen?[T('motorGen'), gen]:null, [T('assistTo'), speed.assist!=null?nf(speed.assist,speed.assist%1?1:0)+' km/h':null]],
       bikeR:[[T('wheel'), (wheel.oem&&wheel.user)?nf(wheel.oem)+' / '+nf(wheel.user)+' mm':null, (wheel.oem&&wheel.user&&wheel.user<wheel.oem*0.995)?'warn':''], [T('powerNom'), num('M','014e')!=null?nf(num('M','014e'))+' W':null], [T('walk'), num('M','0125')!=null?(num('M','0125')?T('on'):T('off')):null], [T('bikeNo'), val('M','0181')]],
       comps:[
@@ -820,7 +820,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       // Zusatzakku-Gesundheit (nur bei 2 Akkus): dieselben Zeilen wie Akku 1 (ohne Dual-Ready). Fehlt ein Wert → entfällt.
       batRows2:hasA2?[sohP2!=null?[T('tBat'),nf(Math.round(sohP2))+' %',sohP2>=80?'ok':sohP2>=70?'warn':'bad']:null, [T('cyclesL'),cyc2!=null?nf(cyc2,1):null], [T('tempMM'),(num('A2','0224')!=null&&num('A2','0222')!=null)?nf(num('A2','0224'))+' / '+nf(num('A2','0222'))+' °C':null], [T('minCell'),num('A2','07a0')!=null?nf(num('A2','07a0'),2)+' V':null], [T('cellDiff'),num('A2','da10')!=null?nf(num('A2','da10'),3)+' V':null], [T('capacity'),num('A2','02a0')!=null?nf(num('A2','02a0'))+' Wh':null]].filter(Boolean):[],
       setRows:[[T('light'),lightCap], [T('lightAuto'),val('M','0211',0)], [T('lightPow'),lightWatt!=null?nf(lightWatt,1)+' W':null], [T('language'),val('D','0252')||val('D','024a')], [T('unit'),val('D','0253')||val('D','024b')], [T('clock'),val('D','0243')], [T('autoOff'),num('D','024d')!=null?nf(num('D','024d'))+' min':null], [T('startGear'),num('M','0225')?nf(num('M','0225')):null]],
-      svcRows:[[T('svcNext'),serviceKm>0?T('svcAt',{k:nf(serviceKm)})+(svcDate?' · '+T('svcOn',{d:svcDate}):''):T('tSvcNoneSub')], [T('svcHist'),hist?T('svcHistN',{n:hist}):T('svcHistNone')]],
+      svcRows:[[T('svcNext'),[serviceKm>0?T('svcAt',{k:nf(serviceKm)}):null, svcDate?T('svcOn',{d:svcDate}):null].filter(Boolean).join(' · ')||T('tSvcNoneSub')], [T('svcHist'),hist?T('svcHistN',{n:hist}):T('svcHistNone')]],
     };
     const html=R.build(n,{lang:L, theme, ver:VERSION, logo:new URL('brand/favicon-192.png',location.href).href,
       fileTitle:'SelfBike '+(typed?typed+' ':'')+new Date().toISOString().slice(0,10)});
