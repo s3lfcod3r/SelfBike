@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.37 · Dezember 2026
+- 🇬🇧 Service page now clearly notes that entering a service only resets the service reminder in the display and is not proof that a service was carried out (both systems, all 13 languages).
+- 🇩🇪 Die Service-Seite weist jetzt klar darauf hin, dass das Eintragen eines Service nur die Service-Erinnerung im Display zurücksetzt und kein Nachweis für einen durchgeführten Service ist (beide Systeme, alle 13 Sprachen).
+
+---
+
 ## 1.11.36 · Dezember 2026
 - 🇬🇧 Consistency: German generic references now consistently spelled "E-Bike" in both systems (BES2 and BES3); Bosch product names (eBike Lock, eBike ABS, Bosch eBike Systems) keep their original spelling. Other languages unchanged.
 - 🇩🇪 Konsistenz: Generische Erwähnungen heißen im Deutschen jetzt durchgängig „E-Bike" in beiden Systemen (BES2 und BES3); Bosch-Produktnamen (eBike Lock, eBike ABS, Bosch eBike Systems) bleiben in ihrer Schreibweise. Andere Sprachen unverändert.

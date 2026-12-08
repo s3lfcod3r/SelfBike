@@ -759,7 +759,8 @@ const PAGES = {
           <div class="row static hidden" id="dateRow"><span class="t">${esc(t('ui.svcDate'))}</span><input class="numin" id="dateIn" type="date"></div>
         </div>
         ${saveBtn()}
-        <button class="btn-text red" id="del" data-tip="tip.svcDelete">${esc(t('ui.svcDelete'))}</button>`,
+        <button class="btn-text red" id="del" data-tip="tip.svcDelete">${esc(t('ui.svcDelete'))}</button>
+        <p class="foot">${esc(t('svc.reminderNote'))}</p>`,
       bind() {
         const upd = () => {
           $('kmRow').classList.toggle('hidden', !$('byKm').checked);
