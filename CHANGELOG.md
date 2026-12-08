@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.34 · Dezember 2026
+- 🇬🇧 Error banner now uses the language system in both systems (message, "support package" button, aria-label) instead of hardcoded German. Long bike names in the header wrap to two lines instead of being cut off. Filled a localisation gap: 84 previously German-only strings (fault-memory clearing, ride modes, bike categories, session log and more) are now translated in all 13 languages.
+- 🇩🇪 Fehler-Banner läuft jetzt in beiden Systemen übers Sprachsystem (Meldung, „Support-Paket"-Knopf, aria-label) statt fest auf Deutsch. Lange Fahrradnamen im Kopf brechen auf zwei Zeilen um, statt abgeschnitten zu werden. Übersetzungslücke geschlossen: 84 bisher nur deutsche Texte (Fehlerspeicher löschen, Fahrmodi, Fahrrad-Kategorien, Protokoll u. a.) sind jetzt in allen 13 Sprachen übersetzt.
+
+---
+
 ## 1.11.33 · Dezember 2026
 - 🇬🇧 Service tile in the PDF report now also shows a service due by date only: if only a date is set (no kilometres), the tile shows the date and "in X days" / "X days overdue" instead of "none, not set". Affects both systems (BES2 and BES3). All 13 languages.
 - 🇩🇪 Service-Kachel im PDF-Bericht zeigt jetzt auch einen reinen Datums-Service: Ist nur ein Datum gesetzt (keine Kilometer), steht in der Kachel das Datum und „in X Tagen" / „seit X Tagen fällig" statt „keiner, nicht eingestellt". Betrifft beide Systeme (BES2 und BES3). Alle 13 Sprachen.

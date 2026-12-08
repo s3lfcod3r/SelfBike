@@ -109,15 +109,15 @@ function showErrBanner() {
   if ($('errBanner')) return;
   const b = document.createElement('div'); b.id = 'errBanner';
   b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:1200;background:var(--self-bg-2,#161b22);border:1px solid var(--self-red,#f85149);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.45);color:var(--self-text,#eef4f7)';
-  b.innerHTML = '<span style="font-size:13px;line-height:1.35">⚠️ Etwas ist schiefgelaufen. Erstelle ein <b>Support-Paket</b> — dann können wir helfen.</span>'
-    + '<span style="display:flex;gap:6px;flex-shrink:0"><button id="errSup" data-tip="tip.errSup" style="background:var(--self-red,#f85149);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer">Support-Paket</button>'
-    + '<button id="errX" aria-label="schließen" data-tip="tip.close" style="background:transparent;color:var(--self-text-2,#8a9caa);border:0;font-size:18px;line-height:1;cursor:pointer;padding:0 4px">×</button></span>';
+  b.innerHTML = '<span style="font-size:13px;line-height:1.35">⚠️ ' + t('err.banner') + '</span>'
+    + '<span style="display:flex;gap:6px;flex-shrink:0"><button id="errSup" data-tip="tip.errSup" style="background:var(--self-red,#f85149);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer">' + t('err.pack') + '</button>'
+    + '<button id="errX" aria-label="' + t('ui.close') + '" data-tip="tip.close" style="background:transparent;color:var(--self-text-2,#8a9caa);border:0;font-size:18px;line-height:1;cursor:pointer;padding:0 4px">×</button></span>';
   document.body.appendChild(b);
   $('errSup').onclick = () => { b.remove(); openSupport(); };
   $('errX').onclick = () => b.remove();
 }
-window.addEventListener('error', (e) => recordError('js', (e && e.message) || 'Fehler'));
-window.addEventListener('unhandledrejection', (e) => recordError('promise', (e && e.reason && (e.reason.message || e.reason)) || 'Fehler'));
+window.addEventListener('error', (e) => recordError('js', (e && e.message) || t('err.generic')));
+window.addEventListener('unhandledrejection', (e) => recordError('promise', (e && e.reason && (e.reason.message || e.reason)) || t('err.generic')));
 
 // ---------- Kopf, Tabs ----------
 

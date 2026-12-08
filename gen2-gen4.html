@@ -24,7 +24,7 @@
   header.big { display: flex; align-items: center; gap: 12px; padding: calc(14px + env(safe-area-inset-top)) 2px 12px; }
   .hlogo { width: 40px; height: 40px; flex: none; }
   .htext { flex: 1; min-width: 0; }
-  .htext h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .htext h1 { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
   .hright { display: flex; align-items: center; gap: 8px; flex: none; font-size: 13px; color: var(--self-text-3); }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
   .conn.on { color: var(--self-green); } .conn.busy { color: var(--self-yellow); }

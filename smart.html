@@ -29,7 +29,7 @@
   .backbtn svg { width: 16px; height: 16px; }
   @media (max-width: 400px) { .backbtn span { display: none; } .backbtn { padding: 6px 8px; } }
   .htext { flex: 1; min-width: 0; }
-  .htext h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .htext h1 { overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
   .hright { display: flex; align-items: center; gap: 8px; flex: none; font-size: 13px; color: var(--self-text-3); }
   .hright .langsel { margin-left: 4px; }
   @media (max-width: 380px) { .hright #connText { display: none; } }
