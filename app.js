@@ -31,6 +31,7 @@ let reader = null;
 let rows = [];
 let S = {};
 let faults = [];
+let lastRead = null;
 let busy = false;
 let blocked = false;   // nach unklarem Schreibversuch
 let demo = false;
@@ -136,7 +137,7 @@ document.querySelector('.backbtn')?.addEventListener('click', (e) => { if (tab =
 function renderHead() {
   $('pageTitle').textContent = tab === 'home' && rows.length
     ? ([txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim() || t('ui.home')) : t(TITLES[tab]);
-  $('pageSub').textContent = tab !== 'home' ? '' : (rows.length ? t('ui.homeSub') : 'BES3');
+  $('pageSub').textContent = tab !== 'home' ? '' : (rows.length ? (lastRead ? t('ui.lastRead', { time: fmtDateTime(lastRead) }) : t('ui.homeSub')) : 'BES3');
   $('conn').className = `conn ${busy ? 'busy' : usb ? 'on' : ''}`;
   $('connText').textContent = t(busy ? 'conn.busy' : usb ? 'conn.on' : 'conn.off');
   $('demoBadge').classList.toggle('hidden', !demo);
@@ -1228,6 +1229,7 @@ async function saveBackup(change, onStatus = () => {}) {
 // neu gelesen werden nur die geänderten Werte.
 async function refreshChanged(plan, fresh) {
   rows = fresh.slice();
+  lastRead = new Date();
   for (const key of new Set(plan.steps.filter((s) => !s.write).map((s) => s.key))) {
     const i = rows.findIndex((r) => r.key === key);
     const row = await reader.readPoint(READ_PLAN.find((p) => p.key === key));
@@ -1837,6 +1839,7 @@ async function refresh() {
   }
   releaseWake();
   busy = false;
+  lastRead = new Date();
   if (!demo) { addSnapshot(snapshotFromRows(rows, new Date())); try { const nm = [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim(); archiveProto('smart', nm, diagText()); } catch (e) {} }
   if (!demo) { try { window.sbReadStat && window.sbReadStat('smart', lang()); } catch (e) {} }
   renderAll();
