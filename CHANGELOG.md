@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.41 · Dezember 2026
+- 🇬🇧 Help & FAQ is now available in Hungarian too – it was the only language still missing, so the whole FAQ is now in all 13 languages.
+- 🇩🇪 Hilfe & FAQ gibt es jetzt auch auf Ungarisch – es war die einzige noch fehlende Sprache, damit ist die komplette FAQ jetzt in allen 13 Sprachen.
+
+---
+
 ## 1.11.40 · Dezember 2026
 - 🇬🇧 Help & FAQ: new entry "The connection drops in the middle of reading out" (disconnect the phone app's Bluetooth, use a short good data cable, plug directly into a USB port, keep the display awake) plus a more detailed cable recommendation. 12 languages.
 - 🇩🇪 Hilfe & FAQ: neuer Punkt „Die Verbindung bricht mitten im Auslesen ab" (Bluetooth der Handy-App trennen, kurzes gutes Datenkabel, direkt an einen USB-Port, Display wach lassen) und eine ausführlichere Kabel-Empfehlung. 12 Sprachen.
