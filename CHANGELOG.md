@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.38 · Dezember 2026
+- 🇬🇧 Connect screen now adds a tip to disconnect the phone app's Bluetooth link to the bike before reading, so the readout doesn't stall (both systems, all 13 languages). Prompted by a forum report on a COBI bike.
+- 🇩🇪 Verbinden-Bildschirm weist jetzt darauf hin, vor dem Auslesen die Bluetooth-Verbindung der Handy-App zum Rad zu trennen, damit das Auslesen nicht stockt (beide Systeme, alle 13 Sprachen). Angeregt durch eine Forum-Rückmeldung zu einem COBI-Bike.
+
+---
+
 ## 1.11.37 · Dezember 2026
 - 🇬🇧 Service page now clearly notes that entering a service only resets the service reminder in the display and is not proof that a service was carried out (both systems, all 13 languages).
 - 🇩🇪 Die Service-Seite weist jetzt klar darauf hin, dass das Eintragen eines Service nur die Service-Erinnerung im Display zurücksetzt und kein Nachweis für einen durchgeführten Service ist (beide Systeme, alle 13 Sprachen).
