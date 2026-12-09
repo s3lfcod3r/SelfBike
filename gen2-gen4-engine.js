@@ -311,8 +311,8 @@ const PROG_RC=2*Math.PI*52;
 function progSet(frac,kind){ const f=Math.max(0,Math.min(1,frac||0)); const a=el('progArc'); if(a){ a.style.strokeDashoffset=(PROG_RC*(1-f)).toFixed(1); a.style.stroke=kind==='err'?'var(--self-red)':kind==='warn'?'var(--self-yellow)':'var(--self-teal-bright)'; } const p=el('progPct'); if(p)p.textContent=Math.round(f*100)+'%'; }
 function progTick(){ if(PROG.t)progSet(PROG.d/PROG.t); }
 function progMsg(txt){ const s=el('progStat'); if(s)s.textContent=txt||''; }
-function progOpen(title){ const m=el('prog'); if(!m)return; el('progTitle').textContent=title||'Auslesen …'; progMsg(''); el('progKofi').classList.remove('show'); el('progDone').style.display='none'; progSet(0); m.classList.add('open'); }
-function progFinish(kind,title,kofi){ if(title&&el('progTitle'))el('progTitle').textContent=title; progSet(kind==='err'?(PROG.t?PROG.d/PROG.t:0):1,kind); if(el('progKofi'))el('progKofi').classList.toggle('show',!!kofi); if(el('progDone'))el('progDone').style.display=''; }
+function progOpen(title){ const m=el('prog'); if(!m)return; el('progTitle').textContent=title||'Auslesen …'; progMsg(''); el('progKofi').classList.remove('show'); el('progDone').style.display='none'; { const h=el('progHelp'); if(h) h.style.display='none'; } progSet(0); m.classList.add('open'); }
+function progFinish(kind,title,kofi){ if(title&&el('progTitle'))el('progTitle').textContent=title; progSet(kind==='err'?(PROG.t?PROG.d/PROG.t:0):1,kind); if(el('progKofi'))el('progKofi').classList.toggle('show',!!kofi); if(el('progDone'))el('progDone').style.display=''; { const h=el('progHelp'); if(h) h.style.display=(kind==='err')?'':'none'; } }
 function progClose(){ const m=el('prog'); if(m)m.classList.remove('open'); var f=window.__afterReadContrib; if(f){ window.__afterReadContrib=null; setTimeout(function(){ try{ f(); }catch(e){} }, 250); } }
 // Für die Aktions-Handler in gen2-gen4.html (eigenes Skript), damit auch Schreiben/Löschen/Wiederherstellen
 // mit demselben „erledigt + Ko-fi“-Abschluss enden wie das Auslesen, statt nur mit einem kurzen Toast.
