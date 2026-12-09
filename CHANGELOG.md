@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.40 · Dezember 2026
+- 🇬🇧 Help & FAQ: new entry "The connection drops in the middle of reading out" (disconnect the phone app's Bluetooth, use a short good data cable, plug directly into a USB port, keep the display awake) plus a more detailed cable recommendation. 12 languages.
+- 🇩🇪 Hilfe & FAQ: neuer Punkt „Die Verbindung bricht mitten im Auslesen ab" (Bluetooth der Handy-App trennen, kurzes gutes Datenkabel, direkt an einen USB-Port, Display wach lassen) und eine ausführlichere Kabel-Empfehlung. 12 Sprachen.
+
+---
+
 ## 1.11.39 · Dezember 2026
 - 🇬🇧 When connecting or reading out fails (or the browser isn't supported), the connect/progress screen now shows a clear note linking to the Help & FAQ, so fewer people get stuck (both systems, all 13 languages).
 - 🇩🇪 Wenn das Verbinden oder Auslesen fehlschlägt (oder der Browser nicht unterstützt wird), zeigt der Verbinden-/Fortschritts-Bildschirm jetzt einen klaren Hinweis mit Link zur Hilfe & FAQ, damit weniger Leute hängenbleiben (beide Systeme, alle 13 Sprachen).
