@@ -1859,6 +1859,7 @@ async function refresh() {
 async function connectWith(u, isDemo) {
   busy = true;
   demo = isDemo;
+  $('connFail')?.classList.add('hidden');
   renderHead();
   $('connect').disabled = true;
   $('pageSub').textContent = t('msg.connecting', { name: u.device.productName });
@@ -1878,6 +1879,7 @@ async function connectWith(u, isDemo) {
     log(`Fehler: ${e.message}`);
     await disconnect();
     toast(`${t('msg.connectFailed', { error: e.message })}${/claim/i.test(e.message) ? ' ' + t('msg.busyHint') : ''}`, 'err');
+    $('connFail')?.classList.remove('hidden');
   }
   busy = false;
   $('connect').disabled = !usbUsable();
@@ -2030,6 +2032,7 @@ if (isIos()) {
   $('insecure').textContent = t('msg.insecure', { link: `https://${location.hostname}:8094${location.pathname}` });
   $('insecure').classList.remove('hidden');
 }
+if (!$('insecure').classList.contains('hidden')) $('connFail')?.classList.remove('hidden');
 renderAll();
 // Winter-Hinweis (Akkupflege) auf der Startseite: automatisch 1. Okt–31. März, pro Saison wegklickbar.
 function initWinterTip() {

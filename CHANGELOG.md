@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.39 · Dezember 2026
+- 🇬🇧 When connecting or reading out fails (or the browser isn't supported), the connect/progress screen now shows a clear note linking to the Help & FAQ, so fewer people get stuck (both systems, all 13 languages).
+- 🇩🇪 Wenn das Verbinden oder Auslesen fehlschlägt (oder der Browser nicht unterstützt wird), zeigt der Verbinden-/Fortschritts-Bildschirm jetzt einen klaren Hinweis mit Link zur Hilfe & FAQ, damit weniger Leute hängenbleiben (beide Systeme, alle 13 Sprachen).
+
+---
+
 ## 1.11.38 · Dezember 2026
 - 🇬🇧 Connect screen now adds a tip to disconnect the phone app's Bluetooth link to the bike before reading, so the readout doesn't stall (both systems, all 13 languages). Prompted by a forum report on a COBI bike.
 - 🇩🇪 Verbinden-Bildschirm weist jetzt darauf hin, vor dem Auslesen die Bluetooth-Verbindung der Handy-App zum Rad zu trennen, damit das Auslesen nicht stockt (beide Systeme, alle 13 Sprachen). Angeregt durch eine Forum-Rückmeldung zu einem COBI-Bike.
