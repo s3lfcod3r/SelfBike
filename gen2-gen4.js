@@ -280,7 +280,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   el('discCheck').onchange=e=>{ el('discAccept').disabled=!e.target.checked; };
   el('discAccept').onclick=()=>{ closeDisc(); doScan(); }; /* nichts speichern – immer neu zustimmen */
   el('discSheet').onclick=e=>{ if(e.target===el('discSheet')) closeDisc(); };
-  el('demoStart').onclick=()=>{ runDemo(); };
+  el('demoStart').onclick=()=>{ showConnectHint(()=>runDemo()); };
   function runDemo(){
     const m=el('prog'); if(!m){ window.__model=DEMO(); window.__readTs=Date.now(); buildHome(); return; }
     const arc=el('progArc'), pct=el('progPct'), RC=326.7;
