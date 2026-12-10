@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.45 · Dezember 2026
+- 🇬🇧 Start page: the APK button now shows the green Android robot instead of a small download arrow, so the Android app is easier to spot.
+- 🇩🇪 Startseite: Der APK-Knopf zeigt jetzt das grüne Android-Männchen statt des kleinen Download-Pfeils – so findet man die Android-App leichter.
+
+---
+
 ## 1.11.44 · Dezember 2026
 - 🇬🇧 Fixed: the in-app Android APK link and the update hint now point to the latest app version (1.0.2) instead of 1.0.1 – re-downloading gives the current app, and older app users see the update hint again.
 - 🇩🇪 Fehler behoben: Der In-App-Link zur Android-APK und der Update-Hinweis zeigen jetzt auf die neueste App-Version (1.0.2) statt 1.0.1 – beim Neu-Laden gibt's die aktuelle App, und ältere App-Nutzer sehen wieder den Update-Hinweis.
