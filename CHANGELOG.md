@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.42 · Dezember 2026
+- 🇬🇧 Before connecting, a one-time hint now explains how to connect: a PC/laptop is easiest, a phone needs an OTG adapter, and always use a real data cable – with example links for the adapter and cables. Both systems, 13 languages, dismissible.
+- 🇩🇪 Vor dem Verbinden erklärt jetzt ein einmaliger Hinweis, wie man sich verbindet: PC/Laptop am einfachsten, am Handy braucht man einen OTG-Adapter, und immer ein echtes Datenkabel – mit Beispiel-Links für Adapter und Kabel. Beide Systeme, 13 Sprachen, ausblendbar.
+
+---
+
 ## 1.11.41 · Dezember 2026
 - 🇬🇧 Help & FAQ is now available in Hungarian too – it was the only language still missing, so the whole FAQ is now in all 13 languages.
 - 🇩🇪 Hilfe & FAQ gibt es jetzt auch auf Ungarisch – es war die einzige noch fehlende Sprache, damit ist die komplette FAQ jetzt in allen 13 Sprachen.

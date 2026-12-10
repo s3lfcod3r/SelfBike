@@ -8,6 +8,7 @@ import {
   readAll, byKey, heartbeat, planLight, planService, planDisplay, planPorts, planRestore, startModeOptions, applyPlan, guardedKeys, LIGHT_MODES,
 } from './lib/bike-writer.js';
 import { DemoUsb } from './lib/demo-usb.js';
+import { showConnectHint } from './lib/connect-hint.js';
 import { savePending, loadPending, clearPending, checkPending, batteryChecks, rangeEstimate, fullCycles } from './lib/care.js';
 import { createBackup, backupFileName, pickBackupFile, writeBackupFile, parseBackup, recordOutcome, storedBackups, usesSavePicker } from './lib/backup.js';
 import { readFaults, readFaultSource, FAULT_SOURCES, decodeFaultReply } from './lib/diagnostics.js';
@@ -1896,7 +1897,7 @@ const isIos = () =>
 // (nicht iOS, navigator.usb vorhanden – z. B. fehlt es in Firefox –, und sicherer Kontext).
 const usbUsable = () => !isIos() && 'usb' in navigator && window.isSecureContext;
 
-$('connect').onclick = () => { showDisclaimer(doConnect); }; // Rechtshinweis bei JEDEM Verbinden
+$('connect').onclick = () => { showConnectHint(() => showDisclaimer(doConnect)); }; // Kabel-Hinweis (einmalig) → Rechtshinweis bei JEDEM Verbinden
 async function doConnect() {
   if (isIos()) return toast(t('msg.iosBlocked'), 'err');
   if (!('usb' in navigator)) return toast(t('msg.noWebusb'), 'err');
