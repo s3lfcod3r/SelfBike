@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.44 · Dezember 2026
+- 🇬🇧 Fixed: the in-app Android APK link and the update hint now point to the latest app version (1.0.2) instead of 1.0.1 – re-downloading gives the current app, and older app users see the update hint again.
+- 🇩🇪 Fehler behoben: Der In-App-Link zur Android-APK und der Update-Hinweis zeigen jetzt auf die neueste App-Version (1.0.2) statt 1.0.1 – beim Neu-Laden gibt's die aktuelle App, und ältere App-Nutzer sehen wieder den Update-Hinweis.
+
+---
+
 ## 1.11.43 · Dezember 2026
 - 🇬🇧 The connect hint now also appears once when you tap "Try without a bike" (demo), not only on Connect – so the guidance is seen even when just trying things out.
 - 🇩🇪 Der Verbinden-Hinweis erscheint jetzt einmalig auch beim Tippen auf „Ohne Fahrrad ausprobieren" (Demo), nicht nur beim Verbinden – so sieht man die Anleitung auch beim bloßen Ausprobieren.
