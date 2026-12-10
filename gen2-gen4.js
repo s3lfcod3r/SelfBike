@@ -1,6 +1,7 @@
 // Seiten-Logik der BES2-Seite (früher inline in gen2-gen4.html; ausgelagert wegen CSP – Änderungen HIER, nicht im HTML).
 import { LANGS, t, setLang, detectLang, applyStatic, fmtDateTime } from './lib/i18n.js';
 import { VERSION, CHANGELOG_URL } from './lib/version.js';
+import { showConnectHint } from './lib/connect-hint.js';
 window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
 (function(){
   const DECODE_WORKER='https://bike-decode.s3lfcod3r.workers.dev';
@@ -274,7 +275,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function discAccepted(){ try{ const d=JSON.parse(localStorage.getItem('selfbike-disclaimer')); return !!(d&&d.v===1); }catch(e){ return false; } }
   function openDisc(readOnly){ el('discGate').style.display=readOnly?'none':''; el('discCheck').checked=false; el('discAccept').disabled=true; el('discSheet').classList.add('open'); const b=el('discSheet').querySelector('.dbody'); if(b)b.scrollTop=0; }
   function closeDisc(){ el('discSheet').classList.remove('open'); }
-  async function connect(){ openDisc(); } /* Rechtshinweis kommt bei JEDEM Verbinden */
+  function connect(){ showConnectHint(()=>openDisc()); } /* Kabel-Hinweis (einmalig) → Rechtshinweis bei JEDEM Verbinden */
   el('connect').onclick=connect;
   el('discCheck').onchange=e=>{ el('discAccept').disabled=!e.target.checked; };
   el('discAccept').onclick=()=>{ closeDisc(); doScan(); }; /* nichts speichern – immer neu zustimmen */
