@@ -6,7 +6,7 @@ const STORE = 'selfbike-lang';
 const DISC  = 'selfbike-disclaimer';
 // Neueste veröffentlichte Android-App-Version. Bei jedem APK-Release hier hochsetzen,
 // dann sehen App-Nutzer mit älterer Version oben einen Update-Hinweis.
-const APK_LATEST = '1.0.1';
+const APK_LATEST = '1.0.2';
 const $ = (id) => document.getElementById(id);
 // Läuft die Seite in der SelfBike-App und ist die App älter als APK_LATEST?
 function appUpdateNeeded() {
