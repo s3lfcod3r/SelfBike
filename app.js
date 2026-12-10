@@ -1909,8 +1909,8 @@ async function doConnect() {
   }
   await connectWith(new McspUsb(device, log), false);
 }
-$('demoStart').onclick = async () => {
-  await connectWith(new DemoUsb(log), true);
+$('demoStart').onclick = () => {
+  showConnectHint(async () => { await connectWith(new DemoUsb(log), true); });
 };
 
 function startHeartbeat() {

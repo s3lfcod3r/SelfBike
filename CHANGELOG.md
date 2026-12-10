@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.43 · Dezember 2026
+- 🇬🇧 The connect hint now also appears once when you tap "Try without a bike" (demo), not only on Connect – so the guidance is seen even when just trying things out.
+- 🇩🇪 Der Verbinden-Hinweis erscheint jetzt einmalig auch beim Tippen auf „Ohne Fahrrad ausprobieren" (Demo), nicht nur beim Verbinden – so sieht man die Anleitung auch beim bloßen Ausprobieren.
+
+---
+
 ## 1.11.42 · Dezember 2026
 - 🇬🇧 Before connecting, a one-time hint now explains how to connect: a PC/laptop is easiest, a phone needs an OTG adapter, and always use a real data cable – with example links for the adapter and cables. Both systems, 13 languages, dismissible.
 - 🇩🇪 Vor dem Verbinden erklärt jetzt ein einmaliger Hinweis, wie man sich verbindet: PC/Laptop am einfachsten, am Handy braucht man einen OTG-Adapter, und immer ein echtes Datenkabel – mit Beispiel-Links für Adapter und Kabel. Beide Systeme, 13 Sprachen, ausblendbar.
