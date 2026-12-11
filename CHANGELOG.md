@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.46 · Dezember 2026
+- 🇬🇧 Start page: the intro text under the heading is now about half as short – same message (maintenance, no tuning, handy for used bikes), fewer words, in all 13 languages.
+- 🇩🇪 Startseite: Der Einleitungstext unter der Überschrift ist jetzt rund halb so lang – gleiche Aussage (Wartung, kein Tuning, gut beim Gebrauchtrad), weniger Worte, in allen 13 Sprachen.
+
+---
+
 ## 1.11.45 · Dezember 2026
 - 🇬🇧 Start page: the APK button now shows the green Android robot instead of a small download arrow, so the Android app is easier to spot.
 - 🇩🇪 Startseite: Der APK-Knopf zeigt jetzt das grüne Android-Männchen statt des kleinen Download-Pfeils – so findet man die Android-App leichter.
