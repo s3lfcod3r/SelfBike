@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.47 · Dezember 2026
+- 🇬🇧 Start page: clearer one-line hint under "Which system do you have?" – check the charging plug: oval = BES2 (older bikes), square = Smart System (replaces the demo hint); tighter gap above the system cards. All 13 languages.
+- 🇩🇪 Startseite: klarerer Einzeiler unter „Welches System hast du?" – Ladestecker ansehen: oval = BES2 (ältere Räder), eckig = Smart System (statt Demo-Hinweis); kleinerer Abstand über den System-Karten. Alle 13 Sprachen.
+
+---
+
 ## 1.11.46 · Dezember 2026
 - 🇬🇧 Start page: the intro text under the heading is now about half as short – same message (maintenance, no tuning, handy for used bikes), fewer words, in all 13 languages.
 - 🇩🇪 Startseite: Der Einleitungstext unter der Überschrift ist jetzt rund halb so lang – gleiche Aussage (Wartung, kein Tuning, gut beim Gebrauchtrad), weniger Worte, in allen 13 Sprachen.
