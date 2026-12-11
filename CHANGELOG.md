@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.48 · Dezember 2026
+- 🇬🇧 Start page: "Which system do you have?" heading now matches the top heading size; hint shortened to "Check the charging plug: oval = BES2, square = Smart System". All 13 languages.
+- 🇩🇪 Startseite: Überschrift „Welches System hast du?" jetzt so groß wie die obere Überschrift; Hinweis gekürzt auf „Schau auf den Ladestecker: oval = BES2, eckig = Smart System". Alle 13 Sprachen.
+
+---
+
 ## 1.11.47 · Dezember 2026
 - 🇬🇧 Start page: clearer one-line hint under "Which system do you have?" – check the charging plug: oval = BES2 (older bikes), square = Smart System (replaces the demo hint); tighter gap above the system cards. All 13 languages.
 - 🇩🇪 Startseite: klarerer Einzeiler unter „Welches System hast du?" – Ladestecker ansehen: oval = BES2 (ältere Räder), eckig = Smart System (statt Demo-Hinweis); kleinerer Abstand über den System-Karten. Alle 13 Sprachen.
