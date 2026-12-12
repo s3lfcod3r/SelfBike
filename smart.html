@@ -57,6 +57,12 @@
   h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.2; }
   .kofihint { margin: 8px 0 0; font-size: 12px; color: var(--self-text-2); }
   .kofihint:empty { display: none; }
+  /* Erfolgs-Box: Unterstützen deutlich hervorheben */
+  #progKofi:not(.hidden) { border: 1px solid color-mix(in oklab, var(--self-teal) 55%, transparent); background: color-mix(in oklab, var(--self-teal) 12%, var(--self-bg-2)); box-shadow: 0 12px 34px color-mix(in oklab, var(--self-teal) 20%, transparent); }
+  #progKofi .kofi-hook { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--self-text); }
+  #progKofi [data-i18n="support.thanks"] { color: var(--self-text); }
+  #progKofi:not(.hidden) .kofi-cta { animation: kofiPulse 1.5s ease-out 2; }
+  @keyframes kofiPulse { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--self-teal) 30%, transparent); } }
   .foothelp .kofihint { flex-basis: 100%; margin: 0; text-align: center; }
   .foothelp .kofihint a { padding: 0; }
   .socfollow { margin-top: 12px; }
@@ -307,9 +313,10 @@
     <p class="status hidden" id="progNudge" style="color:#e5a33b;font-weight:600"></p>
     <button class="btn-big hidden" id="progDone" data-i18n="ui.done" data-tip="tip.done"></button>
     <div class="card hidden" id="progKofi" style="padding:16px">
+      <p class="kofi-hook" data-i18n="support.helped"></p>
       <p data-i18n="support.thanks" style="margin:0 0 10px"></p>
       <div data-goal hidden></div>
-      <a class="btn-big" style="margin:0" href="https://ko-fi.com/s3lfcod3r" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;margin-right:4px"><path d="M5 8h11v5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 13V8z" fill="#fff"/><path d="M16 9.2h2.4a2.4 2.4 0 0 1 0 4.8H16" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M10.5 10.3c1 .9.5 2-.5 2.7-1-.7-1.5-1.8-.5-2.7a.72.72 0 0 1 1 0z" fill="#ff5e5b"/></svg><span data-i18n="support.kofi"></span></a>
+      <a class="btn-big kofi-cta" style="margin:0" href="https://ko-fi.com/s3lfcod3r" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;vertical-align:-3px;margin-right:4px"><path d="M5 8h11v5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 13V8z" fill="#fff"/><path d="M16 9.2h2.4a2.4 2.4 0 0 1 0 4.8H16" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M10.5 10.3c1 .9.5 2-.5 2.7-1-.7-1.5-1.8-.5-2.7a.72.72 0 0 1 1 0z" fill="#ff5e5b"/></svg><span data-i18n="support.kofi"></span></a>
       <p class="kofihint" style="text-align:center"><span data-i18n="support.kofiEn"></span></p>
       <div class="socfollow">
         <span class="socfollow-or" data-i18n="social.follow"></span>

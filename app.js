@@ -1184,6 +1184,8 @@ function progDone(kind) {
   if (kind === 'ok') ring(1);
   else $('ringArc').style.stroke = kind === 'err' ? 'var(--self-red)' : 'var(--self-yellow)';
   $('progKofi').classList.toggle('hidden', kind !== 'ok');
+  // Bei Erfolg wird „Fertig" zur Nebenaktion, damit die Unterstützen-Karte den Blick bekommt.
+  $('progDone').classList.toggle('plain', kind === 'ok');
   $('progDone').classList.remove('hidden');
 }
 // „Fertig" schließt das Fortschritts-Fenster. Beim Verbinden/Speichern danach die Seite schließen (closePage),
