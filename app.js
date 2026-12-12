@@ -5,7 +5,7 @@ import { READ_PLAN, CORE_PLAN, DIAG_PLAN } from './lib/datapoints.js';
 import { hex, pbSummary, RPC } from './lib/messagebus.js';
 import { CLEAR_TARGETS, CMD, enableClear, disableClear, clearPayload, deleteIssuePayload, isClearable } from './lib/fault-actions.js';
 import {
-  readAll, byKey, heartbeat, planLight, planLightSwitch, planService, planDisplay, planPorts, planRestore, startModeOptions, applyPlan, guardedKeys, LIGHT_MODES,
+  readAll, byKey, heartbeat, planLight, planLightSwitch, planLightDisable, planService, planDisplay, planPorts, planRestore, startModeOptions, applyPlan, guardedKeys, LIGHT_MODES,
 } from './lib/bike-writer.js';
 import { DemoUsb } from './lib/demo-usb.js';
 import { showConnectHint } from './lib/connect-hint.js';
@@ -717,11 +717,12 @@ const PAGES = {
     const powerChanged = () => !powerFixed || Math.round(Number($('lw').value) * 10) !== Math.round(w * 10);
     return {
       title: t('light.title'),
-      html: `<p class="gh">${esc(t('ui.lightOutputs'))}</p>
+      html: `<p class="explain">${esc(t('ui.lightIntro'))}</p>
+        <p class="gh">${esc(t('ui.lightOutputs'))}</p>
         <div class="group noico">
-          <div class="row static"><span class="t">${esc(t('ui.lightEnabled'))}</span><span class="v${avail ? ' good' : ''}">${esc(t(avail ? 'word.yes' : 'word.no'))}</span></div>
+          <label class="row" id="availRow"><span class="t">${esc(t('ui.lightEnabled'))}</span><input type="checkbox" class="sw" id="lightAvail"${avail ? ' checked' : ''}${can ? '' : ' disabled'}></label>
         </div>
-        ${!avail && can ? `<p class="foot">${esc(t('ui.lightEnableHint'))}</p>` : ''}
+        <p class="foot">${esc(t(!can ? 'ui.lightLockedWhy' : (avail ? 'ui.lightDisableHint' : 'ui.lightEnableHint')))}</p>
         <div class="group noico" style="margin-top:12px">
           <label class="row" id="lonRow"><span class="t">${esc(t('ui.lightOnOff'))}</span><input type="checkbox" class="sw" id="lightOn"${val('lightState') ? ' checked' : ''}${canSwitch ? '' : ' disabled'}></label>
         </div>
@@ -736,7 +737,7 @@ const PAGES = {
           <label class="row${powerFixed ? ' hidden' : ''}" id="lampsRow"><span class="t" style="font-size:15px">${esc(t('ui.lampsOk'))}</span><input type="checkbox" class="sw" id="lampsOk"${can ? '' : ' disabled'}></label>
         </div>
         <p class="foot">${esc(t('ui.lightPowerHint'))}</p>
-        ${locked(!can)}${!can ? `<p class="foot">${esc(t('ui.lightLockedWhy'))}</p>` : ''}<button class="btn-big" id="save" data-tip="tip.saveToBike"${!can ? ' disabled' : ''}>${esc(t(avail ? 'ui.save' : 'ui.lightEnable'))}</button>`,
+        ${locked(!can)}<button class="btn-big" id="save" data-tip="tip.saveToBike"${!can ? ' disabled' : ''}>${esc(t('ui.save'))}</button>`,
       bind() {
         let mode = cur >= 1 && cur <= 4 ? cur : 3;
         $('lmList').onclick = (e) => {
@@ -751,6 +752,9 @@ const PAGES = {
         };
         $('lw').oninput = () => $('lampsRow').classList.toggle('hidden', !powerChanged());
         $('save').onclick = () => {
+          const wantAvail = can ? $('lightAvail').checked : avail;
+          if (avail && !wantAvail) return propose(() => planLightDisable(S)); // Freischaltung ausschalten (6176 → aus)
+          if (!avail && !wantAvail) return toast(t('msg.noChange'), 'ok');     // nicht freigeschaltet und soll es bleiben
           if (powerChanged() && !$('lampsOk').checked) return toast(t('msg.lampsFirst'), 'warn');
           const wantOn = canSwitch ? $('lightOn').checked : null;
           propose(() => {
@@ -849,6 +853,7 @@ const PAGES = {
     return {
       title: t('ports.title'),
       html: `<p class="explain">${esc(t('ports.explain'))}</p>
+        <p class="foot">${esc(t('ports.what'))}</p>
         <div class="alert" style="margin-top:12px">${esc(t('ports.beta'))}</div>
         <div class="group noico" style="margin-top:12px">
           ${row('pLow', 'lowPortActive', oem.lowConfigurable)}
