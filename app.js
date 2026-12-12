@@ -1694,10 +1694,19 @@ async function openContributeSmart(opts) {
   else if (!(opts && opts.auto)) toast(t('ui.notConnected'), 'warn');
 }
 
+// Merker für einen selbst eingetippten Rad-Namen (nur lokal, nichts wird übertragen). Schlüssel aus Marke+Modell,
+// damit dasselbe Rad beim nächsten Mal wieder seinen Namen bekommt. Keine Seriennummer im Schlüssel.
+function smartBikeKey() {
+  const b = [txt('oemBrand', ''), txt('oemModel', '')].join('-').replace(/[^a-z0-9]+/gi, '').toLowerCase();
+  return 'selfbike-bikename-smart-' + (b || 'x');
+}
+function smartBrandModelLabel() { try { return (window.SBReport && window.SBReport.t('brandModel', null, lang())) || 'Marke / Modell'; } catch (e) { return 'Marke / Modell'; } }
 async function openReportSmart() {
   if (reader && ALL_LAZY.some((k) => S[k] === undefined)) { toast(t('ui.loadingDetails')); await ensureLazy(ALL_LAZY); }
   try { await ensureModeStats(); } catch { /* ohne Fahrmodus-Statistik */ }
-  smartReport = { rows: READ_PLAN.map((p) => S[p.key]).filter(Boolean), name: [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim(), modeStats };
+  const smartAutoName = [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim();
+  let smartStoredName = ''; try { smartStoredName = (localStorage.getItem(smartBikeKey()) || '').trim(); } catch (e) {}
+  smartReport = { rows: READ_PLAN.map((p) => S[p.key]).filter(Boolean), name: smartStoredName || smartAutoName, modeStats };
   let ov = $('reportOverlay');
   if (!ov) {
     const st = document.createElement('style'); st.textContent =
@@ -1706,10 +1715,11 @@ async function openReportSmart() {
       + '#reportOverlay .rtop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--self-bg-2);color:var(--self-text);border-bottom:1px solid #000}'
       + '#reportOverlay .rtop button{background:var(--self-teal);color:#042;border:0;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}'
       + '#reportOverlay .rtop button#rClose,#reportOverlay .rtop button#rTheme{background:transparent;color:var(--self-text);border:1px solid var(--self-line-strong)}'
+      + '#reportOverlay .rtop input#bikeName{flex:1;min-width:80px;max-width:420px;background:var(--self-bg-2,#fff);color:var(--self-text);border:1px solid var(--self-line-strong);border-radius:8px;padding:8px 10px;font:inherit}'
       + '#reportOverlay iframe{flex:1;width:100%;border:0;background:#fff}';
     document.head.appendChild(st);
     ov = document.createElement('div'); ov.id = 'reportOverlay';
-    ov.innerHTML = '<div class="rtop"><button id="rClose">Schließen</button><button id="rTheme"></button><button id="rPrint">Als PDF speichern</button></div><iframe id="rFrame" title="Bericht"></iframe>';
+    ov.innerHTML = '<div class="rtop"><button id="rClose">Schließen</button><input id="bikeName" maxlength="80" autocomplete="off"><button id="rTheme"></button><button id="rPrint">Als PDF speichern</button></div><iframe id="rFrame" title="Bericht"></iframe>';
     document.body.appendChild(ov);
     $('rClose').onclick = () => { ov.classList.remove('open'); const f = $('rFrame'); if (f.dataset.url) URL.revokeObjectURL(f.dataset.url); f.removeAttribute('src'); f.dataset.url = ''; };
     $('rTheme').onclick = () => { smartTheme = smartTheme === 'dark' ? 'light' : 'dark'; renderSmartReport(); };
@@ -1722,7 +1732,19 @@ async function openReportSmart() {
       try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {}
       setTimeout(() => { document.title = prev; }, 1500);
     };
+    // Eingabefeld „Marke / Modell": getippter Name zählt für Bericht + PDF-Dateiname und wird pro Rad gemerkt.
+    const bn = $('bikeName');
+    if (bn) {
+      bn.placeholder = smartBrandModelLabel();
+      bn.addEventListener('input', () => {
+        const v = bn.value.trim();
+        try { localStorage.setItem(smartBikeKey(), bn.value); } catch (e) {}
+        if (smartReport) smartReport.name = v || [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim();
+        renderSmartReport();
+      });
+    }
   }
+  { const bn = $('bikeName'); if (bn) { bn.placeholder = smartBrandModelLabel(); let s = ''; try { s = localStorage.getItem(smartBikeKey()) || ''; } catch (e) {} bn.value = s; } }
   renderSmartReport();
   ov.classList.add('open');
 }

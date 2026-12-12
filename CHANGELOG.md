@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.56 · Dezember 2026
+- 🇬🇧 Smart System (BES3) report now has the editable "Brand / model" field too (like BES2): type the real name, it shows in the report and PDF file name and is remembered per bike. Handy when the bike only reports a code.
+- 🇩🇪 Der Smart-System-Bericht (BES3) hat jetzt auch das Eingabefeld „Marke / Modell" (wie BES2): echten Namen eintippen, er erscheint im Bericht und im PDF-Dateinamen und wird pro Rad gemerkt. Praktisch, wenn das Rad nur einen Code liefert.
+
+---
+
 ## 1.11.55 · Dezember 2026
 - 🇬🇧 The "APK" button at the top now always opens the Android guide first (what you need: OTG adapter, cables, install steps) — the download happens only via the button inside. No more direct download without the info.
 - 🇩🇪 Der „APK"-Knopf oben öffnet jetzt immer zuerst die Android-Anleitung (was man braucht: OTG-Adapter, Kabel, Installation) – heruntergeladen wird nur noch über den Button darin. Kein Direkt-Download mehr ohne die Infos.
