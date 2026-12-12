@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.51 · Dezember 2026
+- 🇬🇧 Light settings (Smart System): the light's "enabled" status is now shown (Light enabled: yes/no), with a dedicated "Enable light" button and a hint for when lamps are connected but the light doesn't work yet. The direct switch is clearer now ("Light on/off now") and is greyed out until the light is enabled. All 13 languages.
+- 🇩🇪 Licht-Einstellungen (Smart System): Der Freischalt-Status wird jetzt angezeigt (Licht freigeschaltet: ja/nein), mit eigenem „Licht freischalten"-Knopf und einem Hinweis, wenn Lampen angeschlossen sind, aber das Licht noch nicht geht. Der Direkt-Schalter heißt jetzt klarer „Licht jetzt ein/aus" und ist bis zur Freischaltung ausgegraut. Alle 13 Sprachen.
+
+---
+
 ## 1.11.50 · Dezember 2026
 - 🇬🇧 Light settings (Smart System): new "Light on/off" switch that writes the light state directly (test — Bosch marks the address writable; whether your bike accepts it shows after the write). Greyed out with a note when the bike doesn't allow it. All 13 languages.
 - 🇩🇪 Licht-Einstellungen (Smart System): neuer „Licht an/aus"-Schalter, der den Lichtzustand direkt schreibt (Test — Bosch meldet die Adresse als schreibbar; ob dein Rad es annimmt, zeigt der Schreibversuch). Bei gesperrten Rädern ausgegraut mit Hinweis. Alle 13 Sprachen.
