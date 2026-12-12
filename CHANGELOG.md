@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.52 · Dezember 2026
+- 🇬🇧 Light (Smart System): "Light enabled" is now a switch — you can enable the light and also deactivate it again (test, with a warning; disabling isn't verified on a bike yet). Added a short intro to the light screen. Power Ports now explain the Low and High Power Port in plain words (what they do, ~1 A/12 W, typical accessories). All 13 languages.
+- 🇩🇪 Licht (Smart System): „Licht freigeschaltet" ist jetzt ein Schalter — du kannst das Licht freischalten und auch wieder deaktivieren (Test, mit Warnung; das Deaktivieren ist am Rad noch nicht belegt). Dazu eine kurze Einführung im Licht-Fenster. Die Power Ports erklären jetzt den Low und High Power Port in einfachen Worten (wozu, ~1 A/12 W, typisches Zubehör). Alle 13 Sprachen.
+
+---
+
 ## 1.11.51 · Dezember 2026
 - 🇬🇧 Light settings (Smart System): the light's "enabled" status is now shown (Light enabled: yes/no), with a dedicated "Enable light" button and a hint for when lamps are connected but the light doesn't work yet. The direct switch is clearer now ("Light on/off now") and is greyed out until the light is enabled. All 13 languages.
 - 🇩🇪 Licht-Einstellungen (Smart System): Der Freischalt-Status wird jetzt angezeigt (Licht freigeschaltet: ja/nein), mit eigenem „Licht freischalten"-Knopf und einem Hinweis, wenn Lampen angeschlossen sind, aber das Licht noch nicht geht. Der Direkt-Schalter heißt jetzt klarer „Licht jetzt ein/aus" und ist bis zur Freischaltung ausgegraut. Alle 13 Sprachen.
