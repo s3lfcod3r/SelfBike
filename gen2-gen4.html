@@ -188,6 +188,13 @@
   #prog .pctw { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 26px ui-monospace, monospace; }
   #progStat { color: var(--self-text-2); font-size: 14px; min-height: 20px; margin: 0; }
   #progKofi { display: none; } #progKofi.show { display: block; margin-top: 14px; }
+  .btn-big.plain { background: var(--self-bg-2); color: var(--self-teal-bright); border: 1px solid var(--self-line); }
+  /* Erfolgs-Box: Unterstützen deutlich hervorheben */
+  #progKofi.show { border: 1px solid color-mix(in oklab, var(--self-teal) 55%, transparent); background: color-mix(in oklab, var(--self-teal) 12%, var(--self-bg-2)); border-radius: 16px; padding: 16px; box-shadow: 0 12px 34px color-mix(in oklab, var(--self-teal) 20%, transparent); }
+  #progKofi .kofi-hook { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--self-text); }
+  #progKofi [data-i18n="support.thanks"] { color: var(--self-text); }
+  #progKofi.show .kofi-cta { animation: kofiPulse 1.5s ease-out 2; }
+  @keyframes kofiPulse { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 6px color-mix(in oklab, var(--self-teal) 30%, transparent); } }
   .socfollow { margin-top: 12px; }
   .socfollow-or { display: flex; align-items: center; gap: 10px; color: var(--self-text-3); font-size: 12px; margin: 0 0 10px; }
   .socfollow-or::before, .socfollow-or::after { content: ""; flex: 1; height: 1px; background: var(--self-line); }
@@ -285,9 +292,10 @@
   <p id="progHelp" data-i18n-html="ui.connFail" style="display:none;margin:10px 0 0;font-size:13px;line-height:1.45;text-align:left;background:color-mix(in oklab, var(--self-yellow) 14%, transparent);border-radius:12px;padding:10px 12px"></p>
   <button id="progDone" class="btn-big" style="display:none;margin-top:16px" data-i18n="ui.done" data-tip="tip.done">Fertig</button>
   <div id="progKofi">
+    <p class="kofi-hook" data-i18n="support.helped"></p>
     <p data-i18n="support.thanks" style="margin:0 0 12px;font-size:14px;line-height:1.4"></p>
     <div data-goal hidden></div>
-    <a class="btn-big" style="margin:0;background:var(--self-teal)" href="https://ko-fi.com/s3lfcod3r" target="_blank" rel="noopener">☕ <span data-i18n="support.kofi">SelfBike unterstützen</span></a>
+    <a class="btn-big kofi-cta" style="margin:0;background:var(--self-teal)" href="https://ko-fi.com/s3lfcod3r" target="_blank" rel="noopener">☕ <span data-i18n="support.kofi">SelfBike unterstützen</span></a>
     <p class="kofihint" style="margin:10px 0 0;font-size:12px;color:var(--self-text-2);text-align:center"><span data-i18n="free.kofi"></span></p>
     <div class="socfollow">
       <span class="socfollow-or" data-i18n="social.follow"></span>

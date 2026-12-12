@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.49 · Dezember 2026
+- 🇬🇧 Read-complete screen: the support box now stands out — accent-highlighted card, "Done" becomes the secondary button, a warm one-line prompt ("Did SelfBike help you? Buy me a coffee ☕") and a gentle pulse on the Ko-fi button. All 13 languages.
+- 🇩🇪 Erfolgs-Fenster nach dem Auslesen: Die Unterstützen-Box fällt jetzt auf — hervorgehobene Karte, „Fertig" wird zur Nebenaktion, eine warme Zeile („Hat dir SelfBike geholfen? Spendier mir einen Kaffee ☕") und ein dezentes Pulsieren am Ko-fi-Knopf. Alle 13 Sprachen.
+
+---
+
 ## 1.11.48 · Dezember 2026
 - 🇬🇧 Start page: "Which system do you have?" heading now matches the top heading size; hint shortened to "Check the charging plug: oval = BES2, square = Smart System". All 13 languages.
 - 🇩🇪 Startseite: Überschrift „Welches System hast du?" jetzt so groß wie die obere Überschrift; Hinweis gekürzt auf „Schau auf den Ladestecker: oval = BES2, eckig = Smart System". Alle 13 Sprachen.
