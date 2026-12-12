@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.50 · Dezember 2026
+- 🇬🇧 Light settings (Smart System): new "Light on/off" switch that writes the light state directly (test — Bosch marks the address writable; whether your bike accepts it shows after the write). Greyed out with a note when the bike doesn't allow it. All 13 languages.
+- 🇩🇪 Licht-Einstellungen (Smart System): neuer „Licht an/aus"-Schalter, der den Lichtzustand direkt schreibt (Test — Bosch meldet die Adresse als schreibbar; ob dein Rad es annimmt, zeigt der Schreibversuch). Bei gesperrten Rädern ausgegraut mit Hinweis. Alle 13 Sprachen.
+
+---
+
 ## 1.11.49 · Dezember 2026
 - 🇬🇧 Read-complete screen: the support box now stands out — accent-highlighted card, "Done" becomes the secondary button, a warm one-line prompt ("Did SelfBike help you? Buy me a coffee ☕") and a gentle pulse on the Ko-fi button. All 13 languages.
 - 🇩🇪 Erfolgs-Fenster nach dem Auslesen: Die Unterstützen-Box fällt jetzt auf — hervorgehobene Karte, „Fertig" wird zur Nebenaktion, eine warme Zeile („Hat dir SelfBike geholfen? Spendier mir einen Kaffee ☕") und ein dezentes Pulsieren am Ko-fi-Knopf. Alle 13 Sprachen.

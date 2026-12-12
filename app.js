@@ -5,7 +5,7 @@ import { READ_PLAN, CORE_PLAN, DIAG_PLAN } from './lib/datapoints.js';
 import { hex, pbSummary, RPC } from './lib/messagebus.js';
 import { CLEAR_TARGETS, CMD, enableClear, disableClear, clearPayload, deleteIssuePayload, isClearable } from './lib/fault-actions.js';
 import {
-  readAll, byKey, heartbeat, planLight, planService, planDisplay, planPorts, planRestore, startModeOptions, applyPlan, guardedKeys, LIGHT_MODES,
+  readAll, byKey, heartbeat, planLight, planLightSwitch, planService, planDisplay, planPorts, planRestore, startModeOptions, applyPlan, guardedKeys, LIGHT_MODES,
 } from './lib/bike-writer.js';
 import { DemoUsb } from './lib/demo-usb.js';
 import { showConnectHint } from './lib/connect-hint.js';
@@ -708,6 +708,7 @@ function changeLog() {
 const PAGES = {
   light() {
     const can = val('lightOem')?.configurable === true;
+    const canSwitch = can && ok('lightState'); // Licht direkt an/aus (6172) nur, wenn freigegeben und der Zustand lesbar ist
     const cur = val('lightMode');
     const w = ok('lightPower') ? val('lightPower') : 1;
     // Bestätigung nur, wenn die Leistung wirklich geschrieben wird (geändert oder Licht noch nicht freigeschaltet)
@@ -716,7 +717,11 @@ const PAGES = {
     return {
       title: t('light.title'),
       html: `<p class="explain">${esc(t('ui.lightExplain'))}</p>
-        <div class="group noico" style="margin-top:12px" id="lmList">${[1, 2, 3, 4].map((n) =>
+        <div class="group noico" style="margin-top:12px">
+          <label class="row" id="lonRow"><span class="t">${esc(t('ui.lightOnOff'))}</span><input type="checkbox" class="sw" id="lightOn"${val('lightState') ? ' checked' : ''}${canSwitch ? '' : ' disabled'}></label>
+        </div>
+        <p class="foot">${esc(t(canSwitch ? 'ui.lightOnOffNote' : 'ui.lightSwitchLocked'))}</p>
+        <div class="group noico" id="lmList">${[1, 2, 3, 4].map((n) =>
           `<button class="row${cur === n ? ' sel' : ''}" data-mode="${n}" data-tip="tip.lightMode"${can ? '' : ' disabled'}><span class="t">${esc(LIGHT_MODES[n])}</span><span class="check">✓</span></button>`).join('')}</div>
         <p class="gh">${esc(t('ui.lightPower'))}</p>
         <div class="group noico">
@@ -741,7 +746,13 @@ const PAGES = {
         $('lw').oninput = () => $('lampsRow').classList.toggle('hidden', !powerChanged());
         $('save').onclick = () => {
           if (powerChanged() && !$('lampsOk').checked) return toast(t('msg.lampsFirst'), 'warn');
-          propose(() => planLight(S, { mode, watts: Number($('lw').value) }));
+          const wantOn = canSwitch ? $('lightOn').checked : null;
+          propose(() => {
+            const plan = planLight(S, { mode, watts: Number($('lw').value) });
+            const curOn = ok('lightState') ? val('lightState') : null;
+            if (wantOn !== null && curOn !== null && wantOn !== curOn) plan.steps.push(...planLightSwitch(S, wantOn).steps);
+            return plan;
+          });
         };
       },
     };
