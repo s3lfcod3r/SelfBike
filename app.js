@@ -1780,9 +1780,9 @@ function supportChangeText() {
 function supportInfoTextSmart() {
   const name = [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim();
   return ['SelfBike · Smart System — Support-Paket', 'Erstellt: ' + new Date().toLocaleString('de-DE'), name ? 'Rad: ' + name : null, 'Version ' + VERSION, '',
-    'Enthalten: alle im Browser gespeicherten Auslese-Protokolle (' + protoLoad().length + ', persönliche Adressen ausgelassen), Änderungs-Protokoll, Sitzungs-Log, Fehler-Protokoll' + (ERRLOG.length ? ' (' + ERRLOG.length + ')' : '') + ', ggf. deine Anhänge.', 'Kontakt: info@selfcoder.de', '', 'Erstellt mit SelfBike · bike.selfcoder.de'].filter((l) => l != null).join('\n');
+    'Enthalten: alle im Browser gespeicherten Auslese-Protokolle (' + protoLoad().length + ', persönliche Adressen ausgelassen), Änderungs-Protokoll, Sitzungs-Log, Fehler-Protokoll' + (ERRLOG.length ? ' (' + ERRLOG.length + ')' : '') + ', deine Problem-Beschreibung (was-ging-nicht.txt), ggf. deine Anhänge.', 'Kontakt: info@selfcoder.de', '', 'Erstellt mit SelfBike · bike.selfcoder.de'].filter((l) => l != null).join('\n');
 }
-async function buildSupportZip(attachments) {
+async function buildSupportZip(attachments, problemText) {
   const enc = new TextEncoder(); const files = [];
   // Fahrmodus-Einstellungen (Adresse 4240 je Modus) vorher nachladen, damit die rohen Zusatzfelder (F7+)
   // im beigelegten Protokoll stehen – sonst fehlen sie, weil der Komplett-Scan 4240 nicht erreicht.
@@ -1794,6 +1794,7 @@ async function buildSupportZip(attachments) {
   files.push({ name: 'sitzungs-log.txt', data: enc.encode(logLines.join('\n')) });
   files.push({ name: 'fehler-log.txt', data: enc.encode(errLogText()) });
   files.push({ name: 'info.txt', data: enc.encode(supportInfoTextSmart()) });
+  if (problemText) files.push({ name: 'was-ging-nicht.txt', data: enc.encode(t('sup.problem') + '\n\n' + problemText) });
   for (const f of (attachments || [])) { try { const buf = new Uint8Array(await f.arrayBuffer()); files.push({ name: 'anhaenge/' + String(f.name).replace(/[^\w.\- ]+/g, '_'), data: buf }); } catch (e) {} }
   try {
     const url = URL.createObjectURL(new Blob([zipStore(files)], { type: 'application/zip' }));
@@ -1811,6 +1812,8 @@ function openSupport() {
     ov.innerHTML = '<div style="max-width:440px;width:100%;background:var(--self-bg-1);border:1px solid var(--self-line-strong);border-radius:16px;padding:18px">'
       + '<h3 style="margin:0 0 8px;font-size:16px">' + esc(t('sup.title')) + '</h3>'
       + '<p class="explain" style="margin:0 0 12px">' + esc(t('sup.explain')) + '</p>'
+      + '<label style="display:block;font-size:13px;font-weight:600;margin:0 0 6px">' + esc(t('sup.problem')) + '</label>'
+      + '<textarea id="supProblem" rows="4" placeholder="' + esc(t('sup.problemPh')) + '" style="width:100%;box-sizing:border-box;margin-bottom:14px;padding:10px;border-radius:10px;border:1px solid var(--self-line-strong);background:transparent;color:var(--self-text);font:inherit;resize:vertical"></textarea>'
       + '<input type="file" id="supAtt" multiple accept="image/*,.txt,.json,.pdf,.log" style="width:100%;margin-bottom:14px;color:var(--self-text)">'
       + '<div style="display:flex;gap:8px">'
       + '<button id="supCancel" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--self-line-strong);background:transparent;color:var(--self-text);font:inherit;cursor:pointer">' + esc(t('sup.cancel')) + '</button>'
@@ -1819,7 +1822,13 @@ function openSupport() {
     document.body.appendChild(ov);
     $('supCancel').onclick = () => ov.remove();
     ov.addEventListener('click', (e) => { if (e.target === ov) ov.remove(); });
-    $('supMake').onclick = async () => { const files = Array.from(($('supAtt') && $('supAtt').files) || []); await buildSupportZip(files); ov.remove(); };
+    $('supMake').onclick = async () => {
+      const problem = ($('supProblem') && $('supProblem').value || '').trim();
+      if (problem.length < 3) { toast(t('sup.problemReq'), 'warn'); $('supProblem') && $('supProblem').focus(); return; }
+      const files = Array.from(($('supAtt') && $('supAtt').files) || []);
+      await buildSupportZip(files, problem);
+      ov.remove();
+    };
   }
 }
 
