@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.53 · Dezember 2026
+- 🇬🇧 Clearer wording: the direct light switch is now called "Light test (on/off)" and explains it's for checking the lamps actually light up. Power Ports now state they have nothing to do with the normal bike light (which has its own connectors). All 13 languages.
+- 🇩🇪 Klarere Texte: Der Direkt-Schalter heißt jetzt „Lichttest (ein/aus)" und erklärt, dass man damit prüft, ob die Lampen wirklich leuchten. Die Power Ports sagen jetzt klar, dass sie mit dem normalen Fahrradlicht nichts zu tun haben (das hat eigene Anschlüsse). Alle 13 Sprachen.
+
+---
+
 ## 1.11.52 · Dezember 2026
 - 🇬🇧 Light (Smart System): "Light enabled" is now a switch — you can enable the light and also deactivate it again (test, with a warning; disabling isn't verified on a bike yet). Added a short intro to the light screen. Power Ports now explain the Low and High Power Port in plain words (what they do, ~1 A/12 W, typical accessories). All 13 languages.
 - 🇩🇪 Licht (Smart System): „Licht freigeschaltet" ist jetzt ein Schalter — du kannst das Licht freischalten und auch wieder deaktivieren (Test, mit Warnung; das Deaktivieren ist am Rad noch nicht belegt). Dazu eine kurze Einführung im Licht-Fenster. Die Power Ports erklären jetzt den Low und High Power Port in einfachen Worten (wozu, ~1 A/12 W, typisches Zubehör). Alle 13 Sprachen.
