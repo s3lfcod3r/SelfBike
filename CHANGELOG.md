@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.55 · Dezember 2026
+- 🇬🇧 The "APK" button at the top now always opens the Android guide first (what you need: OTG adapter, cables, install steps) — the download happens only via the button inside. No more direct download without the info.
+- 🇩🇪 Der „APK"-Knopf oben öffnet jetzt immer zuerst die Android-Anleitung (was man braucht: OTG-Adapter, Kabel, Installation) – heruntergeladen wird nur noch über den Button darin. Kein Direkt-Download mehr ohne die Infos.
+
+---
+
 ## 1.11.54 · Dezember 2026
 - 🇬🇧 Support package now asks "What didn't work?" as a required field, so a problem description is always included (file `was-ging-nicht.txt`) alongside the logs. Both systems (Smart & BES2), all 13 languages.
 - 🇩🇪 Das Support-Paket fragt jetzt „Was hat nicht funktioniert?" als Pflichtfeld – so liegt immer eine Problem-Beschreibung bei (Datei `was-ging-nicht.txt`), zusätzlich zu den Protokollen. Beide Systeme (Smart & BES2), alle 13 Sprachen.

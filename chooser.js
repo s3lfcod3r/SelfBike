@@ -263,7 +263,11 @@ async function init(){
 
   $('legalLink').onclick = (e) => { e.preventDefault(); openLegal(false); };
   $('legalX').onclick = closeLegal;
-  $('apkInfo').onclick = () => { $('apkModal').classList.add('open'); const b = $('apkBody'); if (b) b.scrollTop = 0; };
+  // Der APK-Knopf oben öffnet jetzt immer zuerst die Anleitung; heruntergeladen wird nur über den Button darin.
+  // So bekommt jeder vorher die Infos (OTG-Adapter, Kabel, Installation). Das separate „i" ist damit überflüssig.
+  const openApkGuide = () => { $('apkModal').classList.add('open'); const b = $('apkBody'); if (b) b.scrollTop = 0; };
+  { const dl = $('apkDl'); if (dl) dl.onclick = (e) => { e.preventDefault(); openApkGuide(); }; }
+  { const inf = $('apkInfo'); if (inf) { inf.onclick = openApkGuide; inf.style.display = 'none'; } }
   $('apkX').onclick = () => $('apkModal').classList.remove('open');
   $('apkModal').onclick = (e) => { if (e.target === $('apkModal')) $('apkModal').classList.remove('open'); };
   $('legal').onclick = (e) => { if (e.target === $('legal')) closeLegal(); };
