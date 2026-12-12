@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.54 · Dezember 2026
+- 🇬🇧 Support package now asks "What didn't work?" as a required field, so a problem description is always included (file `was-ging-nicht.txt`) alongside the logs. Both systems (Smart & BES2), all 13 languages.
+- 🇩🇪 Das Support-Paket fragt jetzt „Was hat nicht funktioniert?" als Pflichtfeld – so liegt immer eine Problem-Beschreibung bei (Datei `was-ging-nicht.txt`), zusätzlich zu den Protokollen. Beide Systeme (Smart & BES2), alle 13 Sprachen.
+
+---
+
 ## 1.11.53 · Dezember 2026
 - 🇬🇧 Clearer wording: the direct light switch is now called "Light test (on/off)" and explains it's for checking the lamps actually light up. Power Ports now state they have nothing to do with the normal bike light (which has its own connectors). All 13 languages.
 - 🇩🇪 Klarere Texte: Der Direkt-Schalter heißt jetzt „Lichttest (ein/aus)" und erklärt, dass man damit prüft, ob die Lampen wirklich leuchten. Die Power Ports sagen jetzt klar, dass sie mit dem normalen Fahrradlicht nichts zu tun haben (das hat eigene Anschlüsse). Alle 13 Sprachen.

@@ -652,11 +652,12 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const n=protoLoad().length;
     openInfo('Support-Paket',
       '<p class="desc">Packt automatisch alles zusammen, was bei einem Problem hilft — <b>alle im Browser gespeicherten Auslese-Protokolle</b> ('+n+', Seriennummern bleiben ausgeblendet) und das <b>Änderungs-Protokoll</b> — als eine <b>.zip</b> zum Schicken an info@selfcoder.de. <b>Du musst nichts anhängen.</b> Screenshots oder Fotos sind optional.</p>'
+      +'<div class="gh">'+esc(t('sup.problem'))+'</div><div class="group noico" style="padding:10px"><textarea id="supProblem" rows="4" placeholder="'+esc(t('sup.problemPh'))+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--self-line-strong);background:transparent;color:var(--self-text);font:inherit;resize:vertical"></textarea></div>'
       +'<div class="gh">Anhänge (optional)</div><div class="group noico" style="padding:10px"><input type="file" id="supAtt" multiple accept="image/*,.txt,.json,.pdf,.log"></div>'
       +'<button class="btn-big" id="supMake" style="margin-top:14px" data-tip="tip.supMake">Support-Paket (.zip) erstellen</button>');
-    const b=el('supMake'); if(b) b.onclick=()=>buildSupportZip(Array.from((el('supAtt')&&el('supAtt').files)||[]));
+    const b=el('supMake'); if(b) b.onclick=()=>{ const problem=((el('supProblem')&&el('supProblem').value)||'').trim(); if(problem.length<3){ toast(t('sup.problemReq'),'warn'); el('supProblem')&&el('supProblem').focus(); return; } buildSupportZip(Array.from((el('supAtt')&&el('supAtt').files)||[]), problem); };
   }
-  async function buildSupportZip(attachments){
+  async function buildSupportZip(attachments, problemText){
     if(!readDone()){ toast('Bitte zuerst „Verbinden & Auslesen".','warn'); return; }
     const enc=new TextEncoder(); const files=[];
     let dtc={}; try{ dtc=await api().readDTC(); }catch(e){}
@@ -667,6 +668,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     files.push({name:'fehler-log.txt', data:enc.encode(errLogText())});
     files.push({name:'uebertragungs-log.txt', data:enc.encode((typeof window.__diagLog==='function'?window.__diagLog():'')||'(kein Übertragungs-Log)')});
     files.push({name:'info.txt', data:enc.encode(supportInfoText())});
+    if(problemText) files.push({name:'was-ging-nicht.txt', data:enc.encode(t('sup.problem')+'\n\n'+problemText)});
     for(const f of (attachments||[])){ try{ const buf=new Uint8Array(await f.arrayBuffer()); files.push({name:'anhaenge/'+String(f.name).replace(/[^\w.\- ]+/g,'_'), data:buf}); }catch(e){} }
     try{
       const zip=zipStore(files); const blob=new Blob([zip],{type:'application/zip'});
