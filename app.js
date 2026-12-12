@@ -708,7 +708,8 @@ function changeLog() {
 const PAGES = {
   light() {
     const can = val('lightOem')?.configurable === true;
-    const canSwitch = can && ok('lightState'); // Licht direkt an/aus (6172) nur, wenn freigegeben und der Zustand lesbar ist
+    const avail = ok('lightAvailable') && val('lightAvailable') === true; // 6176: Licht freigeschaltet?
+    const canSwitch = can && ok('lightState') && avail; // Licht direkt an/aus (6172) nur, wenn freigeschaltet, freigegeben und lesbar
     const cur = val('lightMode');
     const w = ok('lightPower') ? val('lightPower') : 1;
     // Bestätigung nur, wenn die Leistung wirklich geschrieben wird (geändert oder Licht noch nicht freigeschaltet)
@@ -716,11 +717,16 @@ const PAGES = {
     const powerChanged = () => !powerFixed || Math.round(Number($('lw').value) * 10) !== Math.round(w * 10);
     return {
       title: t('light.title'),
-      html: `<p class="explain">${esc(t('ui.lightExplain'))}</p>
+      html: `<p class="gh">${esc(t('ui.lightOutputs'))}</p>
+        <div class="group noico">
+          <div class="row static"><span class="t">${esc(t('ui.lightEnabled'))}</span><span class="v${avail ? ' good' : ''}">${esc(t(avail ? 'word.yes' : 'word.no'))}</span></div>
+        </div>
+        ${!avail && can ? `<p class="foot">${esc(t('ui.lightEnableHint'))}</p>` : ''}
         <div class="group noico" style="margin-top:12px">
           <label class="row" id="lonRow"><span class="t">${esc(t('ui.lightOnOff'))}</span><input type="checkbox" class="sw" id="lightOn"${val('lightState') ? ' checked' : ''}${canSwitch ? '' : ' disabled'}></label>
         </div>
-        <p class="foot">${esc(t(canSwitch ? 'ui.lightOnOffNote' : 'ui.lightSwitchLocked'))}</p>
+        <p class="foot">${esc(t(!can ? 'ui.lightSwitchLocked' : (avail ? 'ui.lightOnOffNote' : 'ui.lightOnOffNeedsEnable')))}</p>
+        <p class="explain" style="margin-top:14px">${esc(t('ui.lightExplain'))}</p>
         <div class="group noico" id="lmList">${[1, 2, 3, 4].map((n) =>
           `<button class="row${cur === n ? ' sel' : ''}" data-mode="${n}" data-tip="tip.lightMode"${can ? '' : ' disabled'}><span class="t">${esc(LIGHT_MODES[n])}</span><span class="check">✓</span></button>`).join('')}</div>
         <p class="gh">${esc(t('ui.lightPower'))}</p>
@@ -730,7 +736,7 @@ const PAGES = {
           <label class="row${powerFixed ? ' hidden' : ''}" id="lampsRow"><span class="t" style="font-size:15px">${esc(t('ui.lampsOk'))}</span><input type="checkbox" class="sw" id="lampsOk"${can ? '' : ' disabled'}></label>
         </div>
         <p class="foot">${esc(t('ui.lightPowerHint'))}</p>
-        ${locked(!can)}${!can ? `<p class="foot">${esc(t('ui.lightLockedWhy'))}</p>` : ''}${saveBtn('save', !can)}`,
+        ${locked(!can)}${!can ? `<p class="foot">${esc(t('ui.lightLockedWhy'))}</p>` : ''}<button class="btn-big" id="save" data-tip="tip.saveToBike"${!can ? ' disabled' : ''}>${esc(t(avail ? 'ui.save' : 'ui.lightEnable'))}</button>`,
       bind() {
         let mode = cur >= 1 && cur <= 4 ? cur : 3;
         $('lmList').onclick = (e) => {
