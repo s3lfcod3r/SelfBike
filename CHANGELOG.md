@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.60 · Dezember 2026
+- 🇬🇧 BES2 readout: signed values are now shown correctly — e.g. the battery's max. charge current reads −6.2 A instead of 4294961.1, and the current lookup table shows negative currents properly. Matrix/histogram rows (X0…X5) now carry a row number ([1], [2] …) so they can be told apart.
+- 🇩🇪 BES2-Auslesung: Werte mit Vorzeichen werden jetzt richtig angezeigt – z. B. der max. Ladestrom des Akkus als −6,2 A statt 4294961,1, und die Strom-Tabelle zeigt negative Ströme korrekt. Matrix-/Histogramm-Zeilen (X0…X5) haben jetzt eine Zeilennummer ([1], [2] …), damit man sie unterscheiden kann.
+
+---
+
 ## 1.11.59 · Dezember 2026
 - 🇬🇧 Smart System light: the light test (6172) is now greyed out when the mode is "Always on"/"Always off", with a note explaining the mode forces the state — so the test no longer looks broken. All 13 languages.
 - 🇩🇪 Smart-System-Licht: Der Lichttest (6172) ist jetzt ausgegraut, wenn der Modus auf „Immer an"/„Immer aus" steht, mit Hinweis, dass der Modus den Zustand vorgibt – so wirkt der Test nicht mehr kaputt. Alle 13 Sprachen.
