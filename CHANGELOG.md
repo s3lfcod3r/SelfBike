@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.58 · Dezember 2026
+- 🇬🇧 BES2 light menu: the light settings (unlock, automatic, manual switching) are now real on/off toggles like the Smart System, and the whole light menu is translated into all 13 languages. No new write targets — same values as before.
+- 🇩🇪 BES2-Licht-Menü: Die Licht-Einstellungen (Freischalten, Automatik, Hand-Schaltung) sind jetzt echte Ein/Aus-Umschalter wie beim Smart System, und das ganze Licht-Menü ist in alle 13 Sprachen übersetzt. Keine neuen Schreibziele – dieselben Werte wie zuvor.
+
+---
+
 ## 1.11.57 · Dezember 2026
 - 🇬🇧 BES2 light menu: the light setting is now worded as a clear "unlock the light" control with a short intro — same idea as the Smart System. The dealer-config field (0113) stays a read/write choice; no new write targets.
 - 🇩🇪 BES2-Licht-Menü: Die Licht-Einstellung ist jetzt klar als „Licht freischalten" benannt, mit kurzem Intro – gleiche Idee wie beim Smart System. Das Feld (0113) bleibt eine Lese/Schreib-Auswahl; keine neuen Schreibziele.
