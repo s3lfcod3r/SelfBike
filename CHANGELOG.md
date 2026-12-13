@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.59 · Dezember 2026
+- 🇬🇧 Smart System light: the light test (6172) is now greyed out when the mode is "Always on"/"Always off", with a note explaining the mode forces the state — so the test no longer looks broken. All 13 languages.
+- 🇩🇪 Smart-System-Licht: Der Lichttest (6172) ist jetzt ausgegraut, wenn der Modus auf „Immer an"/„Immer aus" steht, mit Hinweis, dass der Modus den Zustand vorgibt – so wirkt der Test nicht mehr kaputt. Alle 13 Sprachen.
+
+---
+
 ## 1.11.58 · Dezember 2026
 - 🇬🇧 BES2 light menu: the light settings (unlock, automatic, manual switching) are now real on/off toggles like the Smart System, and the whole light menu is translated into all 13 languages. No new write targets — same values as before.
 - 🇩🇪 BES2-Licht-Menü: Die Licht-Einstellungen (Freischalten, Automatik, Hand-Schaltung) sind jetzt echte Ein/Aus-Umschalter wie beim Smart System, und das ganze Licht-Menü ist in alle 13 Sprachen übersetzt. Keine neuen Schreibziele – dieselben Werte wie zuvor.

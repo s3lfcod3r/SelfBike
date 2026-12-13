@@ -711,6 +711,8 @@ const PAGES = {
     const avail = ok('lightAvailable') && val('lightAvailable') === true; // 6176: Licht freigeschaltet?
     const canSwitch = can && ok('lightState') && avail; // Licht direkt an/aus (6172) nur, wenn freigeschaltet, freigegeben und lesbar
     const cur = val('lightMode');
+    // Bei Modus „Immer an" (1) / „Immer aus" (0) nagelt der Modus den Zustand fest – der Lichttest (6172) wird vom Motor überschrieben.
+    const modeForces = ok('lightMode') && (cur === 0 || cur === 1);
     const w = ok('lightPower') ? val('lightPower') : 1;
     // Bestätigung nur, wenn die Leistung wirklich geschrieben wird (geändert oder Licht noch nicht freigeschaltet)
     const powerFixed = ok('lightPower') && val('lightAvailable') === true;
@@ -724,9 +726,9 @@ const PAGES = {
         </div>
         <p class="foot">${esc(t(!can ? 'ui.lightLockedWhy' : (avail ? 'ui.lightDisableHint' : 'ui.lightEnableHint')))}</p>
         <div class="group noico" style="margin-top:12px">
-          <label class="row" id="lonRow"><span class="t">${esc(t('ui.lightOnOff'))}</span><input type="checkbox" class="sw" id="lightOn"${val('lightState') ? ' checked' : ''}${canSwitch ? '' : ' disabled'}></label>
+          <label class="row" id="lonRow"><span class="t">${esc(t('ui.lightOnOff'))}</span><input type="checkbox" class="sw" id="lightOn"${val('lightState') ? ' checked' : ''}${canSwitch && !modeForces ? '' : ' disabled'}></label>
         </div>
-        <p class="foot">${esc(t(!can ? 'ui.lightSwitchLocked' : (avail ? 'ui.lightOnOffNote' : 'ui.lightOnOffNeedsEnable')))}</p>
+        <p class="foot">${esc(t(!can ? 'ui.lightSwitchLocked' : (!avail ? 'ui.lightOnOffNeedsEnable' : (modeForces ? 'ui.lightTestModeLocked' : 'ui.lightOnOffNote'))))}</p>
         <p class="explain" style="margin-top:14px">${esc(t('ui.lightExplain'))}</p>
         <div class="group noico" id="lmList">${[1, 2, 3, 4].map((n) =>
           `<button class="row${cur === n ? ' sel' : ''}" data-mode="${n}" data-tip="tip.lightMode"${can ? '' : ' disabled'}><span class="t">${esc(LIGHT_MODES[n])}</span><span class="check">✓</span></button>`).join('')}</div>
@@ -756,7 +758,7 @@ const PAGES = {
           if (avail && !wantAvail) return propose(() => planLightDisable(S)); // Freischaltung ausschalten (6176 → aus)
           if (!avail && !wantAvail) return toast(t('msg.noChange'), 'ok');     // nicht freigeschaltet und soll es bleiben
           if (powerChanged() && !$('lampsOk').checked) return toast(t('msg.lampsFirst'), 'warn');
-          const wantOn = canSwitch ? $('lightOn').checked : null;
+          const wantOn = (canSwitch && !modeForces) ? $('lightOn').checked : null;
           propose(() => {
             const plan = planLight(S, { mode, watts: Number($('lw').value) });
             const curOn = ok('lightState') ? val('lightState') : null;
