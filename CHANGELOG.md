@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.57 · Dezember 2026
+- 🇬🇧 BES2 light menu: the light setting is now worded as a clear "unlock the light" control with a short intro — same idea as the Smart System. The dealer-config field (0113) stays a read/write choice; no new write targets.
+- 🇩🇪 BES2-Licht-Menü: Die Licht-Einstellung ist jetzt klar als „Licht freischalten" benannt, mit kurzem Intro – gleiche Idee wie beim Smart System. Das Feld (0113) bleibt eine Lese/Schreib-Auswahl; keine neuen Schreibziele.
+
+---
+
 ## 1.11.56 · Dezember 2026
 - 🇬🇧 Smart System (BES3) report now has the editable "Brand / model" field too (like BES2): type the real name, it shows in the report and PDF file name and is remembered per bike. Handy when the bike only reports a code.
 - 🇩🇪 Der Smart-System-Bericht (BES3) hat jetzt auch das Eingabefeld „Marke / Modell" (wie BES2): echten Namen eintippen, er erscheint im Bericht und im PDF-Dateinamen und wird pro Rad gemerkt. Praktisch, wenn das Rad nur einen Code liefert.
