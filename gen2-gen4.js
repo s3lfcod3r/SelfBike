@@ -877,7 +877,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function fieldsForCat(key){ const out=[]; for(const s of (SPECS||[])) for(const f of (s.fields||[])) if(catOfField(s,f)===key) out.push({s,f}); return out; }
   // Freundliche Beschreibung je Feld (Titel/Erklärung/Steuerung)
   const META={
-    LightCapability:       {t:'Licht am Rad',            d:'Ob dein Rad überhaupt ein Licht ansteuern kann. Muss auf „Licht möglich" stehen, damit das Licht funktioniert.', c:'choice'},
+    LightCapability:       {t:'Licht freischalten',      d:'Schaltet frei, ob dein Rad das Licht ansteuern darf. „Licht möglich" = freigeschaltet (Licht funktioniert), „nicht möglich" = gesperrt (bleibt dunkel). Wenn Lampen dran sind, aber nichts leuchtet, ist es oft nur hier nicht freigeschaltet.', c:'choice'},
     AutoSwitching:         {t:'Licht automatisch schalten', d:'Wenn „An", kümmert sich das System selbst ums Licht.', c:'choice'},
     DriverSwitchingAllowed:{t:'Licht von Hand schaltbar', d:'Ob du das Licht selbst am Display ein- und ausschalten darfst.', c:'choice'},
     LightPowerReserve:     {get t(){ return tb('st.lightPowT'); }, get d(){ return tb('st.lightPowD'); }, c:'step', u:'W', min:3, max:18, step:0.5},
@@ -1075,6 +1075,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       if(e){ e.sibs.push({t:it.s.t,did:it.s.did,s:it.s,f:it.f}); } else { const u={s:it.s,f:it.f,sibs:[]}; byName.set(it.f.name,u); uniq.push(u); } }
     for(const {s,f,sibs} of uniq){ const blk=buildBlock(s,f,metaOf(f,s.label)); blk.sibs=sibs; frag.appendChild(blk.el); blocks.push(blk); }
     body.innerHTML=''; body.appendChild(frag);
+    if(c.key==='licht'){ const intro=document.createElement('p'); intro.className='desc'; intro.style.cssText='margin:2px 4px 12px'; intro.textContent='Hier geht es ums Licht: freischalten, Automatik, Hand-Schaltung und Lichtleistung. Wenn Lampen dran sind, aber nichts leuchtet, ist das Licht oft nur noch nicht freigeschaltet.'; body.insertBefore(intro, body.firstChild); }
     for(const blk of blocks){ await loadBlock(blk); } // streng nacheinander
     if(c.key==='licht') applyLightGen(blocks);
     // Power Port (12 V): Am Port kann das eBike-ABS hängen → bei ABS (oder unbekanntem Status) nur anzeigen, nicht schalten
