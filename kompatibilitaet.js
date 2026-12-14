@@ -31,7 +31,7 @@ var SYS = [
   { sys:'smart', icon:'⚡', acc:'var(--self-teal-bright)', name:'Smart System (BES3)', k:'Kiox 300/500 · LED Remote',
     cats:[
       { tKey:'catMotors', kind:'motors', chips:['BDU3740 (Performance Line CX)','BDU3741 (Performance Line CX / Cargo Line)','BDU3840 (Performance Line CX, Gen 5)','BDU3143 (Performance Line SX)','BDU3360 (Performance Line)'] },
-      { tKey:'catBatteries', kind:'batteries', chips:['BBP3580 (PowerPack 800)','BBP3760 (PowerTube 625)','BBP3770 (PowerTube 750)','BBP3771 (PowerTube 750)','BBP3551 (PowerPack 545)','BBP3880 (PowerTube 800)','BBP3570 (PowerPack 725)','BBP3242'] },
+      { tKey:'catBatteries', kind:'batteries', chips:['BBP3580 (PowerPack 800)','BBP3760 (PowerTube 625)','BBP3770 (PowerTube 750)','BBP3771 (PowerTube 750)','BBP3551 (PowerPack 545)','BBP3880 (PowerTube 800)','BBP3570 (PowerPack 725)','BBP3242 (CompactTube 400)'] },
       { tKey:'catDisplays', kind:'displays', chips:['BHU3600 (Kiox 300)','BHU3700 (Kiox 500)','BHU3500 (Purion 400)','BHU3210 (Intuvia 200)','BRC3200 (Kiox 400C)','BRC3100 (System Controller)','BRC3800 (Purion 200)','BRC3600 (LED Remote)','BRC3300 (Mini Remote)'] },
       { tKey:'catUnits', plain:true, uchips:['uMotor','uBattery','uBattery2','uDisplay','uRemote','uConnect','uAbs','uGearing'] },
       { tKey:'catExtras', kind:'extras', chips:[] }
