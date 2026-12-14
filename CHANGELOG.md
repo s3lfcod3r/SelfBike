@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.67 · Dezember 2026
+- 🇬🇧 Fault catalog: Bosch code 532001 (communication fault between motor and battery) now has a plain-text meaning in all 13 languages, instead of showing up blank. (523001 = speed sensor was already covered.)
+- 🇩🇪 Fehlerkatalog: Der Bosch-Code 532001 (Kommunikationsfehler zwischen Motor und Akku) hat jetzt in allen 13 Sprachen einen Klartext – statt nur einen Strich zu zeigen. (523001 = Geschwindigkeitssensor war schon drin.)
+
+---
+
 ## 1.11.66 · Dezember 2026
 - 🇬🇧 Contribute to the list: the model field is now a per-brand pick-list — curated model names plus the models already approved by the community, so new entries stay consistent. Not listed? Just type it; it's added to the list after review. The compatibility list now also shows a BES2/Smart badge per bike.
 - 🇩🇪 Zur Liste beitragen: Das Modell-Feld ist jetzt eine Auswahl je Marke – kuratierte Modellnamen plus die bereits freigegebenen Community-Modelle, damit neue Einträge einheitlich bleiben. Nicht dabei? Einfach eintippen; nach der Freigabe wird es in die Liste aufgenommen. Die Kompatibilitätsliste zeigt außerdem ein BES2/Smart-Badge je Rad.
