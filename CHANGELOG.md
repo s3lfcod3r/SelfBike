@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.66 · Dezember 2026
+- 🇬🇧 Contribute to the list: the model field is now a per-brand pick-list — curated model names plus the models already approved by the community, so new entries stay consistent. Not listed? Just type it; it's added to the list after review. The compatibility list now also shows a BES2/Smart badge per bike.
+- 🇩🇪 Zur Liste beitragen: Das Modell-Feld ist jetzt eine Auswahl je Marke – kuratierte Modellnamen plus die bereits freigegebenen Community-Modelle, damit neue Einträge einheitlich bleiben. Nicht dabei? Einfach eintippen; nach der Freigabe wird es in die Liste aufgenommen. Die Kompatibilitätsliste zeigt außerdem ein BES2/Smart-Badge je Rad.
+
+---
+
 ## 1.11.65 · Dezember 2026
 - 🇬🇧 Compatibility list view: bikes per brand are now shown as a clean list — model name with the year as a badge, newest first — instead of a cloud of pills. Easier to scan, especially for brands with many models.
 - 🇩🇪 Kompatibilitätslisten-Ansicht: Räder je Marke erscheinen jetzt als übersichtliche Liste – Modellname mit dem Jahr als Badge, neueste zuerst – statt als Pillen-Wolke. Besser lesbar, gerade bei Marken mit vielen Modellen.
