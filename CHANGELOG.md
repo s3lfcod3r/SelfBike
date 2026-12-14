@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.68 · Dezember 2026
+- 🇬🇧 Model list: corrected wrong model names from community feedback — "Gisela" → Centurion E-Fire 960i; removed a few unconfirmed entries (Pegasus Savino, Rose Mayor, Lapierre e-Urban, VELOdeVILLE CEB).
+- 🇩🇪 Modell-Liste: falsche Modellnamen korrigiert (Community-Hinweise) – „Gisela" → Centurion E-Fire 960i; ein paar unbestätigte Einträge entfernt (Pegasus Savino, Rose Mayor, Lapierre e-Urban, VELOdeVILLE CEB).
+
+---
+
 ## 1.11.67 · Dezember 2026
 - 🇬🇧 Fault catalog: Bosch code 532001 (communication fault between motor and battery) now has a plain-text meaning in all 13 languages, instead of showing up blank. (523001 = speed sensor was already covered.)
 - 🇩🇪 Fehlerkatalog: Der Bosch-Code 532001 (Kommunikationsfehler zwischen Motor und Akku) hat jetzt in allen 13 Sprachen einen Klartext – statt nur einen Strich zu zeigen. (523001 = Geschwindigkeitssensor war schon drin.)
