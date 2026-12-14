@@ -287,9 +287,10 @@ async function scan(){
     if(!n){ setStatus('kein Gerät im Diagnosemodus – Kiox aus/15s/ein','err');
       progFinish('err','Kein Gerät gefunden',false); progMsg('Kiox aus → 15 Sek. warten → ein, dann erneut auslesen.'); reEnable(); return; }
     PROG.t=TARGETS.reduce((a,t)=>a+t.routines.length+t.dids.length,0)+1; PROG.d=0; progTick();
-    // Motor/Akku sind Pflicht; Display (soft) und Fast Charger (optional) dürfen fehlen/nicht antworten,
+    // Akku ist Pflicht; Motor darf fehlen (Akku allein auslesen, z. B. bei Akku-Reparatur ohne Rad).
+    // Display (soft) und Fast Charger (optional) dürfen fehlen/nicht antworten,
     // ohne das ganze Auslesen abzubrechen — sonst bleibt der Lauf bei einem Fremd-Display (COBI) hängen.
-    for(const t of TARGETS){ try{ await scanTarget(t); }catch(e){ if(!t.optional && !t.soft) throw e; log(t.name+': übersprungen ('+e.message+')','warn'); } await sleep(T.SESSION_GAP); }
+    for(const t of TARGETS){ try{ await scanTarget(t); }catch(e){ if(!t.optional && !t.soft && t.key!=='M') throw e; log(t.name+': übersprungen ('+e.message+')','warn'); } await sleep(T.SESSION_GAP); }
     // Fehlerspeicher NOCH IN der laufenden Sitzung lesen (Rad sicher verbunden + im Diagnosemodus), nicht erst
     // nachgelagert in __afterRead – dort geht bei manchen Rädern das USB ab und die Abfrage läuft ins Timeout.
     progMsg('Fehlerspeicher lesen …'); setStatus('Fehlerspeicher lesen …','busy');
@@ -724,7 +725,7 @@ async function reopenIfClosed(){ try{ if(device && device.opened===false) await 
 async function readDTC(){
   const out={};
   for(const t of TARGETS){
-    if(t.optional && !model[t.key]) continue; // Charger nur, wenn er beim Auslesen da war
+    if((t.optional || t.key==='M') && !model[t.key]) continue; // Charger/Motor nur, wenn sie beim Auslesen da waren
     // Display (Kiox/Nyon, soft) hat keinen nutzbaren Fehlerspeicher: 19 02 wird nie beantwortet,
     // läuft in 2×3 s Timeout und das reopenIfClosed/Retry reißt bei manchen Kiox die USB-Verbindung
     // ab ("USB getrennt"-Geräusch). Motor- und Akku-Fehler reichen → Display-Fehlerspeicher überspringen.
