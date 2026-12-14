@@ -1661,7 +1661,7 @@ function renderSmartReport() {
   const b = $('rTheme'); if (b) b.textContent = smartTheme === 'dark' ? '☀ Hell' : '🌙 Dunkel';
 }
 // Opt-in: erkannte Modell-Codes (keine Seriennummern) zur Kompatibilitätsliste beitragen.
-function contribLabel() { return (window.SelfBikeContribute && window.SelfBikeContribute.t(lang(), 'title')) || 'Zur Liste beitragen'; }
+function contribLabel() { return (window.SelfBikeContribute && window.SelfBikeContribute.t(lang(), 'button')) || 'Dein Fahrrad eintragen'; }
 async function openContributeSmart(opts) {
   if (!rows.length) return toast(t('ui.notConnected'), 'warn');
   if (demo) { if (opts && opts.auto) return; return toast((window.SelfBikeContribute && window.SelfBikeContribute.demoMsg(lang())) || 'Demo', 'warn'); }
@@ -1904,12 +1904,11 @@ async function refresh() {
   renderAll();
   if (stack.length) drawPage();
   // Erfolgreich ausgelesen (100 %): bestätigen und dezent zum Unterstützen einladen – gleiche Ko-fi-Karte wie beim
-  // Speichern. Das Beitragen-Angebot (Rad in die Liste) kommt erst nach „Fertig", damit sich nichts überlagert.
+  // Speichern. Kein Auto-Angebot mehr fürs Beitragen – das läuft nur noch über den Button „Dein Fahrrad eintragen".
   showSuccessKofi(t('msg.connectTitle'), t('msg.readOk'), {
     closeOnDone: true,
     onDone: () => {
       $('progLog').classList.remove('hidden');
-      if (!demo) setTimeout(() => { try { openContributeSmart({ auto: true }); } catch (e) {} }, 300);
     },
   });
 }

@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.61 · Dezember 2026
+- 🇬🇧 Bike-list contribution is now opt-in via the "Add your bike" button only — no more automatic pop-up after a read-out. The dialog shows a clear note (brand and model only; no display/Kiox, battery or accessories; no personal name). The Smart "Log" button is now called "Session log". All 13 languages.
+- 🇩🇪 Der Listen-Beitrag läuft jetzt nur noch über den Button „Dein Fahrrad eintragen" – kein automatisches Popup mehr nach dem Auslesen. Im Fenster steht ein klarer Hinweis (nur Marke und Modell; kein Display/Kiox, kein Akku, kein Zubehör; kein privater Name). Der Smart-Button „Protokoll" heißt jetzt „Sitzungs-Protokoll". Alle 13 Sprachen.
+
+---
+
 ## 1.11.60 · Dezember 2026
 - 🇬🇧 BES2 readout: signed values are now shown correctly — e.g. the battery's max. charge current reads −6.2 A instead of 4294961.1, and the current lookup table shows negative currents properly. Matrix/histogram rows (X0…X5) now carry a row number ([1], [2] …) so they can be told apart.
 - 🇩🇪 BES2-Auslesung: Werte mit Vorzeichen werden jetzt richtig angezeigt – z. B. der max. Ladestrom des Akkus als −6,2 A statt 4294961,1, und die Strom-Tabelle zeigt negative Ströme korrekt. Matrix-/Histogramm-Zeilen (X0…X5) haben jetzt eine Zeilennummer ([1], [2] …), damit man sie unterscheiden kann.
