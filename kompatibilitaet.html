@@ -77,6 +77,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 .brand .chev{width:16px;height:16px;color:var(--self-text-3);transition:transform .18s ease}
 .brand[open] .chev{transform:rotate(90deg);color:var(--self-teal-bright)}
 .brand .chips{padding:0 2px 12px}
+/* Räder-Modelle als saubere Liste (eine Zeile pro Rad), Jahr als Badge rechts */
+.brand .models{padding:2px 2px 12px;display:flex;flex-direction:column}
+.model{display:flex;align-items:center;gap:10px;padding:8px 4px;border-top:1px solid var(--self-line);font-size:13.5px;color:var(--self-text);line-height:1.3}
+.model:first-child{border-top:0}
+.model::before{content:"✓";color:var(--self-teal-bright);font-weight:800;font-size:11px;flex:none}
+.model .mn{flex:1;min-width:0}
+.model .my{font-family:var(--self-font-mono);font-size:11px;color:var(--self-text-2);background:var(--self-bg-3);border:1px solid var(--self-line);border-radius:999px;padding:1px 8px;flex:none}
 .bnone{color:var(--self-text-3);font-size:13px;padding:12px 2px;display:none}
 .reads{font-size:12.5px;color:var(--self-text-2);line-height:1.5;margin:10px 0 0}
 .foot-note{font-size:11.5px;color:var(--self-text-3);line-height:1.5;margin:8px 0 0}

@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.65 · Dezember 2026
+- 🇬🇧 Compatibility list view: bikes per brand are now shown as a clean list — model name with the year as a badge, newest first — instead of a cloud of pills. Easier to scan, especially for brands with many models.
+- 🇩🇪 Kompatibilitätslisten-Ansicht: Räder je Marke erscheinen jetzt als übersichtliche Liste – Modellname mit dem Jahr als Badge, neueste zuerst – statt als Pillen-Wolke. Besser lesbar, gerade bei Marken mit vielen Modellen.
+
+---
+
 ## 1.11.64 · Dezember 2026
 - 🇬🇧 Compatibility list cleaned up: removed 75 duplicates and 141 brand-only entries without a model, corrected brand spellings and split brand/model/year — 449 → 291 clean, unique bikes. Added brands: Carver, E-Bike Manufaktur, Pole, Rose, Ruff Cycles, Wanderer, Whyte.
 - 🇩🇪 Kompatibilitätsliste aufgeräumt: 75 Dubletten und 141 reine „Marke+Jahr"-Einträge ohne Modell entfernt, Marken-Schreibweisen korrigiert, Marke/Modell/Jahr getrennt — 449 → 291 saubere, eindeutige Räder. Neue Marken: Carver, E-Bike Manufaktur, Pole, Rose, Ruff Cycles, Wanderer, Whyte.

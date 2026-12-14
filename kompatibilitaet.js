@@ -96,7 +96,11 @@ function brandGroups(list){
     var yearOnly = function(x){ return /^(19|20)\d{2}$/.test(x) || x.toLowerCase() === g.name.toLowerCase(); };
     if (g.items.some(function(x){ return !yearOnly(x); })) g.items = g.items.filter(function(x){ return !yearOnly(x); });
   });
-  out.forEach(function(g){ g.items.sort(function(a,b){ return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }); }); });
+  out.forEach(function(g){ g.items.sort(function(a,b){
+    var ya = (a.match(/((?:19|20)\d{2})$/) || [])[1] || '0', yb = (b.match(/((?:19|20)\d{2})$/) || [])[1] || '0';
+    if (ya !== yb) return yb.localeCompare(ya);
+    return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+  }); });
   return out.sort(function(a,b){ return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
 }
 function chip(txt, plain){ return '<span class="chip'+(plain?' plain':'')+'">'+esc(txt)+'</span>'; }
@@ -126,7 +130,7 @@ function applyBikeSearch(){
   [].forEach.call(document.querySelectorAll('#b-chips .brand'), function(d){
     var brandHit = !q || d.getAttribute('data-brand').indexOf(q) >= 0;
     var hits = 0;
-    [].forEach.call(d.querySelectorAll('.chip'), function(c){
+    [].forEach.call(d.querySelectorAll('.model'), function(c){
       var show = brandHit || c.getAttribute('data-m').indexOf(q) >= 0;
       c.style.display = show ? '' : 'none'; if (show) hits++;
     });
@@ -155,8 +159,8 @@ function render(){
   var groups = brandGroups(union(BIKES, COMM.bikes));
   var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
   el('b-chips').innerHTML = groups.map(function(g){
-    return '<details class="brand" data-brand="'+esc(g.name.toLowerCase())+'"><summary><span class="bn">'+esc(g.name)+'</span><span class="cnt">'+g.items.length+'</span>'+CHEV+'</summary><div class="chips">'
-      + g.items.map(function(b){ return '<span class="chip plain" data-m="'+esc(b.toLowerCase())+'">'+esc(b)+'</span>'; }).join('') + '</div></details>';
+    return '<details class="brand" data-brand="'+esc(g.name.toLowerCase())+'"><summary><span class="bn">'+esc(g.name)+'</span><span class="cnt">'+g.items.length+'</span>'+CHEV+'</summary><div class="models">'
+      + g.items.map(function(b){ var ym = b.match(/\s((?:19|20)\d{2})$/); var yr = ym ? ym[1] : ''; var nm = yr ? b.slice(0, b.length - 5).trim() : b; return '<span class="model" data-m="'+esc(b.toLowerCase())+'"><span class="mn">'+esc(nm)+'</span>'+(yr ? '<span class="my">'+esc(yr)+'</span>' : '')+'</span>'; }).join('') + '</div></details>';
   }).join('');
   var models = groups.reduce(function(n, g){ return n + g.items.length; }, 0);
   el('b-count').textContent = SR('count').replace('{b}', groups.length).replace('{m}', models);
