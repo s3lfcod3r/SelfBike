@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.73 · Dezember 2026
+- 🇬🇧 Compatibility list: battery BBP3242 now shown with its plain name – CompactTube 400 (Smart System).
+- 🇩🇪 Kompatibilitätsliste: Akku BBP3242 wird jetzt mit Klarnamen angezeigt – CompactTube 400 (Smart System).
+
 ## 1.11.72 · Dezember 2026
 - 🇬🇧 Compatibility list: removed a non-existent "Riese & Müller Cargo Line (Purion 200)" entry — that's a motor plus control unit, not a bike model. Motor and battery chips are now consistent: every Bosch code shows its plain name where known (e.g. BDU350 → Performance Line, BBP3760 → PowerTube 625). Thanks for the forum feedback.
 - 🇩🇪 Kompatibilitätsliste: ein nicht existierendes „Riese & Müller Cargo Line (Purion 200)" entfernt — das ist Motor plus Bedieneinheit, kein Rad-Modell. Motor- und Akku-Angaben jetzt einheitlich: Jeder Bosch-Code zeigt, wo bekannt, seinen Klarnamen (z. B. BDU350 → Performance Line, BBP3760 → PowerTube 625). Danke für den Forum-Hinweis.

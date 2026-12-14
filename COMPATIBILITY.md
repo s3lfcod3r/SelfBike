@@ -61,7 +61,7 @@
 - PowerPack 545 (BBP3551)
 - PowerTube 800 (BBP3880)
 - PowerPack 725 (BBP3570)
-- BBP3242
+- CompactTube 400 (BBP3242)
 
 **Steuergeräte, die abgefragt werden / Units that are queried** (werden gelesen, sofern verbaut / read when installed)
 - Motor (DriveUnit)
