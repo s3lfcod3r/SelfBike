@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.71 · Dezember 2026
+- 🇬🇧 Contribute: added a clear "Model not listed? Just type it here." button in the dialog, so it's obvious you can add an unlisted model yourself (it goes to review). All 13 languages.
+- 🇩🇪 Beitragen: Im Fenster gibt es jetzt einen klaren Button „Modell nicht dabei? Einfach hier eintippen", damit sofort klar ist, dass man ein fehlendes Modell selbst eintragen kann (geht zur Freigabe). Alle 13 Sprachen.
+
+---
+
 ## 1.11.70 · Dezember 2026
 - 🇬🇧 Model list: more fixes — Canyon Pathlite:ON, Rose Mayor Plus, Winora Sinus iX10, and the "Urban Jungle" entries merged into Granville Jungle Barrio.
 - 🇩🇪 Modell-Liste: weitere Korrekturen – Canyon Pathlite:ON, Rose Mayor Plus, Winora Sinus iX10, und die „Urban Jungle"-Einträge mit Granville Jungle Barrio zusammengelegt.
