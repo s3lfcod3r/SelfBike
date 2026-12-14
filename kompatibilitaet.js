@@ -21,8 +21,8 @@ var TR = {
 var SYS = [
   { sys:'bes2', icon:'🔧', acc:'var(--self-teal)', name:'BES2', k:'Kiox · Nyon · Intuvia · Purion',
     cats:[
-      { tKey:'catMotors', kind:'motors', chips:['BDU250PCX','BDU350','BDU365','BDU450CX'] },
-      { tKey:'catBatteries', kind:'batteries', chips:['BBP281','BBP290','BBP291','BBS275','PowerPack 400'] },
+      { tKey:'catMotors', kind:'motors', chips:['BDU250PCX (Performance Line CX, Gen 2)','BDU350 (Performance Line)','BDU365 (Performance Line)','BDU450CX (Performance Line CX)'] },
+      { tKey:'catBatteries', kind:'batteries', chips:['BBP281 (PowerTube 500)','BBP290 (PowerTube 625)','BBP291 (PowerTube 625)','BBS275 (PowerPack 500)','PowerPack 400'] },
       { tKey:'catDisplays', kind:'displays', chips:['Intuvia (BUI255)','Kiox (BUI330)','Nyon (BUI350)','Nyon 1 1GB (BUI270)','Nyon 1 8GB (BUI275)','Purion (BUI215)','COBI *'] },
       { tKey:'catExtras', kind:'extras', chips:[] }
     ],
@@ -30,8 +30,8 @@ var SYS = [
   },
   { sys:'smart', icon:'⚡', acc:'var(--self-teal-bright)', name:'Smart System (BES3)', k:'Kiox 300/500 · LED Remote',
     cats:[
-      { tKey:'catMotors', kind:'motors', chips:['BDU3740','BDU3741','BDU3840','BDU3143 (Performance Line SX)','BDU3360 (Performance Line)'] },
-      { tKey:'catBatteries', kind:'batteries', chips:['BBP3580 (PowerPack 800)','BBP3760','BBP3770 (PowerTube 750)','BBP3771','BBP3551','BBP3880 (PowerTube 800)','BBP3570 (PowerPack 725)','BBP3242'] },
+      { tKey:'catMotors', kind:'motors', chips:['BDU3740 (Performance Line CX)','BDU3741 (Performance Line CX / Cargo Line)','BDU3840 (Performance Line CX, Gen 5)','BDU3143 (Performance Line SX)','BDU3360 (Performance Line)'] },
+      { tKey:'catBatteries', kind:'batteries', chips:['BBP3580 (PowerPack 800)','BBP3760 (PowerTube 625)','BBP3770 (PowerTube 750)','BBP3771 (PowerTube 750)','BBP3551 (PowerPack 545)','BBP3880 (PowerTube 800)','BBP3570 (PowerPack 725)','BBP3242'] },
       { tKey:'catDisplays', kind:'displays', chips:['BHU3600 (Kiox 300)','BHU3700 (Kiox 500)','BHU3500 (Purion 400)','BHU3210 (Intuvia 200)','BRC3200 (Kiox 400C)','BRC3100 (System Controller)','BRC3800 (Purion 200)','BRC3600 (LED Remote)','BRC3300 (Mini Remote)'] },
       { tKey:'catUnits', plain:true, uchips:['uMotor','uBattery','uBattery2','uDisplay','uRemote','uConnect','uAbs','uGearing'] },
       { tKey:'catExtras', kind:'extras', chips:[] }
@@ -70,7 +70,7 @@ function unionBikes(base, extra){
   });
   return out;
 }
-var BIKES = ['Cube Reaction Hybrid Pro 2021','Cube Nutrail Hybrid 2016','Radon ZR Team 2021','Radon Relate 8.0 2021','Winora Sinus R5 2023','HNF UD4 (Rohloff) 2023','Nicolai G16 EBOXX 2020','Victoria eTrekking 7.8 2021','Focus Thron² 6.7 2023','Riese & Müller Delite 2017','Cannondale (Smart Cargo) 2024','Riese & Müller Charger4 GT Rohloff 2024','Diamant Zing Deluxe 2023','Radon Render 8.0 625 2023','Radon Solution Hybrid 2023','Cube Stereo Hybrid ONE77 2025','Cube Editor Hybrid 2024','Riese & Müller Cargo Line (Purion 200)','Scor 6080Z GX 2023'];
+var BIKES = ['Cube Reaction Hybrid Pro 2021','Cube Nutrail Hybrid 2016','Radon ZR Team 2021','Radon Relate 8.0 2021','Winora Sinus R5 2023','HNF UD4 (Rohloff) 2023','Nicolai G16 EBOXX 2020','Victoria eTrekking 7.8 2021','Focus Thron² 6.7 2023','Riese & Müller Delite 2017','Cannondale (Smart Cargo) 2024','Riese & Müller Charger4 GT Rohloff 2024','Diamant Zing Deluxe 2023','Radon Render 8.0 625 2023','Radon Solution Hybrid 2023','Cube Stereo Hybrid ONE77 2025','Cube Editor Hybrid 2024','Scor 6080Z GX 2023'];
 
 var cur = detectLang(); if (!TR[cur]) cur = 'en';
 function T(k){ return (TR[cur] && TR[cur][k]) || TR.en[k] || TR.de[k] || k; }

@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.72 · Dezember 2026
+- 🇬🇧 Compatibility list: removed a non-existent "Riese & Müller Cargo Line (Purion 200)" entry — that's a motor plus control unit, not a bike model. Motor and battery chips are now consistent: every Bosch code shows its plain name where known (e.g. BDU350 → Performance Line, BBP3760 → PowerTube 625). Thanks for the forum feedback.
+- 🇩🇪 Kompatibilitätsliste: ein nicht existierendes „Riese & Müller Cargo Line (Purion 200)" entfernt — das ist Motor plus Bedieneinheit, kein Rad-Modell. Motor- und Akku-Angaben jetzt einheitlich: Jeder Bosch-Code zeigt, wo bekannt, seinen Klarnamen (z. B. BDU350 → Performance Line, BBP3760 → PowerTube 625). Danke für den Forum-Hinweis.
+
 ## 1.11.71 · Dezember 2026
 - 🇬🇧 Contribute: added a clear "Model not listed? Just type it here." button in the dialog, so it's obvious you can add an unlisted model yourself (it goes to review). All 13 languages.
 - 🇩🇪 Beitragen: Im Fenster gibt es jetzt einen klaren Button „Modell nicht dabei? Einfach hier eintippen", damit sofort klar ist, dass man ein fehlendes Modell selbst eintragen kann (geht zur Freigabe). Alle 13 Sprachen.

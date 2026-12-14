@@ -4,7 +4,7 @@
 
 🇬🇧 This list shows what **SelfBike** has already read out successfully – based on real read-out reports from the community. It grows with every report sent in. Yours missing? Send it to **info@selfcoder.de**.
 
-> Stand / As of: 24.11.2026 · Keine Seriennummern, keine persönlichen Daten. / No serial numbers, no personal data.
+> Stand / As of: 14.12.2026 · Keine Seriennummern, keine persönlichen Daten. / No serial numbers, no personal data.
 
 ---
 
@@ -49,16 +49,16 @@
 **Motoren / Motors**
 - BDU3740 (Performance Line CX)
 - BDU3741 (Performance Line CX / Cargo Line)
-- BDU3840 (Performance Line CX, Gen5)
+- BDU3840 (Performance Line CX, Gen 5)
 - BDU3143 (Performance Line SX)
 - BDU3360 (Performance Line)
 
 **Akkus / Batteries**
 - PowerPack 800 (BBP3580)
-- BBP3760
-- BBP3770 (PowerTube 750)
-- BBP3771
-- BBP3551
+- PowerTube 625 (BBP3760)
+- PowerTube 750 (BBP3770)
+- PowerTube 750 (BBP3771)
+- PowerPack 545 (BBP3551)
 - PowerTube 800 (BBP3880)
 - PowerPack 725 (BBP3570)
 - BBP3242
@@ -104,7 +104,7 @@
 - Radon Solution Hybrid 2023
 - Cube Stereo Hybrid ONE77 2025 (Smart System, Kiox 400C)
 - Cube Editor Hybrid 2024 (Smart System, Performance Line SX, System Controller)
-- Riese & Müller Cargo Line (Smart System, Purion 200)
+- Scor 6080Z GX 2023 (Smart System)
 
 ---
 
