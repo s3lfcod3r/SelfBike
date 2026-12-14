@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.63 · Dezember 2026
+- 🇬🇧 Contribute to the list: an entry now needs a real model name — brand + year alone (e.g. "Cube 2022") or just a component name (Kiox, Nyon, Active Line …) is no longer accepted, and stray component names are stripped from the model. Cleaner list data (client and server).
+- 🇩🇪 Zur Liste beitragen: Es muss jetzt ein echter Modellname dastehen — nur Marke + Jahr (z. B. „Cube 2022") oder nur ein Bauteilname (Kiox, Nyon, Active Line …) wird nicht mehr angenommen, und Bauteil-Namen werden aus dem Modell gestrichen. Sauberere Listendaten (Client und Server).
+
+---
+
 ## 1.11.62 · Dezember 2026
 - 🇬🇧 Connection hint ("This is how to connect"): the "Don't show again" box is no longer pre-checked — the hint now shows before every connect until you tick it yourself. Earlier dismissals are reset once, so the hint reappears for everyone.
 - 🇩🇪 Verbindungs-Hinweis („So klappt die Verbindung"): Die „Nicht mehr anzeigen"-Box ist nicht mehr vorangehakt — der Hinweis kommt jetzt vor jedem Verbinden, bis du selbst anhakst. Frühere Abschaltungen werden einmalig zurückgesetzt, damit der Hinweis bei allen nochmal kommt.
