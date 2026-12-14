@@ -463,7 +463,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     g+='<div class="gh">'+esc(t('tile.battery'))+'</div><div class="group">'+drow('🔋','#22a35a',tb('akkuDetail'),tb('akkuDetailSub'),'akku')+'</div>';
     g+='<div class="gh">'+esc(t('nav.ride'))+'</div><div class="group">'+drow('📊','#3b82f6',tb('statsTitle'),tb('statsSub'),'stats')+'</div>';
     g+='<div class="gh">'+esc(t('ui.groupBike'))+'</div><div class="group">'+drow('⚙️','#64748b',t('grp.Antrieb'),tb('antriebSub'),'antrieb')+(svcHist.length?drow('🔧','#33a78c',tb('st.svcHistT'),tb('st.svcHistS'),'servicehist'):'')+drow('⚠️','#e5534b',t('ui.faults'),tb('faultsSub'),'fehler')+(M().C?drow('⚡','#f0a500','Fast Charger',str('C','5b7c')||'','charger'):'')+'</div>';
-    const contribT=(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'title'):'Zur Liste beitragen');
+    const contribT=(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'button'):'Dein Fahrrad eintragen');
     const contribS=(window.SelfBikeContribute?window.SelfBikeContribute.t(curLang,'consent'):'');
     // Alltag sichtbar: Backup sichern · PDF · Support-Paket · Zur Liste beitragen
     g+='<div class="gh">'+esc(t('ui.groupSafe'))+'</div><div class="group">'
@@ -659,8 +659,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     try{ window.sbReadStat&&window.sbReadStat('bes2',curLang); }catch(e){}
     // Hinweis: Zwei Akkus + Fast Charger gleichzeitig – dabei bleibt ein Akku oft unvollständig (Bosch IBD verweigert die Kombi sogar).
     try{ const m=M(); if(m && m['A2'] && m['C']) toast('Zwei Akkus + Fast Charger erkannt – dabei kann ein Akku unvollständig ausgelesen werden. Für vollständige Werte den Fast Charger abziehen und neu auslesen.','warn'); }catch(e){}
-    // Beitragen-Angebot erst zeigen, wenn der Nutzer das „Fertig"-Fenster schließt – nicht drüberschieben.
-    window.__afterReadContrib=function(){ try{ window.contributeBES2&&window.contributeBES2({auto:true}); }catch(e){} }; }catch(e){} };
+    // Kein Auto-Angebot mehr nach dem Auslesen – Beitragen läuft nur noch über den Button „Dein Fahrrad eintragen".
+    window.__afterReadContrib=null; }catch(e){} };
   function supportInfoText(){ const n=protoLoad().length; return ['SelfBike · BES2 (Gen2–4) — Support-Paket','Erstellt: '+new Date().toLocaleString('de-DE'),'Rad: '+(str('M','5b7c')||'?')+' / '+(str('A','5b7c')||'?')+' / '+(str('D','5b7c')||'?'),'Gesamt-km: '+(num('M','0167')!=null?nf(num('M','0167'),1):'—'),'','Enthalten: alle im Browser gespeicherten Auslese-Protokolle ('+n+') mit ausgeblendeten Seriennummern/IDs, Änderungs-Protokoll'+(CHANGELOG.length?' ('+CHANGELOG.length+' Einträge)':' (leer)')+', Fehler-Protokoll'+(ERRLOG.length?' ('+ERRLOG.length+')':'')+', ggf. deine Anhänge.','Kontakt: info@selfcoder.de','','Erstellt mit SelfBike · bike.selfcoder.de'].join('\n'); }
   function openSupport(){
     const n=protoLoad().length;
