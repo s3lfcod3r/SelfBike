@@ -36,7 +36,8 @@
  "Pole": ["Voima"],
  "Radon": ["Deft", "Relate", "Render", "Solution"],
  "Riese & Müller": ["Charger", "Charger GT", "Delite", "SuperDelite", "Load", "Load4", "Multicharger", "Nevo", "Roadster", "Swing", "UBN"],
- "Rose": ["Sneak", "Xtra Watt"],
+ "Granville": ["E-Urban", "Jungle Barrio"],
+ "Rose": ["Mayor Plus", "Sneak", "Xtra Watt"],
  "Ruff Cycles": ["Lil Buddy", "The Ruffian", "Smooth Criminal"],
  "Santa Cruz": ["Bullit", "Heckler", "Vala"],
  "Scott": ["Patron eRIDE", "Genius eRIDE", "Axis eRIDE", "Sub eRIDE", "Lumen eRIDE"],
@@ -47,7 +48,7 @@
  "VELOdeVILLE": ["AEB", "KEB"],
  "Wanderer": ["E-Tourer"],
  "Whyte": ["E-Lyte"],
- "Winora": ["Sinus", "Yakun", "Yucatan"],
+ "Winora": ["Sinus", "Sinus iX10", "Yakun", "Yucatan"],
  "Zemo": ["SU FS"],
  "i:SY": ["N3.8", "E5", "S8"]
 }

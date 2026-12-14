@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.70 · Dezember 2026
+- 🇬🇧 Model list: more fixes — Canyon Pathlite:ON, Rose Mayor Plus, Winora Sinus iX10, and the "Urban Jungle" entries merged into Granville Jungle Barrio.
+- 🇩🇪 Modell-Liste: weitere Korrekturen – Canyon Pathlite:ON, Rose Mayor Plus, Winora Sinus iX10, und die „Urban Jungle"-Einträge mit Granville Jungle Barrio zusammengelegt.
+
+---
+
 ## 1.11.69 · Dezember 2026
 - 🇬🇧 Model list overhaul: went through every brand, verified model names and fixed misspellings and duplicates (e.g. e-Omnia, Jam2, Topstone, E-Teru, Life S, Vitality Eco, Sonic Evo), merged "HNF" into "HNF Nicolai" and dropped non-models. List cleaned to 221 entries.
 - 🇩🇪 Modell-Liste überarbeitet: alle Marken durchgegangen, Modellnamen verifiziert, Tippfehler und Doppel korrigiert (z. B. e-Omnia, Jam2, Topstone, E-Teru, Life S, Vitality Eco, Sonic Evo), „HNF" mit „HNF Nicolai" zusammengelegt und Nicht-Modelle entfernt. Liste auf 221 Einträge bereinigt.
