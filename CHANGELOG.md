@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.69 · Dezember 2026
+- 🇬🇧 Model list overhaul: went through every brand, verified model names and fixed misspellings and duplicates (e.g. e-Omnia, Jam2, Topstone, E-Teru, Life S, Vitality Eco, Sonic Evo), merged "HNF" into "HNF Nicolai" and dropped non-models. List cleaned to 221 entries.
+- 🇩🇪 Modell-Liste überarbeitet: alle Marken durchgegangen, Modellnamen verifiziert, Tippfehler und Doppel korrigiert (z. B. e-Omnia, Jam2, Topstone, E-Teru, Life S, Vitality Eco, Sonic Evo), „HNF" mit „HNF Nicolai" zusammengelegt und Nicht-Modelle entfernt. Liste auf 221 Einträge bereinigt.
+
+---
+
 ## 1.11.68 · Dezember 2026
 - 🇬🇧 Model list: corrected wrong model names from community feedback — "Gisela" → Centurion E-Fire 960i; removed a few unconfirmed entries (Pegasus Savino, Rose Mayor, Lapierre e-Urban, VELOdeVILLE CEB).
 - 🇩🇪 Modell-Liste: falsche Modellnamen korrigiert (Community-Hinweise) – „Gisela" → Centurion E-Fire 960i; ein paar unbestätigte Einträge entfernt (Pegasus Savino, Rose Mayor, Lapierre e-Urban, VELOdeVILLE CEB).
