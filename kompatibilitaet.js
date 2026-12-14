@@ -60,6 +60,16 @@ function union(base, extra){
   (extra||[]).forEach(function(x){ var k = normKey(x); if (k && !seen[k]) { seen[k] = 1; out.push(x); } });
   return out;
 }
+// Wie union, aber für Rad-Objekte {name,sys}: entdoppelt nach Name, übernimmt das System (bes2/smart).
+function unionBikes(base, extra){
+  var out = [], seen = {};
+  base.concat(extra||[]).forEach(function(x){
+    var k = normKey(x.name); if (!k) return;
+    if (!seen[k]) { seen[k] = { name: x.name, sys: x.sys || '' }; out.push(seen[k]); }
+    else if (!seen[k].sys && x.sys) seen[k].sys = x.sys;
+  });
+  return out;
+}
 var BIKES = ['Cube Reaction Hybrid Pro 2021','Cube Nutrail Hybrid 2016','Radon ZR Team 2021','Radon Relate 8.0 2021','Winora Sinus R5 2023','HNF UD4 (Rohloff) 2023','Nicolai G16 EBOXX 2020','Victoria eTrekking 7.8 2021','Focus Thron² 6.7 2023','Riese & Müller Delite 2017','Cannondale (Smart Cargo) 2024','Riese & Müller Charger4 GT Rohloff 2024','Diamant Zing Deluxe 2023','Radon Render 8.0 625 2023','Radon Solution Hybrid 2023','Cube Stereo Hybrid ONE77 2025','Cube Editor Hybrid 2024','Riese & Müller Cargo Line (Purion 200)','Scor 6080Z GX 2023'];
 
 var cur = detectLang(); if (!TR[cur]) cur = 'en';
@@ -85,21 +95,22 @@ function splitBrand(name){
 function brandGroups(list){
   var map = {}, out = [];
   list.forEach(function(b){
-    var p = splitBrand(b), key = p.brand.toLowerCase();
+    var p = splitBrand(b.name), key = p.brand.toLowerCase();
     if (!map[key]) { map[key] = { name: p.brand, items: [], seen: {} }; out.push(map[key]); }
     var label = p.rest || p.brand, lk = label.toLowerCase();
-    if (!map[key].seen[lk]) { map[key].seen[lk] = 1; map[key].items.push(label); }
+    if (!map[key].seen[lk]) { map[key].seen[lk] = { label: label, sys: b.sys || '' }; map[key].items.push(map[key].seen[lk]); }
+    else if (!map[key].seen[lk].sys && b.sys) map[key].seen[lk].sys = b.sys;
   });
   // Hat eine Marke echte Modellnamen, werden ihre Einträge mit nur einem Baujahr („2023") ausgeblendet.
   // Gibt es bei einer Marke nur Baujahre, bleiben diese stehen, damit die Marke sichtbar bleibt.
   out.forEach(function(g){
-    var yearOnly = function(x){ return /^(19|20)\d{2}$/.test(x) || x.toLowerCase() === g.name.toLowerCase(); };
+    var yearOnly = function(x){ return /^(19|20)\d{2}$/.test(x.label) || x.label.toLowerCase() === g.name.toLowerCase(); };
     if (g.items.some(function(x){ return !yearOnly(x); })) g.items = g.items.filter(function(x){ return !yearOnly(x); });
   });
   out.forEach(function(g){ g.items.sort(function(a,b){
-    var ya = (a.match(/((?:19|20)\d{2})$/) || [])[1] || '0', yb = (b.match(/((?:19|20)\d{2})$/) || [])[1] || '0';
+    var ya = (a.label.match(/((?:19|20)\d{2})$/) || [])[1] || '0', yb = (b.label.match(/((?:19|20)\d{2})$/) || [])[1] || '0';
     if (ya !== yb) return yb.localeCompare(ya);
-    return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+    return a.label.localeCompare(b.label, undefined, { numeric: true, sensitivity: 'base' });
   }); });
   return out.sort(function(a,b){ return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); });
 }
@@ -156,11 +167,11 @@ function render(){
   el('s-comp').textContent = T('sComp');
   el('s-fault').textContent = T('sFault');
   el('b-title').textContent = T('bTitle');
-  var groups = brandGroups(union(BIKES, COMM.bikes));
+  var groups = brandGroups(unionBikes(BIKES.map(function(n){ return { name: n, sys: '' }; }), COMM.bikes));
   var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
   el('b-chips').innerHTML = groups.map(function(g){
     return '<details class="brand" data-brand="'+esc(g.name.toLowerCase())+'"><summary><span class="bn">'+esc(g.name)+'</span><span class="cnt">'+g.items.length+'</span>'+CHEV+'</summary><div class="models">'
-      + g.items.map(function(b){ var ym = b.match(/\s((?:19|20)\d{2})$/); var yr = ym ? ym[1] : ''; var nm = yr ? b.slice(0, b.length - 5).trim() : b; return '<span class="model" data-m="'+esc(b.toLowerCase())+'"><span class="mn">'+esc(nm)+'</span>'+(yr ? '<span class="my">'+esc(yr)+'</span>' : '')+'</span>'; }).join('') + '</div></details>';
+      + g.items.map(function(b){ var ym = b.label.match(/\s((?:19|20)\d{2})$/); var yr = ym ? ym[1] : ''; var nm = yr ? b.label.slice(0, b.label.length - 5).trim() : b.label; var sb = b.sys === 'smart' ? '<span class="ms s-smart">Smart</span>' : (b.sys === 'bes2' ? '<span class="ms s-bes2">BES2</span>' : ''); return '<span class="model" data-m="'+esc(b.label.toLowerCase())+'"><span class="mn">'+esc(nm)+'</span>'+sb+(yr ? '<span class="my">'+esc(yr)+'</span>' : '')+'</span>'; }).join('') + '</div></details>';
   }).join('');
   var models = groups.reduce(function(n, g){ return n + g.items.length; }, 0);
   el('b-count').textContent = SR('count').replace('{b}', groups.length).replace('{m}', models);
@@ -221,7 +232,7 @@ async function loadCommunity(){
       if (sys === 'smart' && e.remote) tgt.displays.push(e.remote);
       if (Array.isArray(e.extras)) e.extras.forEach(function(x){ if (x) tgt.extras.push(x); });
       var bike = [e.brand, e.model].filter(Boolean).join(' ').trim();
-      if (bike) COMM.bikes.push(bike);
+      if (bike) COMM.bikes.push({ name: bike, sys: sys });
     });
     render();
   } catch (e) { /* ohne Worker: statische Liste */ }
