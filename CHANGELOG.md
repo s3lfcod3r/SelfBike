@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.62 · Dezember 2026
+- 🇬🇧 Connection hint ("This is how to connect"): the "Don't show again" box is no longer pre-checked — the hint now shows before every connect until you tick it yourself. Earlier dismissals are reset once, so the hint reappears for everyone.
+- 🇩🇪 Verbindungs-Hinweis („So klappt die Verbindung"): Die „Nicht mehr anzeigen"-Box ist nicht mehr vorangehakt — der Hinweis kommt jetzt vor jedem Verbinden, bis du selbst anhakst. Frühere Abschaltungen werden einmalig zurückgesetzt, damit der Hinweis bei allen nochmal kommt.
+
+---
+
 ## 1.11.61 · Dezember 2026
 - 🇬🇧 Bike-list contribution is now opt-in via the "Add your bike" button only — no more automatic pop-up after a read-out. The dialog shows a clear note (brand and model only; no display/Kiox, battery or accessories; no personal name). The Smart "Log" button is now called "Session log". All 13 languages.
 - 🇩🇪 Der Listen-Beitrag läuft jetzt nur noch über den Button „Dein Fahrrad eintragen" – kein automatisches Popup mehr nach dem Auslesen. Im Fenster steht ein klarer Hinweis (nur Marke und Modell; kein Display/Kiox, kein Akku, kein Zubehör; kein privater Name). Der Smart-Button „Protokoll" heißt jetzt „Sitzungs-Protokoll". Alle 13 Sprachen.
