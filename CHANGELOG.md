@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.74 · Dezember 2026
+- 🇬🇧 Statistics: fixed overlapping text in the ride-mode stats (mode name and values collided when the system font was enlarged, e.g. on Samsung). The line now wraps cleanly.
+- 🇩🇪 Statistik: Überlappung in der Fahrmodus-Statistik behoben – Modus-Name und Werte liefen bei vergrößerter Systemschrift ineinander (z. B. auf Samsung). Die Zeile bricht jetzt sauber um.
+
 ## 1.11.73 · Dezember 2026
 - 🇬🇧 Compatibility list: battery BBP3242 now shown with its plain name – CompactTube 400 (Smart System).
 - 🇩🇪 Kompatibilitätsliste: Akku BBP3242 wird jetzt mit Klarnamen angezeigt – CompactTube 400 (Smart System).
