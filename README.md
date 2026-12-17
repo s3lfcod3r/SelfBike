@@ -11,7 +11,6 @@
 ![Web](https://img.shields.io/badge/web-HTML%20%2B%20JS-43D3AD)
 ![WebUSB](https://img.shields.io/badge/WebUSB-Chrome%20%7C%20Edge-9DBDD0)
 ![Deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-6F95AD)
-[![KI-Server](https://img.shields.io/endpoint?url=https%3A%2F%2Fself-goal.s3lfcod3r.workers.dev%2Fbadge)](https://ko-fi.com/s3lfcod3r)
 
 
 **[🇬🇧 English](#-english) · [🇩🇪 Deutsch](#-deutsch)**
