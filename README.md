@@ -13,7 +13,6 @@
 ![Deploy](https://img.shields.io/badge/deploy-GitHub%20Pages-6F95AD)
 [![KI-Server](https://img.shields.io/endpoint?url=https%3A%2F%2Fself-goal.s3lfcod3r.workers.dev%2Fbadge)](https://ko-fi.com/s3lfcod3r)
 
-<a href="https://ko-fi.com/s3lfcod3r"><img src="https://self-goal.s3lfcod3r.workers.dev/banner.png" width="820" alt="Current campaign: AI server for the Self projects – Aktuelle Aktion: KI-Server für die Self-Projekte" /></a>
 
 **[🇬🇧 English](#-english) · [🇩🇪 Deutsch](#-deutsch)**
 
