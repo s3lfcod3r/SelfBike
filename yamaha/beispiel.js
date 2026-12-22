@@ -11,13 +11,17 @@ function motorBlock() {
   setze(b, 0x04, ...[...'BSP000'].map((c) => c.charCodeAt(0)), 0x12, 0x34);
   setze(b, 0x100, 0x25, 0, 14, 0, 0, 22, 71, 0, 0, 125, 0, 36, 31);
   setze(b, 0x140, ...le32(482350));
+  [1210000, 1480000, 860000, 390000].forEach((m, i) => setze(b, 0x160 + i * 4, ...le32(m)));
   return b;
 }
 function akkuBlock() {
   const b = new Array(256).fill(0);
   setze(b, 0x4C, 0, 186);
-  const sek = 1290 * 86400;
-  setze(b, 0x56, (sek >>> 24) & 255, (sek >> 16) & 255, (sek >> 8) & 255, sek & 255);
+  const be32 = (v) => le32(v).reverse(), be16 = (v) => [(v >> 8) & 255, v & 255];
+  setze(b, 0x56, ...be32(1290 * 86400));
+  setze(b, 0x62, ...be32(900000), ...be32(1100000));
+  setze(b, 0x6E, ...[700000, 150000, 40000, 10000].flatMap(be32));
+  setze(b, 0xB6, ...[412, -21, 409, -18, 463, -30].flatMap(be16));
   setze(b, 0x5A, 0, 41, 0, 77, 0, 52, 0, 16);
   return b;
 }

@@ -29,6 +29,7 @@ starteSeite({
   quellen: [
     ['jagheterfredrik/yamaha-ebike-diag (MIT)', 'https://github.com/jagheterfredrik/yamaha-ebike-diag'],
     ['Yamaha X3W-F819D-E0', 'https://cdn2.yamaha-motor.eu/prod/owner-manuals/eBikes/X3W-F819D-E0.pdf'],
+    ['Yamaha X94 Service Manual', 'https://sklepebike.pl/public/assets/Yamaha_X94_instrukcja_serwiowap.pdf'],
     ['EMTB Forums: Yamaha e-Bike diagnostic software Ver.2', 'https://www.emtbforums.com/threads/yamaha-e-bike-diagnostic-software-ver-2.23857/'],
     ['Haibike 2017', 'https://www.fullycharged.com/the-haibike-2017-uk-range/'],
     ['Haibike 2018', 'https://ebike-mtb.com/en/haibike-e-mtb-line-up-2018/5/'],
