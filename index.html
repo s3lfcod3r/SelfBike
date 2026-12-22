@@ -38,6 +38,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 .updbar[hidden]{display:none}
 .updbar b{flex:none;background:var(--self-teal);color:#04221c;border-radius:999px;padding:5px 12px;font-weight:800}
 .updbar:hover b{filter:brightness(1.08)}
+/* Feiertags-Hinweis (nur Startseite, nur im Zeitfenster – Logik in chooser.js) */
+.xbar{display:flex;align-items:flex-start;gap:10px;margin:14px 16px 0;padding:11px 14px;border-radius:12px;
+  background:color-mix(in oklab,var(--self-teal) 14%,var(--self-bg-1));border:1px solid var(--self-teal);
+  color:var(--self-text);font-size:13px;line-height:1.5}
+.xbar[hidden]{display:none}
+.xbar .xico{flex:none;font-size:17px;line-height:1.35}
+.xbar .xtxt{flex:1;min-width:0}
+.xbar .xtxt b{color:var(--self-teal-bright,#43d3ad);font-weight:700;display:block;margin-bottom:2px}
+.xbar .xclose{flex:none;background:none;border:0;color:var(--self-text-2);font-size:16px;line-height:1;cursor:pointer;padding:0;margin:-1px -2px 0 0}
+.xbar .xclose:hover,.xbar .xclose:focus-visible{color:var(--self-text);outline:none}
 .helppill{display:inline-flex;align-items:center;gap:5px;flex:none;color:var(--self-teal);border:1px solid var(--self-teal);border-radius:999px;padding:6px 11px;text-decoration:none;font-weight:700;font-size:13px;line-height:1}
 .helppill svg{width:17px;height:17px}
 .helppill:hover,.helppill:focus-visible{background:var(--self-teal);color:#04221c;outline:none}
@@ -144,6 +154,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
   </div>
 
   <a id="updBar" class="updbar" href="https://github.com/s3lfcod3r/SelfBike/releases/latest/download/SelfBike.apk" rel="noopener" hidden><span id="updTxt"></span><b id="updBtn"></b></a>
+
+  <div id="xmasBar" class="xbar" hidden>
+    <span class="xico" aria-hidden="true">🎄</span>
+    <span class="xtxt"><b id="xmasT"></b><span id="xmasB"></span></span>
+    <button type="button" class="xclose" id="xmasX" aria-label="X">✕</button>
+  </div>
 
   <div class="hero">
     <h1 id="t-heroT"></h1>
