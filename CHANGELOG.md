@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.75 · Dezember 2026
+- 🇬🇧 Start page: added a holiday notice that only appears from 20 December to 8 January — support is paused over the holidays. It shows automatically within that window, can be dismissed, and stays hidden the rest of the year. In all 13 languages.
+- 🇩🇪 Startseite: Feiertags-Hinweis ergänzt, der nur vom 20. Dezember bis 8. Januar erscheint — über die Feiertage pausiert der Support. Er wird in diesem Zeitfenster automatisch angezeigt, lässt sich wegklicken und bleibt den Rest des Jahres ausgeblendet. In allen 13 Sprachen.
+
 ## 1.11.74 · Dezember 2026
 - 🇬🇧 Statistics: fixed overlapping text in the ride-mode stats (mode name and values collided when the system font was enlarged, e.g. on Samsung). The line now wraps cleanly.
 - 🇩🇪 Statistik: Überlappung in der Fahrmodus-Statistik behoben – Modus-Name und Werte liefen bei vergrößerter Systemschrift ineinander (z. B. auf Samsung). Die Zeile bricht jetzt sauber um.
