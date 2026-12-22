@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.76 · Dezember 2026
+- 🇬🇧 New separate test page for Yamaha motors at /yamaha/ (not linked from SelfBike): connect via the display’s USB port, see a short overview, run a full scan, then save the report or send it by e-mail. Read-only and experimental – so far only confirmed on one bike by another project. All 13 languages.
+- 🇩🇪 Neue, eigene Testseite für Yamaha-Motoren unter /yamaha/ (von SelfBike aus nicht verlinkt): über den USB-Anschluss am Display verbinden, kurzer Überblick, Komplett-Scan, danach Protokoll speichern oder per E-Mail schicken. Nur lesend und experimentell – bisher nur von einem anderen Projekt an einem Rad bestätigt. Alle 13 Sprachen.
+
 ## 1.11.75 · Dezember 2026
 - 🇬🇧 Start page: added a holiday notice that only appears from 20 December to 8 January — support is paused over the holidays. It shows automatically within that window, can be dismissed, and stays hidden the rest of the year. In all 13 languages.
 - 🇩🇪 Startseite: Feiertags-Hinweis ergänzt, der nur vom 20. Dezember bis 8. Januar erscheint — über die Feiertage pausiert der Support. Er wird in diesem Zeitfenster automatisch angezeigt, lässt sich wegklicken und bleibt den Rest des Jahres ausgeblendet. In allen 13 Sprachen.
