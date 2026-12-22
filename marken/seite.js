@@ -117,15 +117,23 @@ export function starteSeite(marke) {
     if (!f.gelesen) karte.append(el('p', { class: 'leise' }, t('f_nicht')));
     else if (!f.liste.length && !f.roh.length) karte.append(el('p', { class: 'gut' }, t('f_keine')));
     for (const x of f.liste) {
-      const dazu = [t(x.art === 'alt' ? 'f_alt' : 'f_jetzt'), x.minuten === undefined ? null : t('f_zeit', { n: x.minuten }), x.tempo === undefined ? null : `${x.tempo} km/h`].filter(Boolean).join(' · ');
+      const dazu = [t(x.art === 'alt' ? 'f_alt' : 'f_jetzt'), x.minuten === undefined ? null : t('f_zeit', { n: x.minuten }), x.tempo === undefined ? null : `${x.tempo} km/h`, x.umstaende && t('f_umst', x.umstaende)].filter(Boolean).join(' · ');
       karte.append(el('div', { class: 'fehler' }, el('b', {}, x.code), el('div', {}, el('p', {}, x.text ? t(x.text) : t('f_unb')), el('span', {}, dazu))));
     }
     if (f.roh.length) karte.append(el('p', { class: 'leise' }, t('f_roh', { n: f.roh.join(', ') })));
     return karte;
   }
 
-  const wertKarte = (b) => el('section', { class: 'karte' }, el('h3', {}, t(b.k)),
+  const wertKarte = (b) => el('section', { class: 'karte' }, el('h3', {}, t(b.k)), b.info ? el('p', { class: 'leise' }, t(b.info)) : null,
     el('dl', {}, ...b.zeilen.map((z) => el('div', { class: z.unsicher ? 'unsicher' : '' }, el('dt', {}, t(z.k, z.vars), z.privat ? el('small', {}, t('privat')) : null), el('dd', {}, wertText(z))))));
+
+  // Alles, was der Scan geholt hat – auch das noch nicht Entschlüsselte.
+  function rohKarte(bloecke) {
+    const byte = (b) => zahl((b ?? []).reduce((n, z) => n + z.split(' ').length - 1, 0));
+    return el('details', { class: 'karte roh' }, el('summary', {}, t('roh')),
+      el('p', { class: 'leise' }, t('roh_info', { x: byte(bloecke.akku), y: byte(bloecke.motor) })),
+      ...['akku', 'motor'].filter((k) => bloecke[k]).flatMap((k) => [el('h4', {}, t(`b_${k}`)), el('pre', { tabindex: '0' }, bloecke[k].join('\n'))]));
+  }
 
   function zeichneErgebnis() {
     const { ergebnis, mitschnitt, phase, beispiel, ueberblick, sitzung } = zustand;
@@ -138,6 +146,7 @@ export function starteSeite(marke) {
       teile.push(fehlerKarte(ergebnis.fehler), ...bereiche.map(wertKarte));
       if (bereiche.some((b) => b.zeilen.some((z) => z.unsicher))) teile.push(el('p', { class: 'leise' }, t('unsicher')));
     }
+    if (ergebnis?.bloecke.akku || ergebnis?.bloecke.motor) teile.push(rohKarte(ergebnis.bloecke));
     teile.push(protokollKarte(beispiel));
     ziel.replaceChildren(...teile);
   }

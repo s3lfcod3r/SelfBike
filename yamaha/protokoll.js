@@ -231,6 +231,7 @@ export function deute({ live, motor, akku, block }) {
         code: code ?? `0x${s[0].toString(16).toUpperCase()}`, text: code ? `y${code}` : null, art: 'alt',
         // Umstände nur bei bekanntem Code zeigen: sonst passt vermutlich auch der Aufbau nicht.
         minuten: code ? s[2] : undefined, tempo: code ? s[5] : undefined,
+        umstaende: code ? { a: s[6], b: s[11], c: (s[12] << 24) >> 24 } : undefined,
       });
     }
     // Neuere Motoren führen hier offenbar eine zweite Fehlerliste. Bedeutung unbestätigt → nur roh zeigen.
@@ -240,13 +241,45 @@ export function deute({ live, motor, akku, block }) {
     akku: akku && blockText(akku),
     motor: block && blockText(block, istKennung),
   };
+  const km = block && u32le(block, 0x140) / 100, zyklen = akku && u16be(akku, 0x4C);
+  if (km && zyklen) akkuZeilen.push(zeile('v_kmzyklus', km / zyklen, 1, 500, { einheit: 'km' }));
   return {
     bereiche: [
       { k: 'b_motor', zeilen: motorZeilen.filter(Boolean) },
       { k: 'b_akku', zeilen: akkuZeilen.filter(Boolean) },
+      { k: 'b_vermutet', info: 'verm_info', zeilen: vermute({ live, akku, block, km }) },
     ],
     fehler, bloecke,
   };
+}
+
+/** Werte, deren Bedeutung bisher nur aus den Daten eines einzigen Rades erschlossen ist.
+    Jeder muss eine eigene Gegenprobe bestehen, sonst bleibt er weg – lieber keine Zahl als eine falsche. */
+function vermute({ live, akku, block, km }) {
+  const z = [], da = (k, mehr) => z.push({ k, unsicher: true, ...mehr });
+  if (live[0] >= 5000 && live[0] <= 30000) da('v_nennkap', { v: live[0] / 1000, einheit: 'Ah', stellen: 1 });
+  if (akku) {
+    const fahrt = u32be(akku, 0x62), teile = [0x6E, 0x72, 0x76, 0x7A].map((o) => u32be(akku, o));
+    const alter = u32be(akku, 0x56), laden = u32be(akku, 0x66);
+    // Gegenprobe: Die vier Teilzeiten müssen genau die Gesamtzeit ergeben.
+    if (fahrt > 0 && fahrt < alter && teile.reduce((a, b) => a + b, 0) === fahrt) {
+      da('v_fahrzeit', { v: fahrt / 3600, einheit: 'h' });
+      da('v_fahrteile', { liste: teile.map((x) => x / 3600), einheit: 'h', stellen: 1 });
+      const schnitt = km / (fahrt / 3600);
+      if (schnitt >= 5 && schnitt <= 45) da('v_vavg', { v: schnitt, einheit: 'km/h', stellen: 1 });
+    }
+    if (laden > 0 && laden < alter) da('v_ladezeit', { v: laden / 3600, einheit: 'h' });
+    const s16 = (o) => (u16be(akku, o) << 16) >> 16;
+    [0xB6, 0xBA, 0xBE].forEach((o, i) => {
+      const hoch = s16(o) / 10, tief = s16(o + 2) / 10;
+      if (hoch > tief && hoch <= 90 && tief >= -40) da('v_tempgrenz', { liste: [hoch, tief], einheit: '°C', stellen: 1, vars: { n: i + 1 } });
+    });
+  }
+  if (block && km) {
+    const stufen = [0x160, 0x164, 0x168, 0x16C].map((o) => u32le(block, o) / 1000), summe = stufen.reduce((a, b) => a + b, 0);
+    if (summe > 0 && summe <= km * 1.02) da('v_stufenkm', { liste: stufen, einheit: 'km', stellen: 0 });
+  }
+  return z;
 }
 
 function blockText(b, geheim = () => false) {

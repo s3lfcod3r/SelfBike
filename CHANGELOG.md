@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.77 · Dezember 2026
+- 🇬🇧 Yamaha test page: the full scan now shows far more – cadence, battery voltage and motor temperature for stored errors, kilometres per charge cycle, a separate section with suspected values (riding time, charging time, battery temperature extremes, distance per assist level) and all raw data to expand. All 13 languages.
+- 🇩🇪 Yamaha-Testseite: Der Komplett-Scan zeigt jetzt deutlich mehr – Trittfrequenz, Akkuspannung und Motortemperatur zu gespeicherten Fehlern, Kilometer pro Ladezyklus, einen eigenen Bereich mit vermuteten Werten (Fahrzeit, Ladezeit, höchste und tiefste Akku-Temperatur, Strecke je Fahrstufe) und alle Rohdaten zum Aufklappen. Alle 13 Sprachen.
+
 ## 1.11.76 · Dezember 2026
 - 🇬🇧 New separate test page for Yamaha motors at /yamaha/ (not linked from SelfBike): connect via the display’s USB port, see a short overview, run a full scan, then save the report or send it by e-mail. Read-only and experimental – so far only confirmed on one bike by another project. All 13 languages.
 - 🇩🇪 Neue, eigene Testseite für Yamaha-Motoren unter /yamaha/ (von SelfBike aus nicht verlinkt): über den USB-Anschluss am Display verbinden, kurzer Überblick, Komplett-Scan, danach Protokoll speichern oder per E-Mail schicken. Nur lesend und experimentell – bisher nur von einem anderen Projekt an einem Rad bestätigt. Alle 13 Sprachen.
