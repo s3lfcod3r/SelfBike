@@ -21,9 +21,10 @@ export function erkenneSprache() {
   return LANGS[n] ? n : 'en';
 }
 
-export async function setzeSprache(code) {
+/** mehr(code) liefert zusätzliche Texte einer Seite. */
+export async function setzeSprache(code, mehr = async () => ({})) {
   const neu = LANGS[code] ? code : 'en';
-  texte = (await import(`./i18n/${neu}.js`)).default;
+  texte = { ...(await import(`./i18n/${neu}.js`)).default, ...await mehr(neu) };
   sprache = neu;
   document.documentElement.lang = neu;
   try { localStorage.setItem(STORE, neu); } catch { /* egal */ }

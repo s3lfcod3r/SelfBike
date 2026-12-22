@@ -66,6 +66,23 @@ dl{margin-top:4px}
 .roh h4{margin:16px 0 6px;font-size:14px}
 .roh pre{margin:0;padding:12px;border-radius:10px;background:var(--self-bg-0);font:12px/1.6 var(--self-font-mono);overflow-x:auto;color:var(--self-text-2)}
 
+/* E-Scooter-Seite */
+.suche{display:block;margin-top:14px;font-size:14px;font-weight:600}
+.suche input,.pin input{display:block;width:100%;margin-top:6px;padding:13px 14px;font-size:16px;font-weight:400;border-radius:12px;border:1px solid var(--self-line-strong);background:var(--self-bg-3)}
+.treffer{margin-top:12px;max-height:380px;overflow-y:auto;border-top:1px solid var(--self-line)}
+.treffer li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--self-line)}
+.treffer code{flex:none;width:52px;font:700 15px/1.5 var(--self-font-mono);color:var(--self-teal-bright)}
+.treffer b,.treffer span{display:block;overflow-wrap:anywhere}
+.treffer span{color:var(--self-text-2);font-size:13px}
+.urteil{border-radius:16px;padding:20px;margin-top:12px;background:color-mix(in oklab,var(--farbe) 14%,var(--self-bg-1))}
+.urteil h3{font-size:22px;color:var(--farbe);margin-bottom:6px}
+.urteil ul{margin:0 0 10px}.urteil li{padding:3px 0;font-weight:600}
+.urteil.auf{--farbe:var(--self-red)}.urteil.nix{--farbe:var(--self-yellow)}.urteil.unklar{--farbe:var(--self-ice)}
+.taste{margin-top:14px;padding:14px;border-radius:12px;font-weight:700;background:color-mix(in oklab,var(--self-yellow) 18%,var(--self-bg-1))}
+.pin{margin-top:14px;font-size:14px}
+#raeder .viel em{background:color-mix(in oklab,var(--self-teal) 25%,var(--self-bg-1));color:var(--self-teal-bright)}
+#raeder .kaum em{color:var(--self-yellow)}
+
 #raeder{border-top:1px solid var(--self-line);margin-top:12px}
 #raeder li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--self-line)}
 #raeder b,#raeder span{display:block}

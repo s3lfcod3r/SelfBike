@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.78 · Dezember 2026
+- 🇬🇧 New separate test page for e-scooters at /e-scooter/ (not linked from SelfBike): search the official German approval list, read the scooter via Bluetooth (Segway-Ninebot, Navee, ePowerFun, Streetbooster, Hiboy, iScooter, SoFlow, first Xiaomi M365; other brands general details only) and go through a checklist before buying. Read-only, shows signs of tuning, no proof that a scooter is legal. Not yet tested on a real scooter. All 13 languages.
+- 🇩🇪 Neue, eigene Testseite für E-Scooter unter /e-scooter/ (von SelfBike aus nicht verlinkt): amtliche Zulassungsliste durchsuchen, Scooter per Bluetooth auslesen (Segway-Ninebot, Navee, ePowerFun, Streetbooster, Hiboy, iScooter, SoFlow, erster Xiaomi M365; bei anderen Marken nur allgemeine Angaben) und Checkliste vor dem Kauf. Nur lesend, zeigt Hinweise auf Tuning, kein Beweis, dass ein Scooter legal ist. Noch an keinem echten Scooter geprüft. Alle 13 Sprachen.
+
 ## 1.11.77 · Dezember 2026
 - 🇬🇧 Yamaha test page: the full scan now shows far more – cadence, battery voltage and motor temperature for stored errors, kilometres per charge cycle, a separate section with suspected values (riding time, charging time, battery temperature extremes, distance per assist level) and all raw data to expand. All 13 languages.
 - 🇩🇪 Yamaha-Testseite: Der Komplett-Scan zeigt jetzt deutlich mehr – Trittfrequenz, Akkuspannung und Motortemperatur zu gespeicherten Fehlern, Kilometer pro Ladezyklus, einen eigenen Bereich mit vermuteten Werten (Fahrzeit, Ladezeit, höchste und tiefste Akku-Temperatur, Strecke je Fahrstufe) und alle Rohdaten zum Aufklappen. Alle 13 Sprachen.
