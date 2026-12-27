@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.79 · Dezember 2026
+- 🇬🇧 BES2: some older batteries do not report their charge level. SelfBike now says so instead of showing a red dash, and also asks for a second charge value. For battery software 1.7, the highest cell voltage is now converted correctly; impossible cell voltages are hidden, also in the PDF and the log.
+- 🇩🇪 BES2: Manche älteren Akkus melden keinen Ladestand. SelfBike schreibt das jetzt hin, statt einen roten Strich zu zeigen, und fragt zusätzlich einen zweiten Ladewert ab. Bei Akku-Software 1.7 wird die höchste Zellspannung jetzt richtig umgerechnet; unmögliche Zellspannungen werden ausgeblendet, auch im PDF und im Protokoll.
+
 ## 1.11.78 · Dezember 2026
 - 🇬🇧 New separate test page for e-scooters at /e-scooter/ (not linked from SelfBike): search the official German approval list, read the scooter via Bluetooth (Segway-Ninebot, Navee, ePowerFun, Streetbooster, Hiboy, iScooter, SoFlow, first Xiaomi M365; other brands general details only) and go through a checklist before buying. Read-only, shows signs of tuning, no proof that a scooter is legal. Not yet tested on a real scooter. All 13 languages.
 - 🇩🇪 Neue, eigene Testseite für E-Scooter unter /e-scooter/ (von SelfBike aus nicht verlinkt): amtliche Zulassungsliste durchsuchen, Scooter per Bluetooth auslesen (Segway-Ninebot, Navee, ePowerFun, Streetbooster, Hiboy, iScooter, SoFlow, erster Xiaomi M365; bei anderen Marken nur allgemeine Angaben) und Checkliste vor dem Kauf. Nur lesend, zeigt Hinweise auf Tuning, kein Beweis, dass ein Scooter legal ist. Noch an keinem echten Scooter geprüft. Alle 13 Sprachen.

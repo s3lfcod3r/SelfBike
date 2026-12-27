@@ -75,6 +75,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     "antriebSub":L("Motor, Rahmen, Unterstützung","Motor, frame, assistance","Moteur, cadre, assistance","Motore, telaio, assistenza","Motor, cuadro, asistencia","Motor, quadro, assistência","Motor, frame, ondersteuning","Silnik, rama, wspomaganie","Motor, rám, podpora","Motor, stel, hjælp","Motor, ram, hjälp","Moottori, runko, avustus","Motor, váz, támogatás"),
     "faultsSub":L("Fehlerspeicher","Fault memory","Mémoire de défauts","Memoria errori","Memoria de fallos","Memória de falhas","Foutgeheugen","Pamięć błędów","Paměť závad","Fejlhukommelse","Felminne","Vikamuisti","Hibatár"),
     "minCell":L("min. Zelle","min. cell","cellule min.","cella min.","celda mín.","célula mín.","min. cel","min. ogniwo","min. článek","min. celle","min. cell","min. kenno","min. cella"),
+    "noSoc":L("Akku meldet keinen Ladestand","Battery reports no charge level","La batterie n’indique pas sa charge","La batteria non comunica la carica","La batería no indica la carga","A bateria não indica a carga","Accu meldt geen laadniveau","Akumulator nie podaje poziomu naładowania","Baterie nehlásí stav nabití","Batteriet melder ingen ladestand","Batteriet anger ingen laddnivå","Akku ei ilmoita varaustasoa","Az akkumulátor nem jelzi a töltöttséget"),
     "maxCell":L("max. Zelle","max. cell","cellule max.","cella max.","celda máx.","célula máx.","max. cel","maks. ogniwo","max. článek","max. celle","max. cell","maks. kenno","max. cella"),
     "frame":L("Rahmen/Typ","Frame/type","Cadre/type","Telaio/tipo","Cuadro/tipo","Quadro/tipo","Frame/type","Rama/typ","Rám/typ","Stel/type","Ram/typ","Runko/tyyppi","Váz/típus"),
     "modelId":L("Modell-ID","Model ID","ID du modèle","ID modello","ID de modelo","ID do modelo","Model-ID","ID modelu","ID modelu","Model-ID","Modell-ID","Mallitunnus","Modell-azonosító"),
@@ -250,7 +251,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   // Merker für den vom Nutzer getippten Rad-Namen (Marke & Modell) – pro Rad (Rahmennr./Seriennr.), damit er nur einmal getippt werden muss.
   const bikeNameKey=()=>'selfbike-bikename-'+((str('M','0181')||str('M','0150')||'bes2').replace(/[^a-z0-9]+/gi,'').toLowerCase());
   // Ladezustand robust: manche (ältere Gen2-)Akkus liefern bei 0510 den Sentinel 255 (0xFF = nicht verfügbar) –
-  // das zeigte SelfBike früher als „255 %". Nur 0..100 gilt; sonst nächste Quelle: Akku 0415, dann Display 0004.
+  // das zeigte SelfBike früher als „255 %". Nur 0..100 gilt; sonst nächste Quelle: Akku 0415.
   // Akku-Gesundheit in %: volle Kapazität (0250) ÷ Nennkapazität (0227). 0250 ist die Vollkapazität, nicht die aktuelle Ladung.
   function batSoh(tk){ const r=num(tk||'A','0250'), n=num(tk||'A','0227'); if(!(r>0&&n>0)) return null; const p=r/n*100; return p>120?null:Math.min(100,p); }
   // Ladung NUR aus dem Akku (0510 echter SoC, 0415 Spannung-basiert). Der Display-Wert 0004 ist bei älteren
@@ -370,7 +371,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     // Zweiter Akku (DualBattery) in die Akku-Kachel falten („Zusatz X %", wie bei Smart), damit die
     // Kachel-Anordnung bei beiden Systemen identisch bleibt. Volle Werte stehen unter „Akku im Detail".
     let bat2=null; if(M()['A2']){ let s2=num('A2','0510'); if(s2!=null&&s2<255) bat2=t('tile.extra',{soc:Math.round(s2)}); }
-    h+=tile(t('tile.battery')+' · '+t('bat.soc'), soc==null?'—':Math.round(soc), '%', soc>50?'good':soc>20?'warn':'bad', {meter:soc, c:[soh!=null?t('tile.health',{health:Math.round(soh)+' %'}):(zust?'Zustand '+zust:null), rest!=null?'Rest '+ni(rest)+' Wh':null, bat2, cyc?t('tile.cycles',{n:Math.round(cyc)}):null].filter(Boolean).join(' · ')});
+    h+=tile(t('tile.battery')+' · '+t('bat.soc'), soc==null?'—':Math.round(soc), soc==null?'':'%', soc==null?'':soc>50?'good':soc>20?'warn':'bad', {meter:soc, c:[soc==null?tb('noSoc'):null, soh!=null?t('tile.health',{health:Math.round(soh)+' %'}):(zust?'Zustand '+zust:null), rest!=null?'Rest '+ni(rest)+' Wh':null, bat2, cyc?t('tile.cycles',{n:Math.round(cyc)}):null].filter(Boolean).join(' · ')});
     h+=tile(t('tile.check'), ok?t('check.ok'):t('check.warn'), '', ok?'good':'bad', {c:[t('check.speed',{v:nf(assist!=null?assist:dmax,1)+' km/h'}).trim(), dmax!=null?'Anzeige '+nf(dmax,1)+' km/h':null, ok?t('tuning.none'):'Manipulation!'].filter(Boolean).join(' · ')});
     h+=tile(t('ui.km'), odo==null?'—':nf(odo,0), ' km');
     h+=tile(t('ui.faults'), '…', '', '', {id:'tFaults'});
@@ -385,7 +386,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const dateA=(dpA&&dpA.length>=3&&dpA[2].num!=null)?(String(dpA[0].num).padStart(2,'0')+'.'+String(dpA[1].num).padStart(2,'0')+'.'+dpA[2].num):null;
     window.__akkuHtml='<div class="group noico">'
       +kv(t('more.voltage'),nf(volt,2)+' V')+kv(tb('temp'),nf(temp,1)+' °C')+kv(t('more.capacity'),ni(cap)+' Wh')
-      +(soh!=null?kv(t('bat.soh'),Math.round(soh)+' %'):'')+kv(t('bat.cycles'),nf(cyc,1))+kv(tb('minCell'),nf(mcell,2)+' V')+kv(tb('maxCell'),nf(mcellMax,2)+' V')
+      +(soh!=null?kv(t('bat.soh'),Math.round(soh)+' %'):'')+kv(t('bat.cycles'),nf(cyc,1))+(mcell!=null?kv(tb('minCell'),nf(mcell,2)+' V'):'')+(mcellMax!=null?kv(tb('maxCell'),nf(mcellMax,2)+' V'):'')
       +(num('A','01a4')!=null?kv(tb('st.dualReadyL'),num('A','01a4')?tb('st.dualReadyYes'):tb('st.dualReadyNo')):'')
       +(dateA?kv('Baujahr',esc(dateA)):'')+'</div>';
     // Zweiter Akku (DualBattery) – nur wenn ein zweiter Akku-Knoten gelesen wurde.

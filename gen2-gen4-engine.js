@@ -24,7 +24,7 @@ const TARGETS = [
     dids:[[1,3],[1,4],[1,5],[1,6],[1,0x13],[1,0x25],[1,0x43],[1,0x49],[1,0x4a],[1,0x4b],[1,0x4c],[1,0x4f],[1,0x50],[1,0x57],[1,0x58],[1,0x59],[1,0x67],[1,0x6b],[1,0x6c],[1,0x70],[1,0x72],[1,0x73],[1,0x74],[1,0x80],[1,0x81],[1,0x82],[1,0x85],[2,0x10],[2,0x11],[2,0x14],[2,0x16],[2,0x17],[2,0x18],[2,0x19],[2,0x20],[2,0x21],[2,0x24],[2,0x25],[2,0x26],[2,0x27],[2,0x28],[2,0x29],[2,0x2a],[2,0x2b],[2,0x2d],[2,0x40],[2,0x41],[2,0x42],[2,0x43],[2,0x44],[2,0x45],[2,0x46],[2,0x47],[2,0x48],[2,0x49],[2,0x4a],[2,0x4b],[2,0x4c],[2,0x4d],[2,0x51],[2,0x65],[2,0x67],[2,0x68],[2,0x72],[2,0x74],[2,0x80],[1,0x60],[1,0x61],[1,0x62],[1,0x63],[1,0x6a],[1,0x6d],[1,0xa0],[2,0x66],[5,1],[0x11,0x72],[0x5b,0x7c],[0xde,0x82],[0xde,0x95]] },
   { key:'A', id:'akku', name:'Akku', tx:0x22, rx:0x23, slot:1, kontext:[0x22,0x05,0x01], shortKey:false,
     routines:[],
-    dids:[[1,3],[1,4],[1,5],[1,6],[1,0x20],[1,0x21],[1,0x22],[1,0xa4],[1,0x50],[2,0x22],[2,0x24],[2,0x2e],[2,0x2f],[2,0x36],[2,0x64],[2,0x73],[2,0xa0],[3,0x12],[3,0x13],[3,0x18],[3,0x19],[4,0x13],[4,0x33],[4,0x50],[5,1],[5,0x10],[6,0x10],[6,0],[7,0xa1],[7,0xa0],[0xda,0x10],[0xda,0x15],[0xda,0x16],[3,0x70],[2,0x1c],[2,0x27],[2,0x26],[2,0x39],[2,0x50],[2,0x7c],[2,0x82],[3,0x11],[3,0x14],[3,0x16],[3,0x17],[0x42,1],[0x5b,0x7c],[0xde,0x82],[0xde,0x95]] },
+    dids:[[1,3],[1,4],[1,5],[1,6],[1,0x20],[1,0x21],[1,0x22],[1,0xa4],[1,0x50],[2,0x22],[2,0x24],[2,0x2e],[2,0x2f],[2,0x36],[2,0x64],[2,0x73],[2,0xa0],[3,0x12],[3,0x13],[3,0x18],[3,0x19],[4,0x13],[4,0x33],[4,0x50],[4,0x15],[5,1],[5,0x10],[6,0x10],[6,0],[7,0xa1],[7,0xa0],[0xda,0x10],[0xda,0x15],[0xda,0x16],[3,0x70],[2,0x1c],[2,0x27],[2,0x26],[2,0x39],[2,0x50],[2,0x7c],[2,0x82],[3,0x11],[3,0x14],[3,0x16],[3,0x17],[0x42,1],[0x5b,0x7c],[0xde,0x82],[0xde,0x95]] },
   { key:'D', id:'display', name:'Display', tx:0x3a, rx:0x3d, slot:5, kontext:null, shortKey:false, soft:true, routines:[],
     dids:[[0,4],[2,0x20],[2,0x21],[2,0x22],[2,0x30],[2,0x31],[2,0x32],[2,0x3a],[2,0x42],[2,0x43],[2,0x45],[2,0x52],[2,0x53],[2,0x60],[2,0x70],[2,0x71],[2,0x72],[2,0x88],[0x5b,0x7c],[0xde,0x95]] },
   // Fast Charger (BCS, Adresse aus Bosch-ODX: tx 0x6E / rx 0x6F). Optional: nur vorhanden, wenn der
@@ -161,6 +161,31 @@ async function decodeAll(){
     if(!d.n)d.n='unbekannte Kennung'; ref.dec=d; };
   j.results.forEach((dec,i)=>{ if(refs[i]) norm(refs[i],dec); });
   refs.forEach((ref)=>{ if(!ref.dec) norm(ref,null); }); // falls der Worker weniger Ergebnisse liefert
+  for(const tk of ['A','A2']) cleanBattery(tk);
+}
+// Akkuwerte bereinigen, die der Akku selbst als „nicht verfügbar" (0xFF) meldet, und die Zellspannung
+// älterer Akkus richtig umrechnen. Akku-Software 1.7 liefert bei 0610/0600 nur das untere Byte der höchsten
+// Zellspannung in mV statt Schritten von 20 mV (belegt an 5 Auslesungen eines PowerPack 400, 11/12.2026: das
+// Ergebnis lag je höchstens 4 mV neben Gesamtspannung ÷ 10). Das fehlende obere Byte ergibt sich aus der
+// Gesamtspannung. Passt das Ergebnis nicht dazu, wird nichts angezeigt statt etwas Falschem.
+const CELLS_IN_SERIES=10, CELL_TOLERANCE_MV=30, NO_VALUE='nicht verfügbar';
+const CELL_DIDS=['0610','0600','07a1','07a0'];
+function legacyCellVolt(byte,packVolt){
+  if(byte==null||!(packVolt>0)) return null;
+  const avg=packVolt*1000/CELLS_IN_SERIES, mv=Math.round((avg-byte)/256)*256+byte;
+  return Math.abs(mv-avg)<=CELL_TOLERANCE_MV ? mv/1000 : null;
+}
+function cleanBattery(tk){
+  const D=model[tk]&&model[tk].dids; if(!D) return;
+  const set=(did,v)=>{ const d=D[did], p=d&&d.dec&&d.dec.parts&&d.dec.parts[0]; if(!p) return;
+    d.dec={...d.dec,parts:[{...p,num:v,val:v==null?NO_VALUE:String(v)}]}; };
+  const isNone=did=>!!(D[did]&&D[did].raw&&D[did].raw.length===1&&D[did].raw[0]===0xff);
+  for(const did of ['0510','0415',...CELL_DIDS]) if(isNone(did)) set(did,null);
+  if(num(tk,'0103',0)!==1||num(tk,'0103',1)!==7) return;
+  const maxRaw=D['0610']&&D['0610'].raw;
+  set('0610',maxRaw&&maxRaw.length===1?legacyCellVolt(maxRaw[0],num(tk,'0413')):null);
+  // Lebenszeit-Höchst-/Tiefstwert und niedrigste Zelle sind bei dieser Software nicht brauchbar.
+  for(const did of ['0600','07a1','07a0']) set(did,null);
 }
 // Fast Charger lokal dekodieren (Byte-Layout aus dem Bosch-ODX BCS.odx-gt, nicht geraten). Der Decode-Worker
 // kennt nur Motor/Akku/Display; den Charger machen wir hier selbst, mit eigenen Feldnamen (kein Bosch-Verbatim).
