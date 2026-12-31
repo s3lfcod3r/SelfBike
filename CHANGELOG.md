@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.82 · Dezember 2026
+- 🇬🇧 README: removed a dead link to the Android folder.
+- 🇩🇪 README: toten Link auf den Android-Ordner entfernt.
+
 ## 1.11.81 · Dezember 2026
 - 🇬🇧 Smart System: walk assist now has its own entry in the settings instead of being hidden under "Display and start". The list shows the current speed right away.
 - 🇬🇧 BES2 (Gen 2–4): walk assist can now be switched on or off, if the motor provides the value. There is no adjustable speed on this system. Beta, not yet tested on a real bike.
