@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.80 · Dezember 2026
+- 🇬🇧 Smart System: the walk assist speed can now be set, from 2.0 km/h up to the limit stored in the bike by the manufacturer (4.0 km/h on all bikes we have data from), never above it. If the setting is greyed out, the manufacturer has locked it; SelfBike now explains that and cannot unlock it. Beta, not yet tested on a real bike. All 13 languages.
+- 🇩🇪 Smart System: Die Geschwindigkeit der Schiebehilfe lässt sich jetzt einstellen, von 2,0 km/h bis zur Grenze, die der Hersteller im Rad hinterlegt hat (bei allen Rädern, von denen wir Daten haben, 4,0 km/h), nie darüber. Ist die Einstellung ausgegraut, hat der Hersteller sie gesperrt; SelfBike erklärt das jetzt und kann es nicht freischalten. Beta, noch an keinem echten Rad getestet. Alle 13 Sprachen.
+
 ## 1.11.79 · Dezember 2026
 - 🇬🇧 BES2: some older batteries do not report their charge level. SelfBike now says so instead of showing a red dash, and also asks for a second charge value. For battery software 1.7, the highest cell voltage is now converted correctly; impossible cell voltages are hidden, also in the PDF and the log.
 - 🇩🇪 BES2: Manche älteren Akkus melden keinen Ladestand. SelfBike schreibt das jetzt hin, statt einen roten Strich zu zeigen, und fragt zusätzlich einen zweiten Ladewert ab. Bei Akku-Software 1.7 wird die höchste Zellspannung jetzt richtig umgerechnet; unmögliche Zellspannungen werden ausgeblendet, auch im PDF und im Protokoll.

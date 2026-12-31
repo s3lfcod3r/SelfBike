@@ -5,7 +5,7 @@ import { READ_PLAN, CORE_PLAN, DIAG_PLAN } from './lib/datapoints.js';
 import { hex, pbSummary, RPC } from './lib/messagebus.js';
 import { CLEAR_TARGETS, CMD, enableClear, disableClear, clearPayload, deleteIssuePayload, isClearable } from './lib/fault-actions.js';
 import {
-  readAll, byKey, heartbeat, planLight, planLightSwitch, planLightDisable, planService, planDisplay, planPorts, planRestore, startModeOptions, applyPlan, guardedKeys, LIGHT_MODES,
+  readAll, byKey, heartbeat, planLight, planLightSwitch, planLightDisable, planService, planDisplay, walkSpeedRange, planPorts, planRestore, startModeOptions, applyPlan, guardedKeys, LIGHT_MODES,
 } from './lib/bike-writer.js';
 import { DemoUsb } from './lib/demo-usb.js';
 import { showConnectHint } from './lib/connect-hint.js';
@@ -821,6 +821,13 @@ const PAGES = {
     };
     const startLocked = val('startModeOem')?.configurable !== true;
     const walkLocked = !ok('walkAssist') || val('walkAssistOem')?.configurable !== true;
+    const range = walkSpeedRange(S);
+    const speedText = (raw) => `${fmtNum(raw / 100, 1)} km/h`;
+    const speeds = range ? Array.from({ length: Math.floor((range.max - range.min) / range.step) + 1 },
+      (_, i) => range.min + i * range.step) : [];
+    const curSpeed = val('walkAssist')?.maxSpeed;
+    // Aktueller Wert außerhalb des Bereichs: trotzdem anzeigen, damit nichts ungewollt geändert wird
+    const speedList = (speeds.includes(curSpeed) || curSpeed == null ? speeds : [curSpeed, ...speeds]).map((v) => ({ value: v, text: speedText(v) }));
     return {
       title: t('disp.title'),
       html: `<p class="explain">${esc(t('ui.dispExplain'))}</p>
@@ -832,14 +839,18 @@ const PAGES = {
         </div>
         <div class="group noico" style="margin-top:14px">
           <label class="row" data-tip="tip.dWalk"><span class="t">${esc(t('disp.walk'))}<small>${esc(walkLocked ? t('ports.locked') : t('ui.walkHint'))}</small></span><input type="checkbox" class="sw" id="dWalk"${val('walkAssist')?.enabled ? ' checked' : ''}${walkLocked ? ' disabled' : ''}></label>
+          <label class="row"><span class="t">${esc(t('ui.walkSpeed'))}<small>${esc(range ? t('ui.walkSpeedHint', { min: speedText(range.min), max: speedText(range.max) }) : t('ports.locked'))}</small></span><select id="dWalkSpeed"${range && val('walkAssist')?.enabled ? '' : ' disabled'}>${opts(speedList, curSpeed)}</select></label>
           <label class="row" data-tip="tip.dClock"><span class="t">${esc(t('ui.clock'))}<small>${esc(`${t('disp.clock')}: ${txt('bikeClock')}`)}</small></span><input type="checkbox" class="sw" id="dClock"${ok('bikeClock') ? '' : ' disabled'}></label>
         </div>
+        ${startLocked || !range ? `<p class="foot">${esc(t('ui.greyLocked'))}</p>` : ''}
         ${saveBtn()}`,
       bind() {
+        $('dWalk').onchange = () => { $('dWalkSpeed').disabled = !range || !$('dWalk').checked; };
         $('save').onclick = () => propose(() => planDisplay(S, {
           startMode: Number($('dStart').value), language: $('dLang').value,
           displayUnits: Number($('dUnits').value), timeFormat: Number($('dTime').value), setClock: $('dClock').checked,
           walkAssist: ok('walkAssist') ? $('dWalk').checked : null,
+          walkSpeed: range && $('dWalk').checked ? Number($('dWalkSpeed').value) : null,
         }, val('modeNames') ?? []));
       },
     };
