@@ -13,6 +13,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     M0217:[...'4711347'].map(c=>c.charCodeAt(0)).concat(Array(24).fill(0)), // Schlüsselnummer Akkuschloss (31 Byte, Rest 0)
     M0280:[0,30],                                       // Licht-Leistung 3,0 W (Rohwert ÷ 10)
     M01a8:[1], M0266:[0],                               // Power Port (12 V) an, kein ABS
+    M0125:[1],                                          // Schiebehilfe an
     M024d:[26,6,1,0x00,0x2d,0xc6,0xc0],                 // Service fällig: 01.06.2026, bei 3000 km
     D024d:[0,5], D024f:[0,2], D024b:[0], D024a:[0], D024c:[80], D0250:[30], D0251:[50], D0243:[2], D0244:[2], D0252:[0], D0253:[0] // Anzeige
   };
@@ -118,6 +119,10 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     "st.catLicht":L("Licht","Light","Éclairage","Luce","Luz","Luz","Licht","Światło","Světlo","Lys","Ljus","Valo","Világítás"),
     "st.catPorts":L("Power Port (12 V)","Power Port (12 V)","Power Port (12 V)","Power Port (12 V)","Power Port (12 V)","Power Port (12 V)","Power Port (12 V)","Power Port (12 V)","Power Port (12 V)","Power Port (12 V)","Power Port (12 V)","Power Port (12 V)","Power Port (12 V)"),
     "st.catPortsS":L("Strom für Zubehör am Motor ein/aus","Power for accessories at the motor on/off","Alimentation des accessoires sur le moteur on/off","Alimentazione accessori sul motore on/off","Alimentación de accesorios en el motor on/off","Alimentação de acessórios no motor on/off","Stroom voor accessoires aan de motor aan/uit","Zasilanie akcesoriów przy silniku wł./wył.","Napájení příslušenství u motoru zap/vyp","Strøm til tilbehør ved motoren til/fra","Ström till tillbehör vid motorn på/av","Lisävarusteiden virta moottorissa päälle/pois","Áram a tartozékokhoz a motoron be/ki"),
+    "st.catWalk":L("Schiebehilfe","Walk assist","Assistance à la poussée","Aiuto alla spinta","Asistencia de empuje","Assistência de empurrar","Loophulp","Wspomaganie prowadzenia","Asistence při vedení","Trækhjælp","Gånghjälp","Taluttamisavustin","Tolássegítő"),
+    "st.catWalkS":L("Ein- oder ausschalten","Switch on or off","Activer ou désactiver","Attivare o disattivare","Activar o desactivar","Ligar ou desligar","In- of uitschakelen","Włączyć lub wyłączyć","Zapnout nebo vypnout","Slå til eller fra","Slå på eller av","Kytke päälle tai pois","Be- vagy kikapcsolás"),
+    "st.walkD":L("Schaltet die Schiebehilfe ein oder aus. Die Geschwindigkeit lässt sich bei diesem System nicht einstellen. Beta: noch an keinem echten Rad getestet.","Switches the walk assist on or off. The speed cannot be set on this system. Beta: not yet tested on a real bike.","Active ou désactive l’assistance à la poussée. La vitesse n’est pas réglable sur ce système. Bêta : pas encore testé sur un vrai vélo.","Attiva o disattiva l’aiuto alla spinta. Su questo sistema la velocità non è regolabile. Beta: non ancora provato su una bici reale.","Activa o desactiva la asistencia de empuje. En este sistema no se puede ajustar la velocidad. Beta: aún no probado en una bici real.","Liga ou desliga a assistência de empurrar. Neste sistema não é possível ajustar a velocidade. Beta: ainda não testado numa bicicleta real.","Schakelt de loophulp in of uit. De snelheid is bij dit systeem niet instelbaar. Bèta: nog niet op een echte fiets getest.","Włącza lub wyłącza wspomaganie prowadzenia. W tym systemie nie można ustawić prędkości. Beta: jeszcze nie sprawdzone na prawdziwym rowerze.","Zapíná nebo vypíná asistenci při vedení. Rychlost u tohoto systému nelze nastavit. Beta: zatím nevyzkoušeno na skutečném kole.","Slår trækhjælpen til eller fra. Hastigheden kan ikke indstilles på dette system. Beta: endnu ikke testet på en rigtig cykel.","Slår på eller av gånghjälpen. Hastigheten går inte att ställa in på det här systemet. Beta: ännu inte testat på en riktig cykel.","Kytkee taluttamisavustimen päälle tai pois. Nopeutta ei voi säätää tässä järjestelmässä. Beeta: ei vielä testattu oikealla pyörällä.","Be- vagy kikapcsolja a tolássegítőt. Ennél a rendszernél a sebesség nem állítható. Béta: valódi kerékpáron még nem teszteltük."),
+    "st.walkRejected":L("Das Rad hat die Änderung nicht angenommen. SelfBike kann das nicht freischalten.","The bike did not accept the change. SelfBike cannot unlock this.","Le vélo n’a pas accepté la modification. SelfBike ne peut pas la débloquer.","La bici non ha accettato la modifica. SelfBike non può sbloccarla.","La bici no ha aceptado el cambio. SelfBike no puede desbloquearlo.","A bicicleta não aceitou a alteração. O SelfBike não a pode desbloquear.","De fiets heeft de wijziging niet geaccepteerd. SelfBike kan dit niet ontgrendelen.","Rower nie przyjął zmiany. SelfBike nie może tego odblokować.","Kolo změnu nepřijalo. SelfBike to nemůže odemknout.","Cyklen accepterede ikke ændringen. SelfBike kan ikke låse den op.","Cykeln godtog inte ändringen. SelfBike kan inte låsa upp den.","Pyörä ei hyväksynyt muutosta. SelfBike ei voi avata sitä.","A kerékpár nem fogadta el a módosítást. A SelfBike ezt nem tudja feloldani."),
     "st.portT":L("Power Port (12 V) eingeschaltet","Power Port (12 V) switched on","Power Port (12 V) activé","Power Port (12 V) attivo","Power Port (12 V) activado","Power Port (12 V) ligado","Power Port (12 V) ingeschakeld","Power Port (12 V) włączony","Power Port (12 V) zapnutý","Power Port (12 V) tændt","Power Port (12 V) påslagen","Power Port (12 V) päällä","Power Port (12 V) bekapcsolva"),
     "st.portD":L("Der 12-V-Anschluss am Motor für Zubehör, z. B. eSuspension, Ladebuchse oder Schaltung (max. 12 V, 1 A). Nur ausschalten, wenn dort nichts Wichtiges hängt. Bei eBike-ABS ist das Schalten gesperrt.","The 12 V connector at the motor for accessories, e.g. eSuspension, charging socket or gear shifting (max. 12 V, 1 A). Only switch it off if nothing important is connected. Switching is blocked when eBike ABS is fitted.","La prise 12 V du moteur pour les accessoires, p. ex. eSuspension, prise de charge ou changement de vitesse (max. 12 V, 1 A). Ne la couper que si rien d’important n’y est branché. Avec l’ABS eBike, la commutation est bloquée.","La presa 12 V sul motore per accessori, ad es. eSuspension, presa di ricarica o cambio (max. 12 V, 1 A). Spegnerla solo se non è collegato nulla di importante. Con l’ABS eBike la commutazione è bloccata.","La toma de 12 V del motor para accesorios, p. ej. eSuspension, toma de carga o cambio (máx. 12 V, 1 A). Apágala solo si no hay nada importante conectado. Con ABS eBike el cambio está bloqueado.","A ligação de 12 V no motor para acessórios, p. ex. eSuspension, tomada de carga ou mudanças (máx. 12 V, 1 A). Desliga só se não estiver nada importante ligado. Com ABS eBike a comutação está bloqueada.","De 12V-aansluiting aan de motor voor accessoires, bijv. eSuspension, laadaansluiting of schakeling (max. 12 V, 1 A). Alleen uitschakelen als er niets belangrijks op zit. Bij eBike-ABS is schakelen geblokkeerd.","Złącze 12 V przy silniku do akcesoriów, np. eSuspension, gniazdo ładowania lub przerzutka (maks. 12 V, 1 A). Wyłączaj tylko, gdy nic ważnego nie jest podłączone. Przy eBike ABS przełączanie jest zablokowane.","12V přípojka u motoru pro příslušenství, např. eSuspension, nabíjecí zásuvku nebo řazení (max. 12 V, 1 A). Vypínej jen tehdy, když na ní nic důležitého není. S eBike ABS je přepínání zablokované.","12 V-tilslutningen ved motoren til tilbehør, f.eks. eSuspension, ladestik eller gear (maks. 12 V, 1 A). Sluk kun, hvis der ikke sidder noget vigtigt på. Med eBike ABS er omskiftning spærret.","12 V-anslutningen vid motorn för tillbehör, t.ex. eSuspension, laddningsuttag eller växling (max 12 V, 1 A). Stäng bara av om inget viktigt är anslutet. Med eBike ABS är omkoppling spärrad.","Moottorin 12 V:n liitäntä lisävarusteille, esim. eSuspension, latausliitäntä tai vaihteisto (enint. 12 V, 1 A). Kytke pois vain, jos siihen ei ole kytketty mitään tärkeää. eBike ABS:n kanssa kytkentä on estetty.","A motor 12 V-os csatlakozója tartozékokhoz, pl. eSuspension, töltőaljzat vagy váltó (max. 12 V, 1 A). Csak akkor kapcsold ki, ha nincs rajta semmi fontos. eBike-ABS esetén a kapcsolás zárolva van."),
     "st.portOn":L("An","On","Activé","Acceso","Encendido","Ligado","Aan","Wł.","Zap.","Til","På","Päällä","Be"),
@@ -882,6 +887,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     {key:'service', ic:'🔧', bg:'rgba(124,92,236,.95)',   tk:'st.catService', sk:'st.catServiceS'},
     {key:'anzeige', ic:'📱', bg:'rgba(99,120,150,1)',     tk:'st.catAnzeige', sk:'st.catAnzeigeS'},
     {key:'schaltung',ic:'⚙️', bg:'rgba(45,170,120,.95)',  tk:'st.catSchaltung', sk:'st.catSchaltungS'},
+    {key:'walk',    ic:'🚶', bg:'rgba(51,167,140,.95)',  tk:'st.catWalk',    sk:'st.catWalkS'},
     {key:'ports',   ic:'🔌', bg:'rgba(45,140,180,.95)',   tk:'st.catPorts',   sk:'st.catPortsS'},
     {key:'schluessel',ic:'🔑', bg:'rgba(51,167,140,.95)',  tk:'st.catKey',     sk:'st.catKeyS'},
     {key:'fehler',  ic:'⚠️', bg:'rgba(248,81,73,.95)',    tk:'st.catFehler',  sk:'st.catFehlerS'},
@@ -897,6 +903,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     DriverSwitchingAllowed:{get t(){return tb('st.lightHandT');}, get d(){return tb('st.lightHandD');}, c:'toggle'},
     LightPowerReserve:     {get t(){ return tb('st.lightPowT'); }, get d(){ return tb('st.lightPowD'); }, c:'step', u:'W', min:3, max:18, step:0.5},
     PowerPort12V:          {get t(){ return tb('st.portT'); }, get d(){ return tb('st.portD'); }, c:'choice', optLabel:(v)=>tb(Number(v)?'st.portOn':'st.portOff')},
+    WalkAssist:            {get t(){ return tb('st.catWalk'); }, get d(){ return tb('st.walkD'); }, c:'choice', optLabel:(v)=>tb(Number(v)?'st.portOn':'st.portOff')},
     LightPowerSupplyLevel: {get t(){return tb('st.lightVoltT');}, get d(){return tb('st.lightVoltD');}, c:'choice'},
     DistanceUnit:          {t:'Einheit',                 d:'Ob Strecken in Kilometern oder Meilen angezeigt werden.', c:'choice'},
     language:              {t:'Sprache',                 d:'Anzeigesprache des Displays.', c:'choice'},
@@ -916,9 +923,12 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   // Anzeige-Einstellungen, die an einem echten Rad bestätigt wurden – alle anderen tragen noch „Beta".
   const CONFIRMED_FIELDS=['language','DistanceUnit','ClockDisplayFormat','AutoPowerOffTime'];
   const metaOf=(f,label)=>META[f.name]||{t:label||f.name, d:'', c:(f.type==='enum'?'choice':'step'), u:'', min:0, max:255};
+  // Schiebehilfe an/aus (Motor 0125, 1 Byte: 0 = aus, 1 = an). Eine Geschwindigkeit gibt es bei BES2 nicht.
+  const WALK_SPEC={ t:'M', did:'0125', cat:'walk', label:'Schiebehilfe', local:true,
+    fields:[{ name:'WalkAssist', pos:0, len:1, type:'enum', options:[{v:1,get label(){return tb('st.portOn');}},{v:0,get label(){return tb('st.portOff');}}] }] };
   let SPECS=null, settingsBuilt=false;
   // Kategorien, die nur erscheinen, wenn das Rad die Werte wirklich liefert
-  const GATED_CATS=['licht','schaltung','ports'];
+  const GATED_CATS=['licht','schaltung','walk','ports'];
   let catAvail={};
   async function probeAvail(){
     catAvail={};
@@ -931,7 +941,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     catAvail.schluessel=false;
     try{ const r=await api().readFieldRaw('M','0217'); catAvail.schluessel=Array.isArray(r)&&r.length>0; }catch(e){}
   }
-  async function loadSpecs(){ if(SPECS)return SPECS; const r=await fetch(DECODE_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'spec'})}); const j=await r.json().catch(()=>({})); SPECS=j.specs||[]; return SPECS; }
+  async function loadSpecs(){ if(SPECS)return SPECS; const r=await fetch(DECODE_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'spec'})}); const j=await r.json().catch(()=>({})); SPECS=j.specs?[...j.specs,WALK_SPEC]:[]; return SPECS; }
   function decodeField(f,raw){ const seg=raw.slice(f.pos,f.pos+(f.len||1)); const c=beInt(seg); if(f.type==='enum'){ const o=(f.options||[]).find(o=>o.v===c); return {coded:c,label:o?o.label:('0x'+c.toString(16))}; } const phys=(c+(f.off||0))*(f.mult||1); return {coded:c,phys,label:String(Math.round(phys*1000)/1000)}; }
   function renderSettings(){
     const host=el('settingsList'); host.innerHTML='';
@@ -992,7 +1002,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const wrap=document.createElement('div'); wrap.className='setblock';
     const q=document.createElement('p'); q.className='q'; q.textContent=m.t; wrap.appendChild(q);
     // Beta nur noch je Einstellung: Anzeige-Felder, die noch niemand am echten Rad bestätigt hat (Sprache ist bestätigt).
-    if((catOfField(s,f)==='anzeige' && !CONFIRMED_FIELDS.includes(f.name)) || f.name==='PowerPort12V'){ const bp=document.createElement('span'); bp.className='beta-pill'; bp.textContent='Beta'; q.appendChild(bp); }
+    if((catOfField(s,f)==='anzeige' && !CONFIRMED_FIELDS.includes(f.name)) || f.name==='PowerPort12V' || f.name==='WalkAssist'){ const bp=document.createElement('span'); bp.className='beta-pill'; bp.textContent='Beta'; q.appendChild(bp); }
     const blk={el:wrap,s,f,m};
     const binaryToggle=m.c==='toggle' && (f.options||[]).length===2;
     if(binaryToggle){
@@ -1061,6 +1071,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       if(blk.f.type==='enum'){ blk.set(cur.coded); blk.curEl.textContent=cur.label; }
       else { blk.set(cur.phys); blk.curEl.textContent=cur.label+(blk.m.u?' '+blk.m.u:''); }
       blk.ok=true;
+      // Unbekannter Schiebehilfe-Wert (weder 0 noch 1) → nicht anbieten
+      if(blk.s.local && !(blk.f.options||[]).some(o=>o.v===cur.coded)) throw new Error('unbekannter Wert');
     }catch(e){ blk.ok=false; blk.el.style.display='none'; } // Feld gibt's auf diesem Bedienteil nicht → ausblenden
   }
   // Motor-Generation aus der Motornummer (BDU2xx=Gen2, BDU3xx=Gen3, BDU4xx=Gen4)
@@ -1163,11 +1175,14 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       const cur=blk.f.type==='enum'?(blk.cur&&blk.cur.coded):(blk.cur&&blk.cur.phys);
       if(cur!=null && Number(cur)===Number(want)) continue;
       try{
-        const enc=await fetch(DECODE_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'encode',t:blk.s.t,did:blk.s.did,field:blk.f.name,value:want})}).then(r=>r.json());
+        const enc=blk.s.local?{pos:0,bytes:[Number(want)]}:await fetch(DECODE_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'encode',t:blk.s.t,did:blk.s.did,field:blk.f.name,value:want})}).then(r=>r.json());
         if(enc.error) throw new Error(enc.error);
         const vonL=blk.f.type==='enum'?((blk.cur&&blk.cur.label)||'—'):(((blk.cur&&blk.cur.label)||'—')+(blk.m.u?' '+blk.m.u:''));
         let nachL; if(blk.f.type==='enum'){ const o=(blk.f.options||[]).find(o=>Number(o.v)===Number(want)); nachL=o?o.label:String(want); } else { nachL=String(want)+(blk.m.u?' '+blk.m.u:''); }
-        await api().writeField(blk.s.t,blk.s.did,enc.pos,enc.bytes);
+        if(blk.s.local){ // Schiebehilfe: Ablehnung klar melden und den zurückgelesenen Wert prüfen
+          let r; try{ r=await api().writeField(blk.s.t,blk.s.did,enc.pos,enc.bytes); }catch(e){ throw e.nrc?new Error(tb('st.walkRejected')):e; }
+          if(Number(r&&r.after&&r.after[0])!==Number(want)) throw new Error(tb('st.walkRejected'));
+        } else await api().writeField(blk.s.t,blk.s.did,enc.pos,enc.bytes);
         // Gleichnamige Geschwister-DIDs mit demselben Wert nachziehen (z. B. HMI-Kopie der Sprache/Einheit)
         for(const sib of (blk.sibs||[])){ try{ const e2=await fetch(DECODE_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'encode',t:sib.t,did:sib.did,field:blk.f.name,value:want})}).then(r=>r.json()); if(!e2.error && e2.bytes) await api().writeField(sib.t,sib.did,e2.pos,e2.bytes); }catch(_){ } }
         done++; logChange(SYSNAME[blk.s.t]||blk.s.t, blk.m.t, vonL, nachL); await loadBlock(blk);

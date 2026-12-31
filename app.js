@@ -354,6 +354,7 @@ const ICONS = {
   light: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/>',
   service: '<path d="M14.7 6.3a4 4 0 0 0-5 5L4 17l3 3 5.7-5.7a4 4 0 0 0 5-5l-2.4 2.4-2.6-.6-.6-2.6z"/>',
   display: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 17h4"/>',
+  walk: '<circle cx="13" cy="4" r="1"/><path d="M7 21l3-4M16 21l-2-4-3-3 1-6M6 12l2-3 4-1 3 3 3 1"/>', // Tabler Icons „walk“ (MIT)
   ports: '<path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0zM12 17v4"/>',
   battery: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M6 10v4M9 10v4"/>',
   faults: '<path d="M12 3 2 20h20zM12 10v4M12 17v.5"/>',
@@ -381,6 +382,7 @@ function renderSettings() {
     navRow('light', t('light.title'), ok('lightMode') ? (val('lightMode') === 0 ? t('lightMode.0') : LIGHT_MODES[val('lightMode')] ?? '') : '', '#e0a020'),
     navRow('service', t('svc.title'), rows.length ? serviceText().n + (serviceText().unit ? ` ${serviceText().unit}` : '') : '', '#8b5cf6'),
     navRow('display', t('disp.title'), '', '#64748b'),
+    ok('walkAssist') ? navRow('walk', t('disp.walk'), val('walkAssist').enabled ? `${fmtNum(val('walkAssist').maxSpeed / 100, 1)} km/h` : t('word.off'), '#33a78c') : '',
     ok('portOem') ? navRow('ports', t('ports.title'), 'Beta', '#e0a020') : '',
     navRow('faults', t('ui.faults'), faultCount() ? String(faultCount()) : t('ui.faultsNone'), '#e5534b'),
   ].join('');
@@ -524,6 +526,10 @@ $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) close
 // Liste aus [Bezeichnung, Wert, Erklärung, Farbklasse]; leere Einträge (false/null) werden übersprungen
 const infoGroup = (items) => `<div class="group noico">${items.filter(Boolean).map(([k, v, hint, cls = '']) => `<div class="row static"><span class="t">
   <small>${esc(k)}</small><span class="${cls}" style="font-weight:600;display:block">${esc(v)}</span>${hint ? `<small>${esc(hint)}</small>` : ''}</span></div>`).join('')}</div>`;
+const opts = (list, cur) => {
+  const all = cur != null && !list.some((o) => String(o.value) === String(cur)) ? [{ value: cur, text: String(cur) }, ...list] : list;
+  return all.map((o) => `<option value="${esc(o.value)}"${String(o.value) === String(cur) ? ' selected' : ''}>${esc(o.text)}</option>`).join('');
+};
 const locked = (cond) => (cond ? `<div class="alert">${esc(t('ui.locked'))}</div>` : '');
 const saveBtn = (id = 'save', disabled = false) => `<button class="btn-big" id="${id}" data-tip="tip.saveToBike"${disabled ? ' disabled' : ''}>${esc(t('ui.save'))}</button>`;
 
@@ -815,19 +821,7 @@ const PAGES = {
   },
 
   display() {
-    const opts = (list, cur) => {
-      const all = cur != null && !list.some((o) => String(o.value) === String(cur)) ? [{ value: cur, text: String(cur) }, ...list] : list;
-      return all.map((o) => `<option value="${esc(o.value)}"${String(o.value) === String(cur) ? ' selected' : ''}>${esc(o.text)}</option>`).join('');
-    };
     const startLocked = val('startModeOem')?.configurable !== true;
-    const walkLocked = !ok('walkAssist') || val('walkAssistOem')?.configurable !== true;
-    const range = walkSpeedRange(S);
-    const speedText = (raw) => `${fmtNum(raw / 100, 1)} km/h`;
-    const speeds = range ? Array.from({ length: Math.floor((range.max - range.min) / range.step) + 1 },
-      (_, i) => range.min + i * range.step) : [];
-    const curSpeed = val('walkAssist')?.maxSpeed;
-    // Aktueller Wert außerhalb des Bereichs: trotzdem anzeigen, damit nichts ungewollt geändert wird
-    const speedList = (speeds.includes(curSpeed) || curSpeed == null ? speeds : [curSpeed, ...speeds]).map((v) => ({ value: v, text: speedText(v) }));
     return {
       title: t('disp.title'),
       html: `<p class="explain">${esc(t('ui.dispExplain'))}</p>
@@ -838,20 +832,46 @@ const PAGES = {
           <label class="row" data-tip="tip.dTime"><span class="t">${esc(t('disp.timeFormat'))}</span><select id="dTime">${opts([{ value: 0, text: t('disp.h24') }, { value: 1, text: t('disp.h12') }], val('timeFormat'))}</select></label>
         </div>
         <div class="group noico" style="margin-top:14px">
-          <label class="row" data-tip="tip.dWalk"><span class="t">${esc(t('disp.walk'))}<small>${esc(walkLocked ? t('ports.locked') : t('ui.walkHint'))}</small></span><input type="checkbox" class="sw" id="dWalk"${val('walkAssist')?.enabled ? ' checked' : ''}${walkLocked ? ' disabled' : ''}></label>
-          <label class="row"><span class="t">${esc(t('ui.walkSpeed'))}<small>${esc(range ? t('ui.walkSpeedHint', { min: speedText(range.min), max: speedText(range.max) }) : t('ports.locked'))}</small></span><select id="dWalkSpeed"${range && val('walkAssist')?.enabled ? '' : ' disabled'}>${opts(speedList, curSpeed)}</select></label>
           <label class="row" data-tip="tip.dClock"><span class="t">${esc(t('ui.clock'))}<small>${esc(`${t('disp.clock')}: ${txt('bikeClock')}`)}</small></span><input type="checkbox" class="sw" id="dClock"${ok('bikeClock') ? '' : ' disabled'}></label>
         </div>
-        ${startLocked || !range ? `<p class="foot">${esc(t('ui.greyLocked'))}</p>` : ''}
+        ${startLocked ? `<p class="foot">${esc(t('ui.greyLocked'))}</p>` : ''}
         ${saveBtn()}`,
       bind() {
-        $('dWalk').onchange = () => { $('dWalkSpeed').disabled = !range || !$('dWalk').checked; };
         $('save').onclick = () => propose(() => planDisplay(S, {
           startMode: Number($('dStart').value), language: $('dLang').value,
           displayUnits: Number($('dUnits').value), timeFormat: Number($('dTime').value), setClock: $('dClock').checked,
-          walkAssist: ok('walkAssist') ? $('dWalk').checked : null,
-          walkSpeed: range && $('dWalk').checked ? Number($('dWalkSpeed').value) : null,
         }, val('modeNames') ?? []));
+      },
+    };
+  },
+
+  // Schiebehilfe: an/aus und Geschwindigkeit bis zur Herstellervorgabe
+  walk() {
+    const walkLocked = !ok('walkAssist') || val('walkAssistOem')?.configurable !== true;
+    const range = walkSpeedRange(S);
+    const speedText = (raw) => `${fmtNum(raw / 100, 1)} km/h`;
+    const speeds = range ? Array.from({ length: Math.floor((range.max - range.min) / range.step) + 1 },
+      (_, i) => range.min + i * range.step) : [];
+    const curSpeed = val('walkAssist')?.maxSpeed;
+    // Aktueller Wert außerhalb des Bereichs: trotzdem anzeigen, damit nichts ungewollt geändert wird
+    const speedList = (speeds.includes(curSpeed) || curSpeed == null ? speeds : [curSpeed, ...speeds]).map((v) => ({ value: v, text: speedText(v) }));
+    return {
+      title: t('disp.walk'),
+      html: `<div class="group noico" style="margin-top:12px">
+          <label class="row" data-tip="tip.dWalk"><span class="t">${esc(t('disp.walk'))}<small>${esc(walkLocked ? t('ports.locked') : t('ui.walkHint'))}</small></span><input type="checkbox" class="sw" id="dWalk"${val('walkAssist')?.enabled ? ' checked' : ''}${walkLocked ? ' disabled' : ''}></label>
+          <label class="row"><span class="t">${esc(t('ui.walkSpeed'))}<small>${esc(range ? t('ui.walkSpeedHint', { min: speedText(range.min), max: speedText(range.max) }) : t('ports.locked'))}</small></span><select id="dWalkSpeed"${range && val('walkAssist')?.enabled ? '' : ' disabled'}>${opts(speedList, curSpeed)}</select></label>
+        </div>
+        ${range ? '' : `<p class="foot">${esc(t('ui.greyLocked'))}</p>`}
+        ${saveBtn('save', walkLocked)}`,
+      bind() {
+        $('dWalk').onchange = () => { $('dWalkSpeed').disabled = !range || !$('dWalk').checked; };
+        $('save').onclick = () => propose(() => ({
+          ...planDisplay(S, {
+            walkAssist: $('dWalk').checked,
+            walkSpeed: range && $('dWalk').checked ? Number($('dWalkSpeed').value) : null,
+          }),
+          title: t('disp.walk'),
+        }));
       },
     };
   },

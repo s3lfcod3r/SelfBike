@@ -5,7 +5,7 @@
 **Read out your Bosch e-bike in the browser — the Smart System (BES3) and the older BES2 (Gen 2–4) — and change a few settings safely. WebUSB, no install, no account.**<br>
 *Dein Bosch-E-Bike im Browser auslesen — Smart System (BES3) und das ältere BES2 (Gen 2–4) — und wenige Einstellungen sicher ändern. WebUSB, ohne Installation, ohne Konto.*
 
-![Version](https://img.shields.io/badge/version-1.11.80-33A78C)
+![Version](https://img.shields.io/badge/version-1.11.81-33A78C)
 [![Live](https://img.shields.io/badge/live-bike.selfcoder.de-33A78C?logo=githubpages&logoColor=white)](https://bike.selfcoder.de)
 [![License](https://img.shields.io/badge/license-All%20rights%20reserved-8A9CAA)](LICENSE)
 ![Web](https://img.shields.io/badge/web-HTML%20%2B%20JS-43D3AD)
@@ -56,6 +56,7 @@ Part of the **Self** family (SelfMailer, SelfStorm, SelfPoolTracker …) — sam
 
 **⚙️ Change (only what the manufacturer allows)**
 - Light, service interval, start mode, display language, units, clock, walk assist on/off and speed (2 km/h up to the manufacturer limit, beta)
+- **Walk assist on/off for BES2 (beta)** — on or off only, that system has no adjustable speed
 - **Power ports (beta)** — low/high power port on/off, only where the manufacturer allows it; locked ports are shown, never written
 
 **💾 Data & reports**
@@ -225,6 +226,7 @@ Teil der **Self**-Familie (SelfMailer, SelfStorm, SelfPoolTracker …) — gleic
 **⚙️ Ändern (nur was der Hersteller freigibt)**
 - Änderungen sind **flag-gesteuert, nicht pauschal gesperrt**: Wo das Hersteller-„änderbar"-Flag `true` meldet, funktioniert das Schreiben nachweislich (am Rad belegt: Licht geschrieben und zurückgelesen, Performance Line CX Gen5 / BDU3843 über IBD ohne Zertifikat). Gesperrt sind **einzelne** Felder (z. B. High-Power-Port, Geschwindigkeitsquelle), die dann nur angezeigt werden. Jede Einstellung wirkt erst, wenn du das E-Bike einmal aus- und wieder einschaltest.
 - Licht, Service-Intervall, Startmodus, Display-Sprache, Einheiten, Uhrzeit, Schiebehilfe an/aus und Geschwindigkeit (2 km/h bis zur Herstellergrenze, Beta)
+- **Schiebehilfe an/aus bei BES2 (Beta)** — nur an oder aus, eine einstellbare Geschwindigkeit gibt es dort nicht
 - **Power Ports (Beta)** — Low/High Power Port an/aus, nur wenn der Hersteller es freigibt; gesperrte Ports werden nur angezeigt, nie geschrieben
 
 **💾 Daten & Berichte**

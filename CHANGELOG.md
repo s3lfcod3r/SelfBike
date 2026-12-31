@@ -5,6 +5,12 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.81 · Dezember 2026
+- 🇬🇧 Smart System: walk assist now has its own entry in the settings instead of being hidden under "Display and start". The list shows the current speed right away.
+- 🇬🇧 BES2 (Gen 2–4): walk assist can now be switched on or off, if the motor provides the value. There is no adjustable speed on this system. Beta, not yet tested on a real bike.
+- 🇩🇪 Smart System: Die Schiebehilfe hat jetzt einen eigenen Punkt in den Einstellungen und steckt nicht mehr unter „Anzeige und Start“. Die aktuelle Geschwindigkeit steht gleich in der Liste.
+- 🇩🇪 BES2 (Gen 2–4): Die Schiebehilfe lässt sich jetzt ein- und ausschalten, wenn der Motor den Wert liefert. Eine einstellbare Geschwindigkeit gibt es bei diesem System nicht. Beta, noch an keinem echten Rad getestet.
+
 ## 1.11.80 · Dezember 2026
 - 🇬🇧 Smart System: the walk assist speed can now be set, from 2.0 km/h up to the limit stored in the bike by the manufacturer (4.0 km/h on all bikes we have data from), never above it. If the setting is greyed out, the manufacturer has locked it; SelfBike now explains that and cannot unlock it. Beta, not yet tested on a real bike. All 13 languages.
 - 🇩🇪 Smart System: Die Geschwindigkeit der Schiebehilfe lässt sich jetzt einstellen, von 2,0 km/h bis zur Grenze, die der Hersteller im Rad hinterlegt hat (bei allen Rädern, von denen wir Daten haben, 4,0 km/h), nie darüber. Ist die Einstellung ausgegraut, hat der Hersteller sie gesperrt; SelfBike erklärt das jetzt und kann es nicht freischalten. Beta, noch an keinem echten Rad getestet. Alle 13 Sprachen.

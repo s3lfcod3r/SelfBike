@@ -637,12 +637,12 @@ async function clearFaults(onLog){
   return out;
 }
 // Engine-Allowlist (doppelter Boden – unabhängig vom Worker): nur diese DIDs dürfen geschrieben werden. KEIN Tuning/BMS.
-const WRITE_OK={ D:['024d','024f','024b','024a','024c','0250','0251','0243','0244','0252','0253'], M:['0225','0113','0211','0301','024d','0217','0280','01a8'] }; // 0217 = Schlüsselnummer Akkuschloss (reiner Info-Text, entsperrt nichts); 0280 = Licht-Leistung für die Akkureserve; 01a8 = Power Port (12 V) an/aus
+const WRITE_OK={ D:['024d','024f','024b','024a','024c','0250','0251','0243','0244','0252','0253'], M:['0225','0113','0211','0301','024d','0217','0280','01a8','0125'] }; // 0217 = Schlüsselnummer Akkuschloss (reiner Info-Text, entsperrt nichts); 0280 = Licht-Leistung für die Akkureserve; 01a8 = Power Port (12 V) an/aus; 0125 = Schiebehilfe an/aus
 function writeAllowed(tk,didHex){ return !!(WRITE_OK[tk] && WRITE_OK[tk].includes(didHex)); }
 // Zusätzliche Bereichsprüfung: Licht-Leistung nur 3,0–18,0 W (Rohwert 30–180, 2 Byte Big-Endian), wie im Händler-Werkzeug
 function valueAllowed(tk,didHex,pos,bytes){
   if(tk==='M'&&didHex==='0280'){ if(pos!==0||bytes.length!==2) return false; const v=(bytes[0]<<8)|bytes[1]; return v>=30&&v<=180; }
-  if(tk==='M'&&didHex==='01a8'){ return pos===0&&bytes.length===1&&(bytes[0]===0||bytes[0]===1); }
+  if(tk==='M'&&(didHex==='01a8'||didHex==='0125')){ return pos===0&&bytes.length===1&&(bytes[0]===0||bytes[0]===1); }
   return true;
 }
 function tgtOf(tk){ const t=TARGETS.find(x=>x.key===tk); if(!t)throw new Error('Ziel unbekannt'); return t; }
@@ -724,7 +724,7 @@ window.resetRideStatistics=resetRideStatistics;
 // öffnen/freischalten/lesen/schreiben). Robuster und ohne die Timeouts beim Service-Reset, wo bisher
 // vier Felder nacheinander je eigene Sitzung brauchten. patches: [{pos,bytes}, …]. ms: längeres Zeitfenster.
 async function writeFieldMulti(tk,didHex,patches,ms){
-  if(!writeAllowed(tk,didHex)) throw new Error('Diese Einstellung ist gesperrt (kein Tuning/BMS).');
+  if(!writeAllowed(tk,didHex)||didHex==='0125') throw new Error('Diese Einstellung ist gesperrt (kein Tuning/BMS).');
   if(!device) throw new Error('Nicht verbunden – bitte zuerst „Verbinden & Auslesen".');
   const t=tgtOf(tk), did=didArr(didHex); busy++;
   try{
@@ -738,6 +738,7 @@ async function writeFieldMulti(tk,didHex,patches,ms){
 }
 async function restoreField(tk,didHex,rawBytes){
   if(!writeAllowed(tk,didHex)) throw new Error('Gesperrt.');
+  if(didHex==='0125'&&!valueAllowed(tk,didHex,0,[...rawBytes])) throw new Error('Wert außerhalb des erlaubten Bereichs.'); // Schiebehilfe: auch aus einem Backup nur 0 oder 1
   const t=tgtOf(tk), did=didArr(didHex); busy++;
   try{ await openSession(t); await precheck(t); await ensureUnlock(t); await writeRawPdu(t,did,Uint8Array.from(rawBytes)); return { after:[...await readRaw(t,did)] }; }
   finally{ busy--; }
