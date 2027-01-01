@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.12.1 · Januar 2027
+- 🇬🇧 If your browser uses a language SelfBike does not have yet (for example Norwegian or Slovak), the page now starts in English instead of German on your first visit. A language already set stays as it is.
+- 🇩🇪 Ist dein Browser auf eine Sprache eingestellt, die es bei SelfBike noch nicht gibt (zum Beispiel Norwegisch oder Slowakisch), startet die Seite beim ersten Besuch jetzt auf Englisch statt auf Deutsch. Eine bereits eingestellte Sprache bleibt, wie sie ist.
+
 ## 1.12.0 · Januar 2027
 - 🇬🇧 One button for every Bosch bike: “Connect bike” detects whether it is the Smart System (BES3) or BES2 and opens the right page. Choosing the system yourself is still possible. Tested with simulated devices, not yet on a real bike.
 - 🇬🇧 New look “Studio” (beta), to be switched on with the “Design” button at the top; the classic look stays the default. It shows a large bike photo with points to tap. You can use your own photo and move the points. Photo and points are stored only in your browser and are never uploaded.
