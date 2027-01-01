@@ -5,6 +5,10 @@ Neueste Version zuerst.
 
 ---
 
+## 1.11.83 · Januar 2027
+- 🇬🇧 BES2: the tiles for service, light and bike check, the battery details and the service history were shown in German in every language. They now appear in all 13 languages. Smart System: the "no tampering detected" line now changes right away when you switch the language.
+- 🇩🇪 BES2: Die Kacheln für Service, Licht und Fahrrad-Check, die Akku-Details und die Service-Historie standen in jeder Sprache auf Deutsch. Sie erscheinen jetzt in allen 13 Sprachen. Smart System: Die Zeile „keine Manipulation erkannt“ wechselt beim Umschalten der Sprache jetzt sofort mit.
+
 ## 1.11.82 · Dezember 2026
 - 🇬🇧 README: removed a dead link to the Android folder.
 - 🇩🇪 README: toten Link auf den Android-Ordner entfernt.

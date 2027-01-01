@@ -208,6 +208,24 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     "st.faultsClearedNote":L("Die gespeicherten Fehler sind gelöscht.","The stored faults are cleared.","Les défauts enregistrés sont effacés.","Gli errori memorizzati sono cancellati.","Los fallos guardados se han borrado.","As falhas guardadas foram apagadas.","De opgeslagen fouten zijn gewist.","Zapisane błędy zostały usunięte.","Uložené chyby jsou vymazány.","De gemte fejl er ryddet.","De sparade felen är rensade.","Tallennetut virheet on tyhjennetty.","A tárolt hibák törölve."),
     "st.faultsPartlyRejected":L("Teilweise abgelehnt — {ok} ok, {rej} abgelehnt (siehe Support-Paket)","Partly rejected — {ok} ok, {rej} rejected (see support package)","Partiellement refusé — {ok} ok, {rej} refusés (voir le pack de support)","Parzialmente rifiutato — {ok} ok, {rej} rifiutati (vedi pacchetto di supporto)","Parcialmente rechazado — {ok} ok, {rej} rechazados (ver paquete de soporte)","Parcialmente rejeitado — {ok} ok, {rej} rejeitados (ver pacote de suporte)","Deels geweigerd — {ok} ok, {rej} geweigerd (zie supportpakket)","Częściowo odrzucono — {ok} ok, {rej} odrzucono (zob. pakiet wsparcia)","Částečně odmítnuto — {ok} ok, {rej} odmítnuto (viz balíček podpory)","Delvist afvist — {ok} ok, {rej} afvist (se supportpakke)","Delvis avvisat — {ok} ok, {rej} avvisade (se supportpaket)","Osittain hylätty — {ok} ok, {rej} hylätty (ks. tukipaketti)","Részben elutasítva — {ok} ok, {rej} elutasítva (lásd a támogatási csomagot)"),
     "st.readFirst":L("Bitte zuerst „Verbinden & Auslesen\" (Tab „Mein E-Bike\").","Please „Connect & read\" first (tab „My eBike\").","Fais d'abord « Connecter & lire » (onglet « Mon eBike »).","Prima „Collega e leggi\" (scheda „Il mio eBike\").","Primero „Conectar y leer\" (pestaña „Mi eBike\").","Primeiro „Ligar e ler\" (separador „O meu eBike\").","Eerst „Verbinden & uitlezen\" (tabblad „Mijn eBike\").","Najpierw „Połącz i odczytaj\" (zakładka „Mój eBike\").","Nejprve „Připojit a načíst\" (záložka „Můj eBike\").","Først „Forbind & udlæs\" (fanen „Min eBike\").","Först „Anslut & läs av\" (fliken „Min eBike\").","Ensin „Yhdistä ja lue\" (välilehti „Oma eBike\").","Kérlek, először „Csatlakozás és olvasás\" (az „Az e-bike-om\" fül)."),
+    "k.unread":L("nicht lesbar","not readable","illisible","non leggibile","no legible","ilegível","niet leesbaar","nie do odczytania","nelze přečíst","kan ikke læses","går inte att läsa","ei luettavissa","nem olvasható"),
+    "k.unset":L("nicht gesetzt","not set","non défini","non impostato","no configurado","não definido","niet ingesteld","nie ustawiono","nenastaveno","ikke indstillet","inte inställt","ei asetettu","nincs beállítva"),
+    "k.dueAt":L("fällig bei {v}","due at {v}","prévu à {v}","previsto a {v}","previsto a los {v}","prevista aos {v}","bij {v}","przy {v}","při {v}","ved {v}","vid {v}","kun ajettu {v}","esedékes: {v}"),
+    "k.auto":L("Automatik","Automatic","Automatique","Automatica","Automático","Automático","Automatisch","Automatycznie","Automaticky","Automatisk","Automatiskt","Automaattinen","Automatikus"),
+    "k.manual":L("Manuell","Manual","Manuel","Manuale","Manual","Manual","Handmatig","Ręcznie","Ručně","Manuelt","Manuellt","Manuaalinen","Kézi"),
+    "k.handYes":L("von Hand Ja","by hand: yes","à la main : oui","a mano: sì","a mano: sí","à mão: sim","met de hand: ja","ręcznie: tak","ručně: ano","manuelt: ja","för hand: ja","käsin: kyllä","kézzel: igen"),
+    "k.handNo":L("von Hand Nein","by hand: no","à la main : non","a mano: no","a mano: no","à mão: não","met de hand: nee","ręcznie: nie","ručně: ne","manuelt: nej","för hand: nej","käsin: ei","kézzel: nem"),
+    "k.shows":L("Anzeige {v}","display {v}","affichage {v}","display {v}","pantalla {v}","ecrã {v}","display {v}","wyświetlacz {v}","displej {v}","display {v}","display {v}","näyttö {v}","kijelző: {v}"),
+    "k.tamper":L("Manipulation!","Tampering!","Manipulation !","Manipolazione!","¡Manipulación!","Manipulação!","Manipulatie!","Manipulacja!","Manipulace!","Manipulation!","Manipulation!","Manipulointi!","Manipuláció!"),
+    "k.good2":L("sehr gut","very good","très bon","molto buono","muy bueno","muito bom","zeer goed","bardzo dobry","velmi dobrý","meget god","mycket bra","erittäin hyvä","nagyon jó"),
+    "k.good1":L("gut","good","bon","buono","bueno","bom","goed","dobry","dobrý","god","bra","hyvä","jó"),
+    "k.good0":L("mäßig","fair","moyen","discreto","regular","razoável","matig","średni","průměrný","middel","måttligt","kohtalainen","közepes"),
+    "k.rest":L("Rest {v}","{v} left","reste {v}","restano {v}","quedan {v}","restam {v}","nog {v}","zostało {v}","zbývá {v}","{v} tilbage","{v} kvar","jäljellä {v}","maradt {v}"),
+    "k.built":L("Baujahr","Year of manufacture","Année de fabrication","Anno di produzione","Año de fabricación","Ano de fabrico","Bouwjaar","Rok produkcji","Rok výroby","Produktionsår","Tillverkningsår","Valmistusvuosi","Gyártási év"),
+    "k.bat2":L("Zweiter Akku (DualBattery)","Second battery (DualBattery)","Deuxième batterie (DualBattery)","Seconda batteria (DualBattery)","Segunda batería (DualBattery)","Segunda bateria (DualBattery)","Tweede accu (DualBattery)","Drugi akumulator (DualBattery)","Druhá baterie (DualBattery)","Andet batteri (DualBattery)","Andra batteriet (DualBattery)","Toinen akku (DualBattery)","Második akkumulátor (DualBattery)"),
+    "k.at":L("bei {v}","at {v}","à {v}","a {v}","a los {v}","aos {v}","bij {v}","przy {v}","při {v}","ved {v}","vid {v}","{v} kohdalla","{v}-nél"),
+    "k.hist":L("Vergangene Wartungen, wie im Rad gespeichert.","Past services as stored in the bike.","Entretiens passés, tels qu’enregistrés dans le vélo.","Interventi passati, come salvati nella bici.","Mantenimientos anteriores, tal como están guardados en la bici.","Revisões anteriores, tal como guardadas na bicicleta.","Eerdere onderhoudsbeurten, zoals opgeslagen in de fiets.","Poprzednie przeglądy zapisane w rowerze.","Minulé servisy, jak jsou uložené v kole.","Tidligere service, som gemt i cyklen.","Tidigare service, som den är sparad i cykeln.","Aiemmat huollot pyörään tallennettuina.","Korábbi szervizek, ahogy a kerékpár tárolja."),
+    "k.noHist":L("Keine Service-Historie im Rad gespeichert.","No service history stored in the bike.","Aucun historique d’entretien enregistré dans le vélo.","Nessuno storico assistenza salvato nella bici.","No hay historial de servicio guardado en la bici.","Nenhum histórico de revisões guardado na bicicleta.","Geen onderhoudsgeschiedenis in de fiets opgeslagen.","Brak historii serwisowej w rowerze.","V kole není uložená žádná historie servisu.","Ingen servicehistorik gemt i cyklen.","Ingen servicehistorik sparad i cykeln.","Pyörään ei ole tallennettu huoltohistoriaa.","A kerékpárban nincs tárolt szerviztörténet."),
     "st.noLight":L("Kein Licht","No light","Pas d'éclairage","Nessuna luce","Sin luz","Sem luz","Geen licht","Brak światła","Žádné světlo","Intet lys","Inget ljus","Ei valoa","Nincs világítás"),
     "st.restoreConfirm":L("Einstellungen aus dem Backup wiederherstellen? {n} gespeicherte Werte (Licht, Service, Anzeige, Schaltung) werden ins Rad geschrieben. Nur am eigenen Rad.","Restore settings from the backup? {n} saved values (light, service, display, gears) will be written to the bike. Only on your own bike.","Restaurer les réglages depuis la sauvegarde ? {n} valeurs enregistrées (éclairage, entretien, affichage, vitesses) seront écrites sur le vélo. Uniquement sur votre propre vélo.","Ripristinare le impostazioni dal backup? {n} valori salvati (luce, servizio, display, cambio) verranno scritti sulla bici. Solo sulla propria bici.","¿Restaurar los ajustes desde la copia de seguridad? {n} valores guardados (luz, servicio, pantalla, cambio) se escribirán en la bici. Solo en tu propia bici.","Restaurar as definições a partir do backup? {n} valores guardados (luz, manutenção, ecrã, mudanças) serão escritos na bicicleta. Apenas na sua própria bicicleta.","Instellingen herstellen vanuit de back-up? {n} opgeslagen waarden (licht, service, scherm, versnelling) worden naar de fiets geschreven. Alleen op je eigen fiets.","Przywrócić ustawienia z kopii zapasowej? {n} zapisanych wartości (światło, serwis, wyświetlacz, przerzutka) zostanie zapisanych w rowerze. Tylko we własnym rowerze.","Obnovit nastavení ze zálohy? Do kola se zapíše {n} uložených hodnot (světlo, servis, displej, řazení). Jen na vlastním kole.","Gendanne indstillinger fra backup? {n} gemte værdier (lys, service, display, gear) skrives til cyklen. Kun på din egen cykel.","Återställa inställningar från backup? {n} sparade värden (ljus, service, display, växel) skrivs till cykeln. Endast på din egen cykel.","Palautetaanko asetukset varmuuskopiosta? {n} tallennettua arvoa (valo, huolto, näyttö, vaihteet) kirjoitetaan pyörään. Vain omaan pyörään.","Visszaállítod a beállításokat a mentésből? {n} mentett érték (világítás, szerviz, kijelző, váltó) íródik a kerékpárba. Csak saját kerékpáron."),
     "st.clearChangelogConfirm":L("Änderungs-Protokoll wirklich leeren?","Really clear the change log?","Vraiment vider le journal des modifications ?","Svuotare davvero il registro delle modifiche?","¿Vaciar realmente el registro de cambios?","Esvaziar mesmo o registo de alterações?","Wijzigingslogboek echt wissen?","Na pewno wyczyścić dziennik zmian?","Opravdu vyprázdnit protokol změn?","Vil du virkelig rydde ændringsloggen?","Vill du verkligen tömma ändringsloggen?","Haluatko varmasti tyhjentää muutoslokin?","Biztosan kiüríted a módosítási naplót?"),
@@ -350,16 +368,16 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     if(enrichFor!==mdl || !enrichCache){ try{ enrichCache=await readEnrich(); enrichFor=mdl; }catch(e){ return; } }
     const e=enrichCache; if(!e) return;
     const f=el('tFaults');
-    if(f){ if(e.faults&&e.faults.unreadable){ f.textContent='nicht lesbar'; f.className='n warn'; f.style.fontSize='17px'; } else if(e.faults){ f.textContent=e.faults.n; f.className='n '+(e.faults.n===0?'good':e.faults.bad?'bad':'warn'); } else f.textContent='—'; }
+    if(f){ if(e.faults&&e.faults.unreadable){ f.textContent=tb('k.unread'); f.className='n warn'; f.style.fontSize='17px'; } else if(e.faults){ f.textContent=e.faults.n; f.className='n '+(e.faults.n===0?'good':e.faults.bad?'bad':'warn'); } else f.textContent='—'; }
     const s=el('tService'), ssub=el('tServiceSub');
     if(s){ if(e.serviceKm==null){ s.textContent='—'; if(ssub)ssub.textContent=''; }
-      else if(e.serviceKm===0){ s.textContent='nicht gesetzt'; s.style.fontSize='20px'; if(ssub)ssub.textContent=''; }
-      else { const rem=Math.max(0,Math.round(e.serviceKm-(odo||0))); s.innerHTML=nf(rem,0)+'<small> km</small>'; if(ssub)ssub.textContent='fällig bei '+nf(e.serviceKm,0)+' km'; } }
+      else if(e.serviceKm===0){ s.textContent=tb('k.unset'); s.style.fontSize='20px'; if(ssub)ssub.textContent=''; }
+      else { const rem=Math.max(0,Math.round(e.serviceKm-(odo||0))); s.innerHTML=nf(rem,0)+'<small> km</small>'; if(ssub)ssub.textContent=tb('k.dueAt',{v:nf(e.serviceKm,0)+' km'}); } }
     const li=el('tLight'), lsub=el('tLightSub');
     if(li){ if(!e.light){ li.textContent='—'; if(lsub)lsub.textContent=''; }
       else if(e.light.cap===0){ li.textContent=tb('st.noLight'); li.style.fontSize='20px'; if(lsub)lsub.textContent=''; }
-      else { li.textContent=e.light.auto?'Automatik':'Manuell'; li.style.fontSize='22px';
-        if(lsub)lsub.textContent=[e.light.volt===2?'12 V':e.light.volt===1?'6 V':null, 'von Hand '+(e.light.hand?'Ja':'Nein')].filter(Boolean).join(' · '); } }
+      else { li.textContent=tb(e.light.auto?'k.auto':'k.manual'); li.style.fontSize='22px';
+        if(lsub)lsub.textContent=[e.light.volt===2?'12 V':e.light.volt===1?'6 V':null, tb(e.light.hand?'k.handYes':'k.handNo')].filter(Boolean).join(' · '); } }
   }
   function buildHome(){
     const soc=batSoc(), odo=num('M','0167'), cap=num('A','02a0'), volt=num('A','0413'), temp=num('A','0433');
@@ -372,16 +390,16 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const ok=(manip===0||manip==null);
     let h='';
     const rest=(soc!=null&&cap)?soc/100*cap:null;
-    const zust=(cyc!=null)?(cyc<300?'sehr gut':cyc<600?'gut':'mäßig'):null; const soh=batSoh('A');
+    const zust=(cyc!=null)?(cyc<300?tb('k.good2'):cyc<600?tb('k.good1'):tb('k.good0')):null; const soh=batSoh('A');
     // Zweiter Akku (DualBattery) in die Akku-Kachel falten („Zusatz X %", wie bei Smart), damit die
     // Kachel-Anordnung bei beiden Systemen identisch bleibt. Volle Werte stehen unter „Akku im Detail".
     let bat2=null; if(M()['A2']){ let s2=num('A2','0510'); if(s2!=null&&s2<255) bat2=t('tile.extra',{soc:Math.round(s2)}); }
-    h+=tile(t('tile.battery')+' · '+t('bat.soc'), soc==null?'—':Math.round(soc), soc==null?'':'%', soc==null?'':soc>50?'good':soc>20?'warn':'bad', {meter:soc, c:[soc==null?tb('noSoc'):null, soh!=null?t('tile.health',{health:Math.round(soh)+' %'}):(zust?'Zustand '+zust:null), rest!=null?'Rest '+ni(rest)+' Wh':null, bat2, cyc?t('tile.cycles',{n:Math.round(cyc)}):null].filter(Boolean).join(' · ')});
-    h+=tile(t('tile.check'), ok?t('check.ok'):t('check.warn'), '', ok?'good':'bad', {c:[t('check.speed',{v:nf(assist!=null?assist:dmax,1)+' km/h'}).trim(), dmax!=null?'Anzeige '+nf(dmax,1)+' km/h':null, ok?t('tuning.none'):'Manipulation!'].filter(Boolean).join(' · ')});
+    h+=tile(t('tile.battery')+' · '+t('bat.soc'), soc==null?'—':Math.round(soc), soc==null?'':'%', soc==null?'':soc>50?'good':soc>20?'warn':'bad', {meter:soc, c:[soc==null?tb('noSoc'):null, soh!=null?t('tile.health',{health:Math.round(soh)+' %'}):(zust?t('tile.health',{health:zust}):null), rest!=null?tb('k.rest',{v:ni(rest)+' Wh'}):null, bat2, cyc?t('tile.cycles',{n:Math.round(cyc)}):null].filter(Boolean).join(' · ')});
+    h+=tile(t('tile.check'), ok?t('check.ok'):t('check.warn'), '', ok?'good':'bad', {c:[t('check.speed',{v:nf(assist!=null?assist:dmax,1)+' km/h'}).trim(), dmax!=null?tb('k.shows',{v:nf(dmax,1)+' km/h'}):null, ok?t('tuning.none'):tb('k.tamper')].filter(Boolean).join(' · ')});
     h+=tile(t('ui.km'), odo==null?'—':nf(odo,0), ' km');
     h+=tile(t('ui.faults'), '…', '', '', {id:'tFaults'});
-    h+=tile('Nächster Service', '…', '', '', {id:'tService', cid:'tServiceSub'});
-    h+=tile('Licht', '…', '', '', {id:'tLight', cid:'tLightSub'});
+    h+=tile(t('dp.serviceDue'), '…', '', '', {id:'tService', cid:'tServiceSub'});
+    h+=tile(t('light.title'), '…', '', '', {id:'tLight', cid:'tLightSub'});
     el('tiles').innerHTML=h;
     // Licht-Kachel führt direkt zu Einstellungen → Licht (vorher nur Anzeige – Antippen tat nichts)
     { const lt=el('tLight'), tw=lt&&lt.closest('.tile'); if(tw){ tw.style.cursor='pointer'; tw.setAttribute('role','button'); tw.setAttribute('data-tip','tip.cat_licht'); tw.onclick=openLightSettings; } }
@@ -393,21 +411,21 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       +kv(t('more.voltage'),nf(volt,2)+' V')+kv(tb('temp'),nf(temp,1)+' °C')+kv(t('more.capacity'),ni(cap)+' Wh')
       +(soh!=null?kv(t('bat.soh'),Math.round(soh)+' %'):'')+kv(t('bat.cycles'),nf(cyc,1))+(mcell!=null?kv(tb('minCell'),nf(mcell,2)+' V'):'')+(mcellMax!=null?kv(tb('maxCell'),nf(mcellMax,2)+' V'):'')
       +(num('A','01a4')!=null?kv(tb('st.dualReadyL'),num('A','01a4')?tb('st.dualReadyYes'):tb('st.dualReadyNo')):'')
-      +(dateA?kv('Baujahr',esc(dateA)):'')+'</div>';
+      +(dateA?kv(tb('k.built'),esc(dateA)):'')+'</div>';
     // Zweiter Akku (DualBattery) – nur wenn ein zweiter Akku-Knoten gelesen wurde.
     if(M()['A2']){
       const cap2=num('A2','02a0'); let soc2=num('A2','0510'); if(soc2==null||soc2>=255) soc2=null;
       const volt2=num('A2','0413'), cyc2=(num('A2','0312')||0)+(num('A2','0313')||0);
       const d2=M()['A2'].dids['0120'], dp2=d2&&d2.dec&&d2.dec.parts;
       const date2=(dp2&&dp2.length>=3)?(String(dp2[0].num).padStart(2,'0')+'.'+String(dp2[1].num).padStart(2,'0')+'.'+dp2[2].num):null;
-      window.__akkuHtml+='<p class="gh" style="margin:16px 0 6px">Zweiter Akku (DualBattery)</p><div class="group noico">'
-        +kv('Modell',esc(str('A2','5b7c')||'—'))
+      window.__akkuHtml+='<p class="gh" style="margin:16px 0 6px">'+esc(tb('k.bat2'))+'</p><div class="group noico">'
+        +kv(t('bat.model'),esc(str('A2','5b7c')||'—'))
         +(cap2?kv(t('more.capacity'),ni(cap2)+' Wh'):'')
         +(soc2!=null?kv(t('bat.soc'),Math.round(soc2)+' %'):'')
         +(batSoh('A2')!=null?kv(t('bat.soh'),Math.round(batSoh('A2'))+' %'):'')
         +(volt2!=null?kv(t('more.voltage'),nf(volt2,2)+' V'):'')
         +(cyc2?kv(t('bat.cycles'),nf(cyc2,1)):'')
-        +(date2?kv('Baujahr',esc(date2)):'')
+        +(date2?kv(tb('k.built'),esc(date2)):'')
         +'</div>';
     }
     window.__antriebHtml='<div class="group noico">'
@@ -462,8 +480,8 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       svcHist.push({date,km});
     }
     window.__serviceHistHtml = svcHist.length
-      ? '<div class="group noico">'+svcHist.map((e,i)=>kv('Service '+(i+1), esc(e.date)+(e.km?' · bei '+e.km:''))).join('')+'</div><p class="foot">Vergangene Wartungen, wie im Rad gespeichert.</p>'
-      : '<p class="foot">Keine Service-Historie im Rad gespeichert.</p>';
+      ? '<div class="group noico">'+svcHist.map((e,i)=>kv('Service '+(i+1), esc(e.date)+(e.km?' · '+tb('k.at',{v:e.km}):''))).join('')+'</div><p class="foot">'+esc(tb('k.hist'))+'</p>'
+      : '<p class="foot">'+esc(tb('k.noHist'))+'</p>';
     const drow=(ico,bg,title,sub,act)=>'<button class="row" data-info="'+act+'" data-tip="tip.'+act+'"><span class="ico" style="background:'+bg+'">'+ico+'</span><span class="t">'+esc(title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="chev">›</span></button>';
     let g='<div class="group" style="margin-top:14px">'+drow(svgIco('refresh'),'#0ea5e9',t('ui.refresh'),'','rescan')+'</div>';
     g+='<div class="gh">'+esc(t('tile.battery'))+'</div><div class="group">'+drow('🔋','#22a35a',tb('akkuDetail'),tb('akkuDetailSub'),'akku')+'</div>';

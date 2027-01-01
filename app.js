@@ -181,7 +181,7 @@ function checkTile() {
     <div class="n ${warn ? 'warn' : 'good'}" style="font-size:24px">${esc(t(warn ? 'check.warn' : 'check.ok'))}</div>
     ${ok('region') ? `<div class="c">${esc(`${t('check.region')}: ${txt('region')}`)}</div>` : ''}
     ${speed != null ? `<div class="c">${esc(t('check.speed', { v: txt('maxAssistSpeed') }))}${ok('maxLegalSpeed') ? ` · ${esc(t('check.legal', { v: txt('maxLegalSpeed') }))}` : ''}</div>` : ''}
-    ${tuning ? `<div class="c ${suspicious ? 'bad' : 'good'}">${esc(txt('tuning'))}</div>` : ''}</div>`;
+    ${tuning ? `<div class="c ${suspicious ? 'bad' : 'good'}">${esc(suspicious ? t('tuning.detected', { n: tuning.counter }) : t('tuning.none'))}</div>` : ''}</div>`;
 }
 const faultCount = () => faults.reduce((n, f) => n + (f.status === 'ok' ? f.faults.length : 0), 0);
 
