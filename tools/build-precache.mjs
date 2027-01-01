@@ -25,6 +25,7 @@ const walkJs = (d) => {
 };
 walkJs('lib');
 walkJs('faults');
+walkJs('design');
 
 const walkAssets = (d) => {
   if (!fs.existsSync(d)) return;
@@ -36,6 +37,7 @@ const walkAssets = (d) => {
   }
 };
 walkAssets('brand');
+walkAssets('design');
 
 const list = [...new Set(out)].sort();
 fs.writeFileSync('sw-precache.json', JSON.stringify(list) + '\n');

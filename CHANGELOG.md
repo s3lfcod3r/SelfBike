@@ -5,6 +5,16 @@ Neueste Version zuerst.
 
 ---
 
+## 1.12.0 · Januar 2027
+- 🇬🇧 One button for every Bosch bike: “Connect bike” detects whether it is the Smart System (BES3) or BES2 and opens the right page. Choosing the system yourself is still possible. Tested with simulated devices, not yet on a real bike.
+- 🇬🇧 New look “Studio” (beta), to be switched on with the “Design” button at the top; the classic look stays the default. It shows a large bike photo with points to tap. You can use your own photo and move the points. Photo and points are stored only in your browser and are never uploaded.
+- 🇬🇧 Studio: while reading, the progress counts from 0 to 100 % right at the bike. Light, ABS, control unit and shifting have their own page if the bike reports them.
+- 🇬🇧 BES2: the remaining German texts are now translated too: messages while reading, backup, support package, change log and the display settings. They appear in all 13 languages.
+- 🇩🇪 Ein Knopf für alle Bosch-Räder: „Rad verbinden“ erkennt selbst, ob es das Smart System (BES3) oder BES2 ist, und öffnet die passende Seite. Von Hand auswählen geht weiterhin. Mit nachgestellten Geräten getestet, noch nicht am echten Rad.
+- 🇩🇪 Neues Aussehen „Studio“ (Beta), einschaltbar über den Knopf „Design“ oben; das klassische Aussehen bleibt die Vorgabe. Es zeigt ein großes Radfoto mit Punkten zum Antippen. Du kannst dein eigenes Foto nehmen und die Punkte verschieben. Foto und Punkte liegen nur in deinem Browser und werden nie hochgeladen.
+- 🇩🇪 Studio: Beim Auslesen zählt der Fortschritt direkt am Rad von 0 bis 100 %. Licht, ABS, Bedienteil und Schaltung haben eine eigene Seite, wenn das Rad sie meldet.
+- 🇩🇪 BES2: Auch die restlichen deutschen Texte sind jetzt übersetzt: Meldungen beim Auslesen, Backup, Support-Paket, Änderungs-Protokoll und die Anzeige-Einstellungen. Sie erscheinen in allen 13 Sprachen.
+
 ## 1.11.83 · Januar 2027
 - 🇬🇧 BES2: the tiles for service, light and bike check, the battery details and the service history were shown in German in every language. They now appear in all 13 languages. Smart System: the "no tampering detected" line now changes right away when you switch the language.
 - 🇩🇪 BES2: Die Kacheln für Service, Licht und Fahrrad-Check, die Akku-Details und die Service-Historie standen in jeder Sprache auf Deutsch. Sie erscheinen jetzt in allen 13 Sprachen. Smart System: Die Zeile „keine Manipulation erkannt“ wechselt beim Umschalten der Sprache jetzt sofort mit.

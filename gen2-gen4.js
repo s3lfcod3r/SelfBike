@@ -2,6 +2,7 @@
 import { LANGS, t, setLang, detectLang, applyStatic, fmtDateTime } from './lib/i18n.js';
 import { VERSION, CHANGELOG_URL } from './lib/version.js';
 import { showConnectHint } from './lib/connect-hint.js';
+import { meldung } from './lib/bes2-meldungen.js';
 window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
 (function(){
   const DECODE_WORKER='https://bike-decode.s3lfcod3r.workers.dev';
@@ -250,6 +251,9 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   };
   let curLang=detectLang();
   const tb=(k,v)=>{ const o=BES[k]; let s=(o&&(o[curLang]??o.de))||k; return v?s.replace(/\{(\w+)\}/g,(m,x)=>v[x]??m):s; };
+  // Deutsche Meldung (auch aus der Engine) in der aktuellen Sprache anzeigen; Protokolle behalten den deutschen Text.
+  const mx=s=>meldung(s,curLang);
+  window.__mx=mx;
   function applyBes(root=document){ for(const e of root.querySelectorAll('[data-bes]')) e.textContent=tb(e.dataset.bes); const av=el('appVersion'); if(av){ av.href=CHANGELOG_URL; av.textContent='SelfBike v'+VERSION+' · '+t('ui.whatsNew'); } }
   function fillLangs(){ const s=el('lang'); if(!s)return; s.innerHTML=Object.entries(LANGS).map(([c,n])=>'<option value="'+c+'" title="'+esc(n)+'">'+c.toUpperCase()+'</option>').join(''); s.value=curLang; }
   // Geschlossen nur das Kürzel (schmal), aufgeklappt „Kürzel · Name" – wie beim Smart-System
@@ -309,7 +313,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   { const bb=document.querySelector('.backbtn'); if(bb) bb.addEventListener('click',e=>{ if(!el('tab-settings').classList.contains('hidden')){ e.preventDefault(); showTab('home'); } }); }
 
   /* ---------- Verbinden ---------- */
-  async function doScan(){ if(!window.__scan){ alert('Engine nicht geladen.'); return; } try{ await window.__scan(); }catch(e){} if(readDone()) buildHome(); }
+  async function doScan(){ if(!window.__scan){ alert(mx('Engine nicht geladen.')); return; } try{ await window.__scan(); }catch(e){} if(readDone()) buildHome(); }
   function discAccepted(){ try{ const d=JSON.parse(localStorage.getItem('selfbike-disclaimer')); return !!(d&&d.v===1); }catch(e){ return false; } }
   function openDisc(readOnly){ el('discGate').style.display=readOnly?'none':''; el('discCheck').checked=false; el('discAccept').disabled=true; el('discSheet').classList.add('open'); const b=el('discSheet').querySelector('.dbody'); if(b)b.scrollTop=0; }
   function closeDisc(){ el('discSheet').classList.remove('open'); }
@@ -351,7 +355,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   let enrichCache=null, enrichFor=null;
   async function readEnrich(){
     const r={faults:null, serviceKm:null, light:null};
-    try{ const d=await api().readDTC(); let n=0,bad=false,anyRead=false; for(const k of ['M','A']){ const l=d&&d[k]; if(Array.isArray(l)){ anyRead=true; n+=l.length; if(l.some(x=>(x.status&0x01)||(x.status&0x08))) bad=true; } } r.faults=anyRead?{n,bad}:{unreadable:true}; }catch(e){}
+    try{ const d=await api().readDTC(); let n=0,bad=false,anyRead=false; for(const k of ['M','A']){ const l=d&&d[k]; if(Array.isArray(l)){ anyRead=true; n+=l.length; if(l.some(x=>(x.status&0x01)||(x.status&0x08))) bad=true; (r.je=r.je||{})[k]=l.some(x=>(x.status&0x01)||(x.status&0x08)); } } r.faults=anyRead?{n,bad}:{unreadable:true}; }catch(e){}
     // Service-Fälligkeit aus dem bereits ausgelesenen 024d (Jahr·Monat·Tag·Kilometer) nehmen – nicht per
     // separatem Re-Read, der an manchen Rädern nach dem großen Auslesen unvollständig zurückkommt und dann
     // fälschlich „nicht gesetzt" ergab. Fallback auf den Roh-Read, falls der Scan 024d nicht hatte (z. B. Demo).
@@ -367,6 +371,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const mdl=window.__model;
     if(enrichFor!==mdl || !enrichCache){ try{ enrichCache=await readEnrich(); enrichFor=mdl; }catch(e){ return; } }
     const e=enrichCache; if(!e) return;
+    window.dispatchEvent(new Event('sb-neu'));
     const f=el('tFaults');
     if(f){ if(e.faults&&e.faults.unreadable){ f.textContent=tb('k.unread'); f.className='n warn'; f.style.fontSize='17px'; } else if(e.faults){ f.textContent=e.faults.n; f.className='n '+(e.faults.n===0?'good':e.faults.bad?'bad':'warn'); } else f.textContent='—'; }
     const s=el('tService'), ssub=el('tServiceSub');
@@ -509,6 +514,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     const mt=el('moreToggle'), ma=el('moreAdvanced');
     if(mt&&ma) mt.onclick=()=>{ const hidden=ma.classList.toggle('hidden'); mt.querySelector('.t').firstChild.textContent = hidden?tb('st.showMore'):tb('st.showLess'); const cv=mt.querySelector('.chev'); if(cv)cv.textContent = hidden?'›':'⌄'; };
     el('connectCard').classList.add('hidden'); el('home').classList.remove('hidden');
+    window.dispatchEvent(new Event('sb-neu'));
   }
   function openInfo(title,html){ el('sheetTitle').textContent=title; el('sheetBody').innerHTML=html; el('sheet').classList.add('open'); el('sheetBody').scrollTop=0; }
   // Fahrstatistik-Reset (Beta) im Statistik-Fenster verdrahten. Schreibt NUR die Fahrstatistik (Routine 0x0352),
@@ -525,15 +531,16 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         const kept = !(r&&r.odoKept===false);
         if(res) res.textContent = kept?tb('st.statsResetOkKept'):tb('st.statsResetWarnOdo');
         doneKofi(tb('st.statsResetOk'), kept?tb('st.statsResetOkKept'):tb('st.statsResetWarnOdo'));
-      }catch(e){ if(res) res.textContent=''; toast(tb('st.errPrefix')+': '+e.message,'err'); try{ if(window.recordError) window.recordError('statistik-reset',e); }catch(_){} }
+      }catch(e){ if(res) res.textContent=''; toast(tb('st.errPrefix')+': '+mx(e.message),'err'); try{ if(window.recordError) window.recordError('statistik-reset',e); }catch(_){} }
       finally{ b.disabled=false; }
     };
   }
   function onInfo(key){
+    window.dispatchEvent(new CustomEvent('sb-seite',{detail:key}));
     if(key==='akku') return openInfo(tb('akkuDetail'), window.__akkuHtml||'');
     if(key==='antrieb') return openInfo(t('grp.Antrieb'), window.__antriebHtml||'');
     if(key==='charger') return openInfo('Fast Charger', window.__chargerHtml||'');
-    if(key==='servicehist') return openInfo('Service-Historie', window.__serviceHistHtml||'');
+    if(key==='servicehist') return openInfo(tb('st.svcHistT'), window.__serviceHistHtml||'');
     if(key==='stats'){ openInfo(tb('statsTitle'), window.__statsHtml||''); wireStatsReset(); return; }
     if(key==='pdf') return openReport();
     if(key==='changelog') return openChangeLog();
@@ -547,7 +554,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     if(key==='fehler'){ if(M().__demo) return openInfo(t('ui.faults'),'<p class="foot" style="text-align:center">'+esc(tb('demoFehler'))+'</p>'); openInfo(t('ui.faults'),''); renderFehler(el('sheetBody')); }
   }
   window.__buildHome=buildHome;
-  function saveProto(){ const n=prompt('Dein Fahrrad (Marke & Modell):',''); if(n===null)return; let bi=el('bikeName'); if(!bi){ bi=document.createElement('input'); bi.id='bikeName'; bi.style.display='none'; document.body.appendChild(bi);} bi.value=n; if(window.saveReport)window.saveReport(); }
+  function saveProto(){ const n=prompt(mx('Dein Fahrrad (Marke & Modell):'),''); if(n===null)return; let bi=el('bikeName'); if(!bi){ bi=document.createElement('input'); bi.id='bikeName'; bi.style.display='none'; document.body.appendChild(bi);} bi.value=n; if(window.saveReport)window.saveReport(); }
   /* ---------- Backup: alle ausgelesenen Werte als Datei sichern ---------- */
   const bkHex=a=>{ try{ return Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join(''); }catch(e){ return ''; } };
   function makeBackup(){
@@ -590,23 +597,23 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     let bk; try{ bk=JSON.parse(await file.text()); }catch(e){ toast('Backup-Datei nicht lesbar.','err'); return; }
     if(!bk || typeof bk!=='object' || !bk.systeme){ toast('Das ist keine gültige SelfBike-Backup-Datei.','warn'); return; }
     let h=''; const meta=[];
-    if(bk.fahrrad) meta.push(kv('Fahrrad', esc(bk.fahrrad)));
-    if(bk.erstellt){ const d=new Date(bk.erstellt); meta.push(kv('Erstellt', isNaN(d.getTime())?esc(String(bk.erstellt)):esc(d.toLocaleString('de-DE')))); }
-    if(bk.version) meta.push(kv('SelfBike-Version', esc(String(bk.version))));
-    if(bk.demo) meta.push(kv('Hinweis', 'Demo-Backup (keine echten Raddaten)'));
+    if(bk.fahrrad) meta.push(kv(mx('Fahrrad'), esc(bk.fahrrad)));
+    if(bk.erstellt){ const d=new Date(bk.erstellt); meta.push(kv(mx('Erstellt'), isNaN(d.getTime())?esc(String(bk.erstellt)):esc(d.toLocaleString(curLang)))); }
+    if(bk.version) meta.push(kv(mx('SelfBike-Version'), esc(String(bk.version))));
+    if(bk.demo) meta.push(kv(mx('Hinweis'), mx('Demo-Backup (keine echten Raddaten)')));
     if(meta.length) h+='<div class="group noico">'+meta.join('')+'</div>';
     for(const sys in (bk.systeme||{})){ const s=bk.systeme[sys]||{}; const rows=[];
       for(const did in (s.werte||{})){ const e=s.werte[did]||{}; const label=esc(e.name||did);
         let val='';
-        if(e.parts&&e.parts.length) val=e.parts.map(p=>esc(((p.name?p.name+': ':'')+(p.wert!=null?p.wert:(p.zahl!=null?p.zahl:''))).trim())).filter(Boolean).join(' · ');
+        if(e.parts&&e.parts.length) val=e.parts.map(p=>esc(((p.name?p.name+': ':'')+(p.wert!=null?mx(p.wert):(p.zahl!=null?p.zahl:''))).trim())).filter(Boolean).join(' · ');
         if(!val&&e.hex) val='hex '+esc(String(e.hex));
         rows.push(kv(label, val||'—'));
       }
-      if(rows.length) h+='<div class="gh">'+esc(sys)+'</div><div class="group noico">'+rows.join('')+'</div>';
+      if(rows.length) h+='<div class="gh">'+esc(mx(sys))+'</div><div class="group noico">'+rows.join('')+'</div>';
     }
     const nEin=(bk.einstellungen&&typeof bk.einstellungen==='object')?Object.keys(bk.einstellungen).length:0;
-    h+='<p class="foot">Nur-Ansicht – es wird nichts ans Rad geschrieben.'+(nEin?(' Enthält '+nEin+' wiederherstellbare Einstell-Werte (über „Aus Backup wiederherstellen").'):'')+'</p>';
-    openInfo('Backup ansehen', h);
+    h+='<p class="foot">'+esc(mx('Nur-Ansicht – es wird nichts ans Rad geschrieben.'))+(nEin?(' '+esc(mx('Enthält '+nEin+' wiederherstellbare Einstell-Werte (über „Aus Backup wiederherstellen").'))):'')+'</p>';
+    openInfo(tb('st.viewBackupT'), h);
   }
   // ---------- Wiederherstellen: nur schreibbare Einstell-Werte, nur gleiches Rad, mit Bestätigung + Protokoll ----------
   function restoreFromBackup(){
@@ -616,7 +623,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     inp.click();
   }
   async function doRestore(file){
-    if(!readDone()){ toast('Bitte zuerst „Verbinden & Auslesen".','warn'); return; }
+    if(!readDone()){ toast(tb('st.readFirst'),'warn'); return; }
     let bk; try{ bk=JSON.parse(await file.text()); }catch(e){ toast('Backup-Datei nicht lesbar.','err'); return; }
     const cfg=bk.einstellungen||bk.config||null;
     if(!cfg||!Object.keys(cfg).length){ toast('Dieses Backup enthält keine Einstell-Werte zum Wiederherstellen. Bitte ein neueres Backup verwenden.','warn'); return; }
@@ -688,15 +695,15 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function supportInfoText(){ const n=protoLoad().length; return ['SelfBike · BES2 (Gen2–4) — Support-Paket','Erstellt: '+new Date().toLocaleString('de-DE'),'Rad: '+(str('M','5b7c')||'?')+' / '+(str('A','5b7c')||'?')+' / '+(str('D','5b7c')||'?'),'Gesamt-km: '+(num('M','0167')!=null?nf(num('M','0167'),1):'—'),'','Enthalten: alle im Browser gespeicherten Auslese-Protokolle ('+n+') mit ausgeblendeten Seriennummern/IDs, Änderungs-Protokoll'+(CHANGELOG.length?' ('+CHANGELOG.length+' Einträge)':' (leer)')+', Fehler-Protokoll'+(ERRLOG.length?' ('+ERRLOG.length+')':'')+', ggf. deine Anhänge.','Kontakt: info@selfcoder.de','','Erstellt mit SelfBike · bike.selfcoder.de'].join('\n'); }
   function openSupport(){
     const n=protoLoad().length;
-    openInfo('Support-Paket',
-      '<p class="desc">Packt automatisch alles zusammen, was bei einem Problem hilft — <b>alle im Browser gespeicherten Auslese-Protokolle</b> ('+n+', Seriennummern bleiben ausgeblendet) und das <b>Änderungs-Protokoll</b> — als eine <b>.zip</b> zum Schicken an info@selfcoder.de. <b>Du musst nichts anhängen.</b> Screenshots oder Fotos sind optional.</p>'
+    openInfo(mx('Support-Paket'),
+      '<p class="desc">'+mx('Packt automatisch alles zusammen, was bei einem Problem hilft — <b>alle im Browser gespeicherten Auslese-Protokolle</b> ('+n+', Seriennummern bleiben ausgeblendet) und das <b>Änderungs-Protokoll</b> — als eine <b>.zip</b> zum Schicken an info@selfcoder.de. <b>Du musst nichts anhängen.</b> Screenshots oder Fotos sind optional.')+'</p>'
       +'<div class="gh">'+esc(t('sup.problem'))+'</div><div class="group noico" style="padding:10px"><textarea id="supProblem" rows="4" placeholder="'+esc(t('sup.problemPh'))+'" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--self-line-strong);background:transparent;color:var(--self-text);font:inherit;resize:vertical"></textarea></div>'
-      +'<div class="gh">Anhänge (optional)</div><div class="group noico" style="padding:10px"><input type="file" id="supAtt" multiple accept="image/*,.txt,.json,.pdf,.log"></div>'
-      +'<button class="btn-big" id="supMake" style="margin-top:14px" data-tip="tip.supMake">Support-Paket (.zip) erstellen</button>');
+      +'<div class="gh">'+esc(mx('Anhänge (optional)'))+'</div><div class="group noico" style="padding:10px"><input type="file" id="supAtt" multiple accept="image/*,.txt,.json,.pdf,.log"></div>'
+      +'<button class="btn-big" id="supMake" style="margin-top:14px" data-tip="tip.supMake">'+esc(mx('Support-Paket (.zip) erstellen'))+'</button>');
     const b=el('supMake'); if(b) b.onclick=()=>{ const problem=((el('supProblem')&&el('supProblem').value)||'').trim(); if(problem.length<3){ toast(t('sup.problemReq'),'warn'); el('supProblem')&&el('supProblem').focus(); return; } buildSupportZip(Array.from((el('supAtt')&&el('supAtt').files)||[]), problem); };
   }
   async function buildSupportZip(attachments, problemText){
-    if(!readDone()){ toast('Bitte zuerst „Verbinden & Auslesen".','warn'); return; }
+    if(!readDone()){ toast(tb('st.readFirst'),'warn'); return; }
     const enc=new TextEncoder(); const files=[];
     let dtc={}; try{ dtc=await api().readDTC(); }catch(e){}
     // aktuelles Protokoll archivieren, dann ALLE gespeicherten Protokolle (beider Systeme) beilegen
@@ -715,7 +722,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       a.download='selfbike-support-'+bike+'-'+new Date().toISOString().slice(0,10)+'.zip';
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
       toast('Support-Paket erstellt ✓ ('+files.length+' Dateien)','ok');
-    }catch(e){ toast('Fehler: '+e.message,'err'); }
+    }catch(e){ toast(tb('st.errPrefix')+': '+mx(e.message),'err'); }
   }
 
   /* ---------- SelfBike-Bericht (druckbar → PDF), Struktur angelehnt an den Bosch-Händlerbericht, aber SelfBike-Marke ---------- */
@@ -723,7 +730,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   function pdfMDate(tk,did){ const d=M()[tk]&&M()[tk].dids&&M()[tk].dids[did]; const p=d&&d.dec&&d.dec.parts; if(!p)return '—'; const g=n=>{const f=p.find(x=>x&&x.name&&x.name.toLowerCase().includes(n));return f&&f.num!=null?f.num:null;}; let y=g('year'),mo=g('month'),da=g('day'); if(y==null)return '—'; if(y<100)y+=2000; return String(da||0).padStart(2,'0')+'.'+String(mo||0).padStart(2,'0')+'.'+y; }
   let reportTheme='dark';
   async function openReport(){
-    if(!readDone()){ toast('Bitte zuerst „Verbinden & Auslesen" (Tab „Mein E-Bike").','warn'); return; }
+    if(!readDone()){ toast(tb('st.readFirst'),'warn'); return; }
     let dtc={}; try{ dtc=await api().readDTC(); }catch(e){}
     // Service-Fälligkeit aus den bereits ausgelesenen Daten nehmen (wie die Startseite seit 1.9.31). Der
     // frühere zweite Live-Read lief auf manchen Rädern in den Timeout und zeigte dann fälschlich „nicht gesetzt".
@@ -745,7 +752,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         +'#reportOverlay iframe{flex:1;width:100%;border:0;background:#fff}';
       document.head.appendChild(st);
       ov=document.createElement('div'); ov.id='reportOverlay';
-      ov.innerHTML='<div class="rtop"><button id="rClose" data-tip="tip.rClose">Schließen</button><input id="bikeName" maxlength="80" autocomplete="off"><button id="rTheme" data-tip="tip.rTheme"></button><button id="rPrint" data-tip="tip.rPrint">Als PDF speichern</button></div><iframe id="rFrame" title="Bericht"></iframe>';
+      ov.innerHTML='<div class="rtop"><button id="rClose" data-tip="tip.rClose"></button><input id="bikeName" maxlength="80" autocomplete="off"><button id="rTheme" data-tip="tip.rTheme"></button><button id="rPrint" data-tip="tip.rPrint"></button></div><iframe id="rFrame"></iframe>';
       document.body.appendChild(ov);
       el('rClose').onclick=()=>ov.classList.remove('open');
       el('rTheme').onclick=()=>{ reportTheme=reportTheme==='dark'?'light':'dark'; renderReport(); };
@@ -756,13 +763,14 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){}
         setTimeout(()=>{ document.title=prev; },1500); };
     }
+    el('rClose').textContent=t('ui.close'); el('rPrint').textContent=mx('Als PDF speichern'); el('rFrame').title=mx('Bericht');
     ov._dtc=dtc; ov._svc=serviceKm; ov._lightW=lightW;
-    { const bn=el('bikeName'); if(bn){ if(!bn.placeholder) bn.placeholder=(window.SBReport?SBReport.t('brandModel',null,curLang):'')||'Marke / Modell'; if(!bn.value){ try{ const s=localStorage.getItem(bikeNameKey()); if(s) bn.value=s; }catch(e){} } } }
+    { const bn=el('bikeName'); if(bn){ bn.placeholder=(window.SBReport?SBReport.t('brandModel',null,curLang):'')||'Marke / Modell'; if(!bn.value){ try{ const s=localStorage.getItem(bikeNameKey()); if(s) bn.value=s; }catch(e){} } } }
     try{ if(!(M()&&M().__demo)){ const bike=(el('bikeName')?el('bikeName').value.trim():'')||autoBikeName()||''; if(typeof window.__buildReport==='function') archiveProto('bes2',bike,window.__buildReport(dtc)); } }catch(e){}
     renderReport();
     ov.classList.add('open');
   }
-  function renderReport(){ const ov=el('reportOverlay'); if(!ov)return; el('rFrame').srcdoc=buildPdfHtml(ov._dtc,ov._svc,reportTheme,ov._lightW); const b=el('rTheme'); if(b) b.textContent=(reportTheme==='dark'?'☀ Hell':'🌙 Dunkel'); }
+  function renderReport(){ const ov=el('reportOverlay'); if(!ov)return; el('rFrame').srcdoc=buildPdfHtml(ov._dtc,ov._svc,reportTheme,ov._lightW); const b=el('rTheme'); if(b) b.textContent=(reportTheme==='dark'?'☀ '+mx('Hell'):'🌙 '+mx('Dunkel')); }
   // Bericht: BES2-Werte → normalisierte Fakten → gemeinsame Vorlage (lib/report-unified.js, auch für Smart).
   // Nur gelesene Werte; was fehlt, bleibt null und erscheint im Bericht als „nicht prüfbar" bzw. entfällt.
   const BES2_DISPLAY_NAMES={BUI255:'Intuvia',BUI330:'Kiox',BUI350:'Nyon',BUI270:'Nyon 1 1GB',BUI275:'Nyon 1 8GB',BUI215:'Purion'};
@@ -890,11 +898,11 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   }
   function openChangeLog(){
     const rows=CHANGELOG.length
-      ? CHANGELOG.slice().reverse().map(e=>'<div class="fault"><b>'+esc((e.sys?e.sys+' · ':'')+e.feld)+'</b><span>'+esc(e.von||'—')+' → '+esc(e.nach)+'<br><small style="color:var(--self-text-3)">'+esc(new Date(e.ts).toLocaleString('de-DE'))+(e.rad?' · '+esc(e.rad):'')+'</small></span></div>').join('')
-      : '<p class="desc" style="text-align:center">Noch keine Änderungen aufgezeichnet.</p>';
-    openInfo('Änderungs-Protokoll','<p class="desc">Jede Änderung, die du ins Rad schreibst, wird hier festgehalten — zum Speichern und Schicken, falls mal etwas ist.</p><div class="group noico">'+rows+'</div>'
-      +'<button class="btn-big" id="logSave" style="margin-top:14px" data-tip="tip.logSave">Protokoll speichern</button>'
-      +(CHANGELOG.length?'<button class="btn-text" id="logClear" style="color:var(--self-red)" data-tip="tip.logClear">Protokoll leeren</button>':''));
+      ? CHANGELOG.slice().reverse().map(e=>'<div class="fault"><b>'+esc((e.sys?mx(e.sys)+' · ':'')+mx(e.feld))+'</b><span>'+esc(mx(e.von)||'—')+' → '+esc(mx(e.nach))+'<br><small style="color:var(--self-text-3)">'+esc(new Date(e.ts).toLocaleString(curLang))+(e.rad?' · '+esc(e.rad):'')+'</small></span></div>').join('')
+      : '<p class="desc" style="text-align:center">'+esc(mx('Noch keine Änderungen aufgezeichnet.'))+'</p>';
+    openInfo(tb('st.changelogT'),'<p class="desc">'+esc(mx('Jede Änderung, die du ins Rad schreibst, wird hier festgehalten — zum Speichern und Schicken, falls mal etwas ist.'))+'</p><div class="group noico">'+rows+'</div>'
+      +'<button class="btn-big" id="logSave" style="margin-top:14px" data-tip="tip.logSave">'+esc(mx('Protokoll speichern'))+'</button>'
+      +(CHANGELOG.length?'<button class="btn-text" id="logClear" style="color:var(--self-red)" data-tip="tip.logClear">'+esc(mx('Protokoll leeren'))+'</button>':''));
     const s=el('logSave'); if(s) s.onclick=saveChangeLog;
     const c=el('logClear'); if(c) c.onclick=()=>{ if(confirm(tb('st.clearChangelogConfirm'))){ CHANGELOG=[]; saveLog(); openChangeLog(); } };
   }
@@ -980,14 +988,14 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   async function ensureSettings(){
     if(!readDone()){ el('settingsList').innerHTML='<p class="foot">'+tb('st.readFirst')+'</p>'; settingsBuilt=false; return; }
     if(settingsBuilt)return; settingsBuilt=true;
-    el('settingsList').innerHTML='<p class="foot">lade …</p>';
+    el('settingsList').innerHTML='<p class="foot">'+tb('st.reading2')+'</p>';
     try{ await loadSpecs(); }catch(e){}
     try{ await probeAvail(); }catch(e){}
     renderSettings();
   }
 
   /* ---------- Blatt (iPhone-Stil): Frage, Auswahl mit Häkchen, Stepper/Schieber, Erklärung ---------- */
-  function toast(msg,kind){ const t=el('toast'); t.textContent=msg; t.className='toast show'+(kind?' '+kind:''); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),4000); }
+  function toast(msg,kind){ const t=el('toast'); t.textContent=mx(msg); t.className='toast show'+(kind?' '+kind:''); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),4000); }
   // Eine Aktion abschließen wie das Auslesen: „erledigt“ + Ko-fi-Unterstützen im Fortschritts-Fenster
   // (liegt über der Detailseite). Fällt auf einen Toast zurück, falls die Engine (noch) nicht geladen ist.
   function doneKofi(title,msg){ if(window.__progOpen){ window.__progOpen(title); window.__progFinish('ok',title,true); if(msg)window.__progMsg(msg); } else { toast(title,'ok'); } }
@@ -1018,7 +1026,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
 
   function buildBlock(s,f,m){
     const wrap=document.createElement('div'); wrap.className='setblock';
-    const q=document.createElement('p'); q.className='q'; q.textContent=m.t; wrap.appendChild(q);
+    const q=document.createElement('p'); q.className='q'; q.textContent=mx(m.t); wrap.appendChild(q);
     // Beta nur noch je Einstellung: Anzeige-Felder, die noch niemand am echten Rad bestätigt hat (Sprache ist bestätigt).
     if((catOfField(s,f)==='anzeige' && !CONFIRMED_FIELDS.includes(f.name)) || f.name==='PowerPort12V' || f.name==='WalkAssist'){ const bp=document.createElement('span'); bp.className='beta-pill'; bp.textContent='Beta'; q.appendChild(bp); }
     const blk={el:wrap,s,f,m};
@@ -1030,7 +1038,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       const offV=offOpt?Number(offOpt.v):0, onV=onOpt?Number(onOpt.v):1;
       const g=document.createElement('div'); g.className='group noico';
       const row=document.createElement('label'); row.className='row'; row.style.cursor='pointer';
-      row.innerHTML='<span class="t">'+esc(m.t)+'</span>';
+      row.innerHTML='<span class="t">'+esc(mx(m.t))+'</span>';
       const sw=document.createElement('input'); sw.type='checkbox'; sw.className='sw';
       row.appendChild(sw); g.appendChild(row); wrap.appendChild(g);
       blk.get=()=>sw.checked?onV:offV;
@@ -1039,7 +1047,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       const g=document.createElement('div'); g.className='group noico'; wrap.appendChild(g);
       (f.options||[]).forEach(o=>{
         const r=document.createElement('button'); r.className='row'; r.dataset.v=o.v;
-        const lbl=m.optLabel?m.optLabel(o.v,o.label):o.label;
+        const lbl=m.optLabel?m.optLabel(o.v,o.label):mx(o.label);
         r.innerHTML='<span class="t">'+esc(lbl)+'</span><span class="check">✓</span>';
         r.onclick=()=>{ g.querySelectorAll('.row').forEach(x=>x.classList.remove('sel')); r.classList.add('sel'); };
         g.appendChild(r);
@@ -1048,7 +1056,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       blk.set=v=>g.querySelectorAll('.row').forEach(x=>x.classList.toggle('sel',Number(x.dataset.v)===Number(v)));
     } else if(m.c==='slide'){
       const g=document.createElement('div'); g.className='group';
-      g.innerHTML='<div class="slider"><div class="top"><span>'+esc(m.t)+'</span><span class="val">—</span></div>'
+      g.innerHTML='<div class="slider"><div class="top"><span>'+esc(mx(m.t))+'</span><span class="val">—</span></div>'
         +'<input type="range" min="'+(m.min||0)+'" max="'+(m.max||100)+'" step="'+(m.step||1)+'">'
         +'<div class="ends"><span>'+(m.min||0)+(m.u?' '+m.u:'')+'</span><span>'+(m.max||100)+(m.u?' '+m.u:'')+'</span></div></div>';
       wrap.appendChild(g); const inp=g.querySelector('input'), val=g.querySelector('.val');
@@ -1056,7 +1064,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       blk.get=()=>Number(inp.value); blk.set=v=>{ inp.value=v; val.textContent=v+(m.u?' '+m.u:''); };
     } else {
       const g=document.createElement('div'); g.className='group';
-      g.innerHTML='<div class="steprow"><span class="t">'+esc(m.t)+'</span><div class="stepper">'
+      g.innerHTML='<div class="steprow"><span class="t">'+esc(mx(m.t))+'</span><div class="stepper">'
         +'<button type="button" class="dn" data-tip="tip.dec">−</button><input class="numin" type="number" min="'+(m.min||0)+'" max="'+(m.max!=null?m.max:99999)+'" step="'+(m.step||1)+'">'
         +'<button type="button" class="up" data-tip="tip.inc">+</button></div><span class="u">'+(m.u||'')+'</span></div>';
       wrap.appendChild(g); const inp=g.querySelector('input');
@@ -1064,7 +1072,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       g.querySelector('.up').onclick=()=>inp.value=Math.min(m.max!=null?m.max:99999,(Number(inp.value)||0)+(m.step||1));
       blk.get=()=>Number(inp.value); blk.set=v=>inp.value=v;
     }
-    if(m.d){ const d=document.createElement('p'); d.className='desc'; d.textContent=m.d; wrap.appendChild(d); }
+    if(m.d){ const d=document.createElement('p'); d.className='desc'; d.textContent=mx(m.d); wrap.appendChild(d); }
     if(binaryToggle){ blk.curEl=document.createElement('b'); } // Schalter zeigt den Zustand selbst – keine „aktuell"-Zeile
     else { const cur=document.createElement('p'); cur.className='desc'; cur.style.margin='8px 4px 0'; cur.innerHTML=esc(tb('st.current'))+': <b></b>';
       wrap.appendChild(cur); blk.curEl=cur.querySelector('b'); }
@@ -1086,7 +1094,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
     try{
       const raw=Uint8Array.from(await readBlockRaw(blk));
       const cur=decodeField(blk.f,raw); blk.cur=cur;
-      if(blk.f.type==='enum'){ blk.set(cur.coded); blk.curEl.textContent=cur.label; }
+      if(blk.f.type==='enum'){ blk.set(cur.coded); blk.curEl.textContent=mx(cur.label); }
       else { blk.set(cur.phys); blk.curEl.textContent=cur.label+(blk.m.u?' '+blk.m.u:''); }
       blk.ok=true;
       // Unbekannter Schiebehilfe-Wert (weder 0 noch 1) → nicht anbieten
@@ -1181,7 +1189,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         logChange(SYSNAME.M||'M', tb('st.keyQ'), cur||'—', want);
         doneKofi(tb('st.savedN',{n:1}),tb('st.savedBikeNote'));
         renderKey(body);
-      }catch(e){ toast(tb('st.errPrefix')+': '+e.message,'err'); btn.disabled=false; res.textContent=''; }
+      }catch(e){ toast(tb('st.errPrefix')+': '+mx(e.message),'err'); btn.disabled=false; res.textContent=''; }
     };
   }
   async function saveBlocks(blocks,btn,res){
@@ -1204,7 +1212,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         // Gleichnamige Geschwister-DIDs mit demselben Wert nachziehen (z. B. HMI-Kopie der Sprache/Einheit)
         for(const sib of (blk.sibs||[])){ try{ const e2=await fetch(DECODE_WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'encode',t:sib.t,did:sib.did,field:blk.f.name,value:want})}).then(r=>r.json()); if(!e2.error && e2.bytes) await api().writeField(sib.t,sib.did,e2.pos,e2.bytes); }catch(_){ } }
         done++; logChange(SYSNAME[blk.s.t]||blk.s.t, blk.m.t, vonL, nachL); await loadBlock(blk);
-      }catch(e){ errs.push(blk.m.t+': '+e.message); }
+      }catch(e){ errs.push(mx(blk.m.t)+': '+mx(e.message)); }
     }
     btn.disabled=false; res.textContent='';
     if(errs.length) toast(tb('st.errPrefix')+': '+errs[0],'err');
@@ -1259,7 +1267,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         res.textContent=tb('st.svcResetting');
         try{ await wfAll([{field:'odometer',value:0},{field:'year',value:0},{field:'month',value:0},{field:'day',value:0}]); }catch(e2){}
         renderService(body); doneKofi(tb('st.svcDoneOk'),tb('st.svcDoneOkNote'));
-      }catch(e){ res.textContent=''; toast(/timeout/i.test(e.message)?tb('st.svcDoneNoAck'):tb('st.errPrefix')+': '+e.message,'err'); try{ if(window.recordError) window.recordError('service-erledigt', e.message); }catch(_){} }
+      }catch(e){ res.textContent=''; toast(/timeout/i.test(e.message)?tb('st.svcDoneNoAck'):tb('st.errPrefix')+': '+mx(e.message),'err'); try{ if(window.recordError) window.recordError('service-erledigt', e.message); }catch(_){} }
       finally{ done.disabled=false; }
     };
     // Alle Teilfelder EINMAL kodieren und in EINER Sitzung ins Rad schreiben (robust, kein Timeout durch
@@ -1295,12 +1303,12 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         const neu=[el('svcKmOn').checked?tb('st.svcAtKm',{v:nf((motorKm||0)+(Number(el('svcKm').value)||0),0)}):null,(el('svcDateOn').checked&&el('svcDate').value)?tb('st.svcOnDate',{v:new Date(el('svcDate').value).toLocaleDateString('de-DE')}):null].filter(Boolean).join(' · ')||tb('st.svcNotSet');
         logChange('Motor','Service-Erinnerung',jetzt,neu);
         renderService(body); doneKofi(tb('st.svcSavedOk'),tb('st.svcSavedNote'));
-      }catch(e){ res.textContent=''; toast(/timeout/i.test(e.message)?tb('st.svcSaveNoAck'):tb('st.errPrefix')+': '+e.message,'err'); try{ if(window.recordError) window.recordError('service-schreiben', e.message); }catch(_){} } finally{ save.disabled=false; }
+      }catch(e){ res.textContent=''; toast(/timeout/i.test(e.message)?tb('st.svcSaveNoAck'):tb('st.errPrefix')+': '+mx(e.message),'err'); try{ if(window.recordError) window.recordError('service-schreiben', e.message); }catch(_){} } finally{ save.disabled=false; }
     };
     del.onclick=async()=>{
       if(!confirm(tb('st.svcDelConfirm')))return; del.disabled=true; res.textContent=tb('st.deleting');
       try{ await wfAll([{field:'odometer',value:0},{field:'year',value:0},{field:'month',value:0},{field:'day',value:0}]); logChange('Motor','Service-Erinnerung',jetzt,'gelöscht'); renderService(body); doneKofi(tb('st.svcDelOk'),tb('st.svcDelNote')); }
-      catch(e){ res.textContent=''; toast(/timeout/i.test(e.message)?tb('st.svcDelNoAck'):tb('st.errPrefix')+': '+e.message,'err'); try{ if(window.recordError) window.recordError('service-loeschen', e.message); }catch(_){} } finally{ del.disabled=false; }
+      catch(e){ res.textContent=''; toast(/timeout/i.test(e.message)?tb('st.svcDelNoAck'):tb('st.errPrefix')+': '+mx(e.message),'err'); try{ if(window.recordError) window.recordError('service-loeschen', e.message); }catch(_){} } finally{ del.disabled=false; }
     };
   }
   const FAULT_PREF={M:['BDU','DU'],A:['BBP','BMS','BCT','BCS'],D:['HMI'],C:['BCS']}, ECUNAME={M:'Motor',A:'Akku',D:'Display',C:'Fast Charger'};
@@ -1313,16 +1321,16 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   async function renderFehler(body){
     body.innerHTML='<p class="desc" style="text-align:center">'+tb('st.faultsReading')+'</p>';
     let dtc={};
-    try{ dtc=await api().readDTC(); }catch(e){ body.innerHTML='<p class="desc">'+tb('st.faultsUnreadable')+' '+esc(e.message)+'</p>'; }
+    try{ dtc=await api().readDTC(); }catch(e){ body.innerHTML='<p class="desc">'+tb('st.faultsUnreadable')+' '+esc(mx(e.message))+'</p>'; }
     body.innerHTML='';
     const intro=document.createElement('p'); intro.className='desc'; intro.textContent=tb('st.faultsIntro'); body.appendChild(intro);
     let total=0;
     const ecus=['M','A'].concat(dtc.C!==undefined?['C']:[]); // Display hat keinen nutzbaren Fehlerspeicher; Fast Charger nur, wenn angesteckt gelesen
     ecus.forEach(tk=>{
       const list=dtc[tk];
-      const gh=document.createElement('div'); gh.className='gh'; gh.textContent=ECUNAME[tk]; body.appendChild(gh);
+      const gh=document.createElement('div'); gh.className='gh'; gh.textContent=mx(ECUNAME[tk]); body.appendChild(gh);
       const grp=document.createElement('div'); grp.className='group noico'; body.appendChild(grp);
-      if(!list || list.error){ grp.innerHTML='<div class="fault"><span>'+(list&&list.error?'nicht lesbar ('+esc(list.error)+')':'—')+'</span></div>'; return; }
+      if(!list || list.error){ grp.innerHTML='<div class="fault"><span>'+(list&&list.error?esc(tb('k.unread'))+' ('+esc(mx(list.error))+')':'—')+'</span></div>'; return; }
       if(!list.length){ grp.innerHTML='<div class="fault"><b style="color:var(--self-green)">✓ '+tb('st.faultsNoneStored')+'</b></div>'; return; }
       list.forEach(d=>{ total++;
         const info=faultText(tk,d.code); const active=(d.status&0x01)||(d.status&0x08);
@@ -1351,7 +1359,7 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
         renderFehler(body);
         if(rejN) toast(tb('st.faultsPartlyRejected',{ok:okN,rej:rejN}),'warn');
         else doneKofi(tb('st.faultsCleared'),tb('st.faultsClearedNote'));
-      }catch(e){ res.textContent=''; toast(tb('st.errPrefix')+': '+e.message,'err'); } finally{ btn.disabled=false; } };
+      }catch(e){ res.textContent=''; toast(tb('st.errPrefix')+': '+mx(e.message),'err'); } finally{ btn.disabled=false; } };
     body.appendChild(btn); body.appendChild(res);
   }
 
@@ -1385,6 +1393,27 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
       '0120':{dec:{parts:[{name:'Tag',num:12,val:'12'},{name:'Monat',num:3,val:'3'},{name:'Jahr',num:2022,val:'2022'}]}},
       '4420':{dec:{parts:[{name:'Wh',num:275108.3,val:'275.108,3'}]}}}, rc:[]} }; }
 
+  // ---------- Werte für das Studio-Design (nur lesen) ----------
+  // Läuft im Fortschritts-Fenster gerade das Auslesen (und nicht Speichern, Löschen oder die Suche nach dem zweiten Akku)?
+  window.sbLiest=()=>[tb('reading'),window.__mx('E-Bike wird ausgelesen …')].includes(el('progTitle').textContent);
+  window.sbDaten=()=>{
+    if(!readDone()||el('home').classList.contains('hidden')) return null;
+    const soc=batSoc(), cap=num('A','02a0'), soh=batSoh('A'), n=(enrichFor===window.__model&&enrichCache&&enrichCache.je)||{};
+    const licht=enrichFor===window.__model&&enrichCache&&enrichCache.light;
+    const wort=k=>t(k);
+    const teile=[
+      M().A&&{id:'Akku',name:wort('tile.battery'),warnt:!!n.A,auf:()=>onInfo('akku')},
+      M().M&&{id:'Motor',name:wort('comp.motor'),warnt:!!n.M,auf:()=>onInfo('antrieb')},
+      licht&&licht.cap!==0&&{id:'Licht',name:wort('light.title'),warnt:false,auf:openLightSettings},
+      gearCount()>0&&{id:'Schaltung',name:wort('comp.shift'),warnt:false,auf:()=>onInfo('antrieb')},
+    ].filter(Boolean);
+    return { name:str('M','5b7c')||t('ui.home'), soc:soc==null?null:Math.round(soc), akku:t('tile.battery'),
+      zustand:soh!=null?t('tile.health',{health:Math.round(soh)+' %'}):'', art:soh==null?'':soh>=80?'good':'warn',
+      neben:soc!=null&&cap?[ni(soc/100*cap)+' Wh',t('bat.remaining')]:null, fehler:t('ui.faults'), teile,
+      namen:{Akku:t('tile.battery'),Motor:t('comp.motor'),Licht:t('light.title'),ABS:t('fault.ABS'),Bedienteil:t('comp.controller'),Schaltung:t('comp.shift')},
+      akkuAuf:()=>onInfo('akku'), fehlerAuf:()=>onInfo('fehler') };
+  };
+
   showTab('home');
   initI18n();
   // Winter-Hinweis (Akkupflege): automatisch 1. Okt–31. März, pro Saison wegklickbar (gleicher Merker wie Smart-Seite).
@@ -1400,5 +1429,6 @@ window.__sbver=VERSION; // Version für den Listen-Beitrag (contribute.js)
   })();
   // Erklär-Modus (Tooltips) starten
   if(window.SelfBikeTips){ window.SelfBikeTips.init({ resolve: tipResolve }); const ht=el('helpToggle'); if(ht) window.SelfBikeTips.registerToggle(ht); }
+  { const q=new URLSearchParams(location.search); if(q.has('auto')){ window.__sbAuto=true; history.replaceState(null,'',location.pathname); openDisc(); } }
   if(new URLSearchParams(location.search).has('demo')) el('demoStart').onclick();
 })();

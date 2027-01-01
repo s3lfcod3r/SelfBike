@@ -283,7 +283,7 @@ async function scan(){
   if(typeof navigator==='undefined' || !navigator.hid){
     setStatus('Browser unterstützt WebHID nicht','err');
     try{ progOpen('Nicht unterstützt'); progFinish('err','Browser wird nicht unterstützt',false); progMsg('Bitte Chrome oder Edge am PC/Laptop verwenden — nicht Firefox, Safari oder Handy.'); }catch(e){}
-    try{ alert('Dieser Browser kann nicht mit dem E-Bike reden (WebHID fehlt).\n\nBitte am PC/Laptop mit Chrome oder Edge öffnen — nicht mit Firefox, Safari oder am Handy.'); }catch(e){}
+    try{ alert(mx('Dieser Browser kann nicht mit dem E-Bike reden (WebHID fehlt).\n\nBitte am PC/Laptop mit Chrome oder Edge öffnen — nicht mit Firefox, Safari oder am Handy.')); }catch(e){}
     reEnable(); return;
   }
   try{
@@ -301,7 +301,8 @@ async function scan(){
     if(!device){
       progMsg('Gerät auswählen …'); setStatus('Geräteauswahl …','busy');
       // Nur Hersteller-Kennung (Bosch), ohne feste PID: so erscheinen auch Nyon/Intuvia, nicht nur der Kiox.
-      const [d]=await navigator.hid.requestDevice({filters:[{vendorId:VID}]});
+      const schon=window.__sbAuto?(await navigator.hid.getDevices()).filter(x=>x.vendorId===VID):[]; // schon freigegeben: kein zweites Fenster
+      const [d]=schon.length?schon:await navigator.hid.requestDevice({filters:[{vendorId:VID}]});
       if(!d){setStatus('abgebrochen'); progClose(); reEnable();return;}
       await d.open(); device=d; attach();
       log('Gerät: '+(d.productName||'?')+' VID=0x'+(d.vendorId||0).toString(16)+' PID=0x'+(d.productId||0).toString(16),'ok');
@@ -335,9 +336,11 @@ function el(id){return document.getElementById(id);}
 const PROG_RC=2*Math.PI*52;
 function progSet(frac,kind){ const f=Math.max(0,Math.min(1,frac||0)); const a=el('progArc'); if(a){ a.style.strokeDashoffset=(PROG_RC*(1-f)).toFixed(1); a.style.stroke=kind==='err'?'var(--self-red)':kind==='warn'?'var(--self-yellow)':'var(--self-teal-bright)'; } const p=el('progPct'); if(p)p.textContent=Math.round(f*100)+'%'; }
 function progTick(){ if(PROG.t)progSet(PROG.d/PROG.t); }
-function progMsg(txt){ const s=el('progStat'); if(s)s.textContent=txt||''; }
-function progOpen(title){ const m=el('prog'); if(!m)return; el('progTitle').textContent=title||'Auslesen …'; progMsg(''); el('progKofi').classList.remove('show'); el('progDone').style.display='none'; { const h=el('progHelp'); if(h) h.style.display='none'; } progSet(0); m.classList.add('open'); }
-function progFinish(kind,title,kofi){ if(title&&el('progTitle'))el('progTitle').textContent=title; progSet(kind==='err'?(PROG.t?PROG.d/PROG.t:0):1,kind); if(el('progKofi'))el('progKofi').classList.toggle('show',!!kofi); if(el('progDone')){el('progDone').style.display=''; el('progDone').classList.toggle('plain',!!kofi);} { const h=el('progHelp'); if(h) h.style.display=(kind==='err')?'':'none'; } }
+// Anzeige in der gewählten Sprache (Übersetzung kommt aus gen2-gen4.js); Protokolle bleiben deutsch.
+const mx=s=>window.__mx?window.__mx(s):s;
+function progMsg(txt){ const s=el('progStat'); if(s)s.textContent=mx(txt)||''; }
+function progOpen(title){ const m=el('prog'); if(!m)return; el('progTitle').textContent=mx(title||'Auslesen …'); progMsg(''); el('progKofi').classList.remove('show'); el('progDone').style.display='none'; { const h=el('progHelp'); if(h) h.style.display='none'; } progSet(0); m.classList.add('open'); }
+function progFinish(kind,title,kofi){ if(title&&el('progTitle'))el('progTitle').textContent=mx(title); progSet(kind==='err'?(PROG.t?PROG.d/PROG.t:0):1,kind); if(el('progKofi'))el('progKofi').classList.toggle('show',!!kofi); if(el('progDone')){el('progDone').style.display=''; el('progDone').classList.toggle('plain',!!kofi);} { const h=el('progHelp'); if(h) h.style.display=(kind==='err')?'':'none'; } }
 function progClose(){ const m=el('prog'); if(m)m.classList.remove('open'); var f=window.__afterReadContrib; if(f){ window.__afterReadContrib=null; setTimeout(function(){ try{ f(); }catch(e){} }, 250); } }
 // Für die Aktions-Handler in gen2-gen4.html (eigenes Skript), damit auch Schreiben/Löschen/Wiederherstellen
 // mit demselben „erledigt + Ko-fi“-Abschluss enden wie das Auslesen, statt nur mit einem kurzen Toast.
@@ -570,9 +573,9 @@ function buildReport(dtc){
   return L.join('\n');
 }
 async function saveReport(){
-  if(!Object.keys(model).length){ alert('Erst auslesen.'); return; }
+  if(!Object.keys(model).length){ alert(mx('Erst auslesen.')); return; }
   const f=el('bikeName'); const bike=(f?f.value:'').trim();
-  if(bike.length<3){ alert('Bitte gib dein Fahrrad ein (Marke und Modell) — damit wir das eingeschickte Protokoll zuordnen können.'); if(f){f.focus();f.style.borderColor='var(--self-red)';} return; }
+  if(bike.length<3){ alert(mx('Bitte gib dein Fahrrad ein (Marke und Modell) — damit wir das eingeschickte Protokoll zuordnen können.')); if(f){f.focus();f.style.borderColor='var(--self-red)';} return; }
   if(f)f.style.borderColor='';
   const slug=bike.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'rad';
   progOpen('Protokoll wird erstellt …');
@@ -592,7 +595,7 @@ window.saveReport=saveReport;
 function contributeBES2(opts){
   opts=opts||{};
   if(model&&model.__demo){ if(opts.auto)return; if(window.SelfBikeContribute)alert(window.SelfBikeContribute.demoMsg(window.__bes2lang||'de')); return; }
-  if(!Object.keys(model).length){ if(opts.auto)return; alert('Erst auslesen.'); return; }
+  if(!Object.keys(model).length){ if(opts.auto)return; alert(mx('Erst auslesen.')); return; }
   const bike=(el('bikeName')?el('bikeName').value.trim():'');
   const extras=[];
   if(model.C){ const cc=str('C','5b7c'); extras.push(cc?('Fast Charger '+cc):'Fast Charger'); }
@@ -605,7 +608,7 @@ function contributeBES2(opts){
     battery2:(str('A2','5b7c') || (model['A2']?'2. Akku (DualBattery)':'')), display:str('D','5b7c'),
     extras, year, ver:(window.__sbver||''), lang:(window.__bes2lang||'de') };
   if(typeof window.openContribute==='function') window.openContribute(payload, payload.lang, opts);
-  else if(!opts.auto) alert('Beitragen ist gerade nicht verfügbar.');
+  else if(!opts.auto) alert(mx('Beitragen ist gerade nicht verfügbar.'));
 }
 window.contributeBES2=contributeBES2;
 window.__buildReport=(dtc)=>buildReport(dtc); // Protokoll-Text (Seriennummern ausgeblendet) für das Support-Paket
@@ -886,7 +889,7 @@ async function akku2Probe(){
 }
 async function runAkku2(){
   const bikeEl=el('bikeName'); const bike=(bikeEl&&bikeEl.value.trim())||autoBikeName()||'—';
-  if(!device){ try{ alert('Bitte zuerst im Tab „Mein E-Bike" auf „Verbinden" tippen und das Rad auslesen. Danach hier die Suche starten.'); }catch(e){} return; }
+  if(!device){ try{ alert(mx('Bitte zuerst im Tab „Mein E-Bike" auf „Verbinden" tippen und das Rad auslesen. Danach hier die Suche starten.')); }catch(e){} return; }
   progOpen('Zweiten Akku suchen …');
   try{
     progMsg('Suche läuft … (nur gelesen)'); setStatus('Akku-2-Suche …','busy');

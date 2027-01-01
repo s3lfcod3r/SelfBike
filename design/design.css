@@ -1,0 +1,154 @@
+/* Neue Designs. Alles hängt an html[data-design]; ohne dieses Attribut bleibt SelfBike genau wie heute. */
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Geist;src:url(geist-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+
+/* ---- Design-Knopf und Auswahl: in jedem Aussehen gleich ---- */
+.d-knopf{flex:none;height:32px;min-width:32px;padding:0 11px 0 8px;border-radius:99px;border:1px solid var(--self-line-strong);background:var(--self-bg-2);color:var(--self-text);font:600 13px/1 inherit;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.d-knopf:hover{border-color:var(--self-teal)}.d-knopf svg{width:18px;height:18px;color:var(--self-teal-bright)}
+.d-knopf{padding:0;width:32px}.d-knopf span{display:none}
+html:not([data-design]) .d-knopf{padding:0;width:32px}html:not([data-design]) .d-knopf span{display:none}
+svg.d-i{fill:currentColor;display:block;flex:none}
+dialog.d-dlg{border:1px solid var(--self-line-strong);border-radius:22px;background:var(--self-bg-1);color:var(--self-text);padding:22px 20px 20px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;font-family:inherit}
+dialog.d-dlg::backdrop{background:rgba(3,6,9,.62)}
+.d-dlg h2{font-size:21px;line-height:1.2;margin:0;letter-spacing:-.02em;outline:0;text-wrap:balance}.d-dlg p{margin:8px 0 0;color:var(--self-text-2);font-size:15px;line-height:1.45}
+.d-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.d-zu{flex:none;width:44px;height:44px;margin:-10px -10px -10px 0;border:0;border-radius:50%;background:none;color:var(--self-text-2);display:grid;place-items:center;cursor:pointer}.d-zu:hover{color:var(--self-text);background:var(--self-bg-3)}.d-zu svg{width:20px}
+.d-wahl{display:grid;gap:9px;margin-top:18px}
+.d-wahl button{display:flex;align-items:center;gap:14px;min-height:66px;padding:11px 15px;border-radius:15px;border:1px solid var(--self-line-strong);background:var(--self-bg-2);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.d-wahl button:hover{border-color:var(--self-teal)}.d-wahl b{display:block;font-size:16.5px;font-weight:600}.d-wahl small{display:block;font-size:14px;color:var(--self-text-2);margin-top:1px}
+.d-wahl [aria-pressed=true]{border-color:var(--self-teal-bright);background:color-mix(in oklab,var(--self-teal) 24%,var(--self-bg-2))}
+.d-wahl i{margin-left:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--self-text-2);display:grid;place-items:center;flex:none}.d-wahl i svg{width:16px;color:#04140f;opacity:0}.d-wahl [aria-pressed=true] i{background:var(--self-teal-bright);border-color:var(--self-teal-bright)}.d-wahl [aria-pressed=true] i svg{opacity:1}
+.d-knopf:focus-visible,.d-dlg :focus-visible{outline:3px solid var(--self-teal-bright);outline-offset:2px}
+.d-tasten{display:grid;gap:8px;margin-top:20px}
+.d-haupt,.d-neben{min-height:52px;border-radius:99px;border:0;font:600 16.5px/1.2 inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 20px;text-align:center}
+.d-haupt{background:linear-gradient(180deg,#5ee3bf,#33b797);color:#04140f}.d-haupt:hover{filter:brightness(1.07)}.d-haupt:disabled{opacity:.5}.d-haupt svg{width:21px}
+.d-neben{background:none;color:var(--self-text);font-weight:500}.d-neben:hover{background:var(--self-bg-3)}.d-neben.rot{color:#ff9488}
+.d-datei{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.d-datei:focus-visible+*{outline:3px solid var(--self-teal-bright)}
+dialog.d-breit{width:min(560px,calc(100vw - 16px))}
+.d-box{position:relative;display:block;width:100%;aspect-ratio:1646/926;border-radius:16px;background:#080f13;box-shadow:0 0 0 1px var(--self-line-strong);margin-top:18px;touch-action:none;user-select:none;-webkit-user-select:none}.d-box img{width:100%;height:100%;display:block;border-radius:inherit;pointer-events:none}canvas.d-box{cursor:grab}canvas.d-box:active{cursor:grabbing}
+.d-aus{position:absolute;inset:0;overflow:hidden;border-radius:16px}.d-zoom{display:flex;gap:14px;align-items:center;margin-top:14px}.d-zoom svg{width:20px}.d-zoom input{flex:1;min-width:0;height:44px;accent-color:var(--self-teal-bright)}
+.d-look{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:99px;background:var(--self-bg-2);margin-top:10px}.d-look button{min-height:44px;border-radius:99px;border:0;background:none;color:inherit;font:inherit;font-weight:550;cursor:pointer}.d-look [aria-pressed=true]{background:#eef4f7;color:#080c11}
+.d-zieh{position:absolute;width:46px;height:46px;padding:0;border:0;background:none;color:#eef4f7;transform:translate(-50%,-50%);display:grid;place-items:center;touch-action:none;cursor:grab}.d-zieh i{width:15px;height:15px;border-radius:50%;background:#43d3ad;box-shadow:0 0 0 5px rgba(67,211,173,.3),0 0 0 1px rgba(8,12,17,.6)}.d-zieh.an{z-index:2;cursor:grabbing}.d-zieh.an i{transform:scale(1.35)}.d-zieh span{position:absolute;top:34px;left:50%;transform:translateX(-50%);height:20px;padding:0 7px;border-radius:99px;background:rgba(8,12,17,.8);font-size:12px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.d-melde{margin-top:14px!important;color:#ffb1a8!important}
+
+/* Teile der neuen Ansicht sind im klassischen Aussehen unsichtbar */
+html:not([data-design]) :is(.d-buehne,.d-pkte,.d-kopfteil,.d-tab,.d-ico){display:none!important}
+
+/* ---- Farben und Schrift ---- */
+html[data-design]{--self-bg-0:#080c11;--self-bg-1:#0e161a;--self-bg-2:#141f24;--self-bg-3:#22333a;--self-line:rgba(157,208,200,.13);--self-line-strong:rgba(157,208,200,.25);--self-text-2:#a5b6c0;--self-text-3:#8ca0ab;--self-green:#43d3ad;--self-yellow:#f3bf4b;--self-red:#ff8f83;--self-blue:#43d3ad;--self-ice:#9dbdd0;--gl:rgba(20,33,37,.72);--ra:20px;--sf:Geist;--self-font-sans:var(--sf),system-ui,sans-serif;background:#080c11;color-scheme:dark}
+html[data-design] body{font-family:var(--sf),system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+html[data-design] :is(button,a,input,select,summary,label):focus-visible{outline:3px solid var(--self-teal-bright);outline-offset:2px}
+
+/* ---- Bühne mit Radfoto ---- */
+.d-buehne{position:absolute;left:50%;width:min(100%,560px);margin-left:max(-50%,-280px);top:0;height:min(100dvh,1100px);overflow:hidden;pointer-events:none;z-index:-1}
+.d-buehne img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;opacity:0;transition:transform 1s cubic-bezier(.3,.9,.25,1),opacity .5s}
+.d-buehne:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,17,.55),transparent 110px),linear-gradient(transparent calc(var(--g,300px) - 100px),rgba(8,12,17,.88) var(--g,300px),#080c11 calc(var(--g,300px) + 110px))}
+@media(min-width:561px){.d-buehne{-webkit-mask:linear-gradient(90deg,transparent,#000 56px calc(100% - 56px),transparent);mask:linear-gradient(90deg,transparent,#000 56px calc(100% - 56px),transparent)}}
+.d-pkte{position:absolute;left:50%;width:min(100%,560px);margin-left:max(-50%,-280px);top:0;height:0;z-index:2}
+.d-pkt{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;padding:0;border:0;background:none;color:#eef4f7;display:grid;place-items:center;cursor:pointer;font:inherit}
+.d-pkt i{width:13px;height:13px;border-radius:50%;background:#43d3ad;box-shadow:0 0 0 5px rgba(67,211,173,.25),0 0 0 1px rgba(8,12,17,.5)}
+.d-pkt.g i{background:#f3bf4b;box-shadow:0 0 0 5px rgba(243,191,75,.3),0 0 0 1px rgba(8,12,17,.5)}.d-pkt.g:before{content:"";position:absolute;width:23px;height:23px;border-radius:50%;border:2px solid #f3bf4b;animation:d-puls 2.4s ease-out infinite}
+.d-pkt span{position:absolute;left:33px;top:10px;height:26px;padding:0 10px;border-radius:99px;background:rgba(8,12,17,.8);font-size:13.5px;font-weight:600;display:flex;align-items:center;white-space:nowrap}.d-pkt.li span{left:auto;right:33px}.d-pkt:hover span{background:#22343a}
+.d-pkt.re span{left:31px;top:12px;height:22px;padding:0 8px;font-size:12.5px}.d-pkt:not(.re) span{left:50%;right:auto;top:34px;height:22px;padding:0 8px;font-size:12.5px;transform:translateX(-50%)}
+@keyframes d-puls{0%{transform:scale(.8);opacity:.9}70%,100%{transform:scale(1.9);opacity:0}}
+
+/* ---- Rad-Seiten (Smart und BES2) ---- */
+html[data-design] .wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+html[data-design] header.big{min-height:72px}
+html[data-design] header.big .hlogo{display:none}
+html[data-design] header.big h1{font-weight:600;font-size:20px}
+html[data-design] :is(.backbtn,.helpbtn,.langsel,.d-knopf){background:var(--gl);border-color:var(--self-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html[data-design] .langsel{background:#16242a;border-radius:99px}
+html[data-design] .helpbtn.on{background:var(--self-teal-bright)}
+.d-kopfteil{position:relative;padding-top:max(8px,calc(var(--luft,250px) - var(--wt,0px)))}
+.d-name{font:550 16.5px/1.2 inherit;font-family:inherit;margin:0 0 6px -10px;padding:0 10px;min-height:44px;max-width:100%;border:0;border-radius:99px;background:none;color:inherit;display:inline-flex;gap:8px;align-items:center;cursor:pointer;text-align:left}.d-name svg{width:20px;height:20px;color:#43d3ad}.d-name:hover{background:var(--gl)}
+.d-akku{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:var(--ra)}
+.d-gross{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.d-zahl{font-size:88px;line-height:.82;letter-spacing:-.06em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.d-zahl em{font-style:normal;font-size:.36em;letter-spacing:0;color:var(--self-text-2);vertical-align:top;position:relative;top:.12em;margin-left:.2em;font-weight:500;line-height:1}
+.d-neb{text-align:right;color:var(--self-text-2);font-size:15px;line-height:1.3;min-width:0}.d-neb b{display:block;color:var(--self-text);font-size:25px;font-weight:600;letter-spacing:-.025em;white-space:nowrap}
+.d-unter{display:block;margin-top:12px;font-size:15.5px;color:var(--self-text-2)}.d-unter b{color:var(--self-text);font-weight:600}
+.d-stri{display:flex;gap:3px;height:32px;margin-top:16px}.d-stri i{flex:1;border-radius:2px;background:rgba(157,208,200,.17)}.d-stri i.an{background:hsl(calc(166 - var(--n)*.05) 58% calc(34% + var(--n)*.42%))}.d-wenig .d-stri i.an{background:#f3bf4b}
+html[data-design] :is(.tile,.group,.card){background:var(--gl);border-color:var(--self-line);border-radius:var(--ra);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+html[data-design] .tiles{margin-top:22px}
+html[data-design] #tiles .tile:first-child{display:none!important}html[data-design] #tiles .tile:nth-child(2){grid-column:1/-1}
+html[data-design] .tile{padding:15px 16px;min-height:96px}html[data-design] button.tile,html[data-design] .tile[role=button]{transition:background-color .2s,border-color .2s,transform .15s}html[data-design] button.tile:hover,html[data-design] .tile[role=button]:hover{border-color:rgba(67,211,173,.45);background:rgba(36,60,64,.8)}html[data-design] :is(button.tile,.d-haupt,.btn-big):active{transform:scale(.985)}
+html[data-design] .tile .k{font-size:14.5px}html[data-design] .tile .n{font-weight:600;font-variant-numeric:tabular-nums;font-size:25px}html[data-design] .tile .c{font-size:13.5px}
+html[data-design] .gh{margin:26px 4px 9px;font-size:15px;color:var(--self-text-2)}
+html[data-design] .row{min-height:58px;padding:11px 15px;transition:background-color .15s}html[data-design] button.row:hover,html[data-design] label.row:hover{background:rgba(67,211,173,.08)}html[data-design] .row .t{font-weight:500}html[data-design] .row .t small{font-weight:400}
+html[data-design] .row .ico{background:none!important;color:var(--self-teal-bright);font-size:0}html[data-design] .row .ico>:not(.d-ico){display:none}html[data-design] .d-ico svg{width:24px;height:24px}html[data-design] .row .ico:not(:has(.d-ico)){font-size:18px}html[data-design] .row .ico:not(:has(.d-ico))>*{display:block}
+html[data-design] .btn-big:not(.plain){background:linear-gradient(180deg,#5ee3bf,#33b797)!important;color:#04140f;border-radius:99px}html[data-design] .btn-big.plain{border-radius:99px;background:var(--gl)}
+html[data-design] #connHint [data-go]{background:linear-gradient(180deg,#5ee3bf,#33b797)!important;color:#04140f!important;border-radius:99px!important}
+html[data-design] #connectCard{text-align:left;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;margin-top:max(8px,calc(var(--luft,250px) - var(--wt,0px)))}
+html[data-design] #connectCard .logo{display:none}html[data-design] #connectCard h2{font-size:32px;font-weight:600;letter-spacing:-.03em;line-height:1.1}html[data-design] #connectCard p{font-size:16.5px;max-width:48ch}html[data-design] #connectCard .btn-text{text-align:center;min-height:44px;display:grid;place-items:center;color:var(--self-text);margin-top:8px}
+html[data-design] nav.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(calc(100% - 24px),460px);padding:6px;border:1px solid rgba(157,208,200,.2);border-radius:99px;background:rgba(20,31,35,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+html[data-design] nav.tabbar button{max-width:none;min-width:0;border-radius:99px;padding:7px 4px 6px;font-size:12px;font-weight:500;color:var(--self-text-2);transition:background-color .2s,color .2s}html[data-design] nav.tabbar button span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html[data-design] nav.tabbar button svg{width:23px;height:23px;color:inherit!important}html[data-design] nav.tabbar button:hover{color:var(--self-text)}html[data-design] nav.tabbar button.on{background:#235c4f;color:#c9fbec}
+html[data-design] nav.tabbar .d-tab{display:none}html[data-design] body.d-verbunden nav.tabbar .d-tab{display:block}
+html[data-design] .wintertip{background:#1c1a10;border:1px solid rgba(243,191,75,.3);border-radius:var(--ra);margin-top:18px}html[data-design] .wintertip li{font-size:14px;padding-left:0}html[data-design] .wintertip li:before{content:none}html[data-design] .wintertip .wt-head{font-size:15.5px;padding-right:28px}html[data-design] .wintertip .wt-dismiss{font-size:14px;min-height:36px}
+html[data-design] .sheet{background:rgba(3,6,9,.5)}html[data-design] .panel{background:#0c1418;border:1px solid var(--self-line);border-bottom:0;border-radius:26px 26px 0 0}html[data-design] #progSheet .panel,html[data-design] #prog .box{border-radius:26px;border:1px solid var(--self-line-strong);background:#0c1418}
+html[data-design] .phead h2{font-weight:600;font-size:18px}html[data-design] .panel :is(.tile,.group,.card){backdrop-filter:none;-webkit-backdrop-filter:none;background:#142026}html[data-design] .phead button{min-height:40px}
+html[data-design] .toast{background:#eef4f7;color:#0d1117;border:0;font-weight:600;bottom:calc(104px + env(safe-area-inset-bottom))}html[data-design] .toast.err{background:#ffd9d4}html[data-design] .toast.warn{background:#ffe9bd}
+html[data-design] .foothelp{border-top:0;margin-top:44px}
+html[data-design] .sbtip-banner{bottom:104px}
+@media(max-width:520px){html[data-design] header.big{gap:7px}html[data-design] header.big h1{font-size:17px}html[data-design] .sub{display:none}}
+
+/* Winter-Hinweis immer ganz oben, er darf das Radfoto überdecken (wegklickbar) */
+html[data-design] #tab-home:not(.hidden){display:flex;flex-direction:column}html[data-design] #winterTip{order:-1;position:relative;z-index:3;margin:6px 0 12px}
+/* Abstand zwischen den Funktionsgruppen, auch vor und nach „Mehr anzeigen“ */
+html[data-design] #moreList .group + .group{margin-top:14px}
+html[data-design] #tiles .tile{display:flex;flex-direction:column;justify-content:flex-start}
+
+/* Am Rechner dieselbe Hochformat-Spalte wie im klassischen Aussehen (560 px, mittig), kein eigenes Querformat */
+
+.d-werk{display:flex;flex-wrap:wrap;gap:0 14px;margin:0 0 6px -10px}.d-werk .d-name{margin:0}
+
+/* ---- Startseite, Hilfe, Kompatibilität ---- */
+html[data-design] .app{background:none;border:0;box-shadow:none;overflow:visible;border-radius:0}
+html[data-design] .top{border:0;padding-left:0;padding-right:0;flex-wrap:nowrap}html[data-design] .top img{border-radius:0;object-fit:contain}
+html[data-design] .top :is(.helppill,.apkgrp){border-color:var(--self-line-strong);color:var(--self-text);background:var(--gl)}html[data-design] .top .apki{border-color:var(--self-line-strong)}
+html[data-design] body[data-seite=index]{padding-top:0;display:block}html[data-design] .appwrap{max-width:470px!important;margin:auto}
+html[data-design] body[data-seite=index] .hero{border:0;background:none;margin:var(--luft,220px) 0 0;padding:0}html[data-design] .hero h1{font-size:33px;line-height:1.1;font-weight:600;letter-spacing:-.03em;color:var(--self-text);text-wrap:balance}html[data-design] .hero p{color:var(--self-text-2);font-size:16px;margin-top:12px;text-wrap:pretty}
+html[data-design] body[data-seite=index] .app{display:flex;flex-direction:column}html[data-design] body[data-seite=index] .app>.hero{order:1}html[data-design] .app>.xbar{order:2;margin:22px 0 0;border-radius:var(--ra);border-color:var(--self-line-strong);font-size:14px}html[data-design] body[data-seite=index] .app>:is(.intro,.grid,.foot){order:3}
+html[data-design] .intro{padding:30px 0 0}html[data-design] .intro h2{font-size:22px;font-weight:600}html[data-design] .intro p{font-size:15.5px}
+html[data-design] .grid{padding:16px 0 0}html[data-design] .grid .card{padding:20px 16px 16px}html[data-design] .feat{display:none}html[data-design] .tt h3{font-size:22px;font-weight:600}html[data-design] .tt .k{font:500 14px/1.3 inherit;font-family:inherit;text-transform:none;letter-spacing:0;color:var(--self-text-2)}
+html[data-design] .ic{display:none}html[data-design] .ch{justify-content:flex-start;min-height:0;margin-bottom:18px}
+html[data-design] .btn{border-radius:99px;min-height:48px;display:grid;place-items:center;font-weight:600;font-size:15px}html[data-design] .btn-primary,html[data-design] .maccept{background:linear-gradient(180deg,#5ee3bf,#33b797)!important;color:#04140f!important;border-radius:99px}html[data-design] .btn-ghost{color:var(--self-text)}
+html[data-design] .foot[class="foot"]{border-top-color:var(--self-line)}html[data-design] .app>.foot{margin-top:30px}html[data-design] .foot a{font-size:14px;min-height:32px}
+html[data-design] .modal .box{background:#0c1418;border-radius:24px}
+html[data-design] body:is([data-seite=hilfe],[data-seite=kompatibilitaet]) .wrap{max-width:560px;padding:0}
+@media(max-width:400px){html[data-design] .grid{grid-template-columns:1fr 1fr;gap:9px}html[data-design] .grid .card{padding:18px 12px 12px}html[data-design] .btn{font-size:14px;padding:8px 6px}}
+@media(max-width:440px){.top .d-knopf{order:0}html[data-design] .top .langsel{max-width:84px}}
+@media(prefers-reduced-motion:reduce){html[data-design] *,html[data-design] :before,html[data-design] :after{animation:none!important;transition:none!important}}
+html[data-design] body{background:none}
+html[data-design] nav.tabbar button{flex:1 1 auto;padding-left:9px;padding-right:9px}
+html[data-design] .toast{width:max-content}
+.d-name{position:relative;z-index:2}
+/* Ein Knopf für alle Räder (Startseite, in jedem Design) */
+.v-start{margin-top:16px}.v-start .btn{min-height:50px;font-size:16px}.v-start .btn:disabled{opacity:.6}
+.hero .v-start p{font-size:13px;margin:10px 0 0;color:var(--self-text-2)}
+.v-text{font-size:15px;line-height:1.5;color:var(--self-text-2)}.v-text ul{margin:0;padding-left:20px}.v-text li{margin:5px 0}.v-text small{display:block;margin-top:10px;opacity:.75}
+/* Startseite: nur der eine Knopf, die Auswahl von Hand klappt erst auf Wunsch auf */
+.v-start .v-demo{margin-top:12px}html[data-design] .v-start .v-demo{margin-top:10px;background:var(--gl)}
+.v-mehr{display:flex;align-items:center;gap:8px;order:2;align-self:flex-start;margin-top:22px;min-height:44px;padding:0;border:0;background:none;color:var(--self-text-2);font:500 15px/1.3 inherit;font-family:inherit;cursor:pointer}.v-mehr:hover{color:var(--self-text)}html:not([data-design]) .v-mehr{margin:10px 18px 12px}
+.v-mehr:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}.v-mehr[aria-expanded=true]:after{transform:rotate(-135deg) translate(-2px,-2px)}
+body.v-zu .app>:is(.intro,.grid){display:none}html[data-design] .app>.intro{padding-top:10px}
+#discSheet .v-erkannt{margin:0 0 20px;padding:12px 15px;border-radius:14px;background:rgba(67,211,173,.13);border:1px solid rgba(67,211,173,.35);font-size:15px;line-height:1.4;color:var(--self-text)}
+.v-knoepfe{display:flex;flex-direction:column;gap:10px;margin-top:18px}.v-knoepfe .btn{min-height:46px}
+
+/* ---- Auslesen direkt am Rad ---- */
+.d-scan{position:absolute;left:0;right:0;top:0;height:360px;overflow:hidden;display:none;-webkit-mask:linear-gradient(transparent,#000 60px calc(100% - 70px),transparent);mask:linear-gradient(transparent,#000 60px calc(100% - 70px),transparent)}
+.d-scan i{position:absolute;inset:0 auto 0 0;width:38%;background:linear-gradient(90deg,transparent,rgba(94,227,191,.06) 45%,rgba(94,227,191,.38) 97%,#a9f2dd 98.6%,transparent);animation:d-scan 1.9s ease-in-out infinite alternate}
+@keyframes d-scan{from{transform:translateX(-60%)}to{transform:translateX(225%)}}
+html[data-design] #progSheet.d-fertig .panel,html[data-design] #prog.d-fertig .box{animation:d-auf .45s cubic-bezier(.2,.9,.25,1)}@keyframes d-auf{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.d-scan i{display:none}}
+html[data-design] body.d-liest .toast{visibility:hidden}html[data-design] #prog .pctw{font-family:inherit;font-variant-numeric:tabular-nums}
+/* Gelbes „Beta“ am Design-Knopf und beim neuen Design in der Auswahl */
+.d-knopf{position:relative}.d-beta{background:#f3bf4b;color:#1c1503;font:700 10px/14px system-ui,sans-serif;letter-spacing:0;border-radius:99px;padding:0 5px;white-space:nowrap}
+.d-knopf .d-beta{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);box-shadow:0 0 0 2px #0b1116;pointer-events:none}.d-wahl .d-beta{font-size:12px;line-height:18px;padding:0 8px;margin-left:6px;display:inline-block;vertical-align:2px}
+body[data-seite=index]:not(.v-zu) .app>.intro h2{display:none}
+/* Laden in der normalen Ansicht: gleiche Maße wie der Kopf mit dem Akkustand, damit danach nichts springt */
+.d-lese{display:none;padding-top:calc(var(--luft,250px) + 50px)}.d-lese .d-zahl{display:block;height:73px}.d-lese .d-zahl b{font-weight:600}.d-lese .d-unter{min-height:1.3em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.d-leer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.d-leer i{height:96px;border-radius:var(--ra);background:var(--gl);border:1px solid var(--self-line)}.d-leer i:first-child{grid-column:1/-1}body.d-verbunden .d-leer{display:none}
+html[data-design] body.d-liest :is(.d-scan,.d-lese){display:block}html[data-design] body.d-liest :is(#connectCard,#winterTip,.d-kopfteil,.d-pkte,.v-erkannt){display:none!important}
+html[data-design] body.d-liest :is(#progSheet,#prog),html[data-design] body.d-liest :is(#progSheet,#prog) *{visibility:hidden!important}
+html[data-design] body.d-liest :is(#tiles,#moreList){opacity:.45}html[data-design] :is(#tiles,#moreList){transition:opacity .4s}
+/* Lange Wörter dürfen die Kacheln auf schmalen Handys nicht auseinanderdrücken */
+html[data-design] #tiles{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:360px){html[data-design] #tiles .tile{padding-left:12px;padding-right:12px}html[data-design] #tiles .tile .n{font-size:19px;overflow-wrap:anywhere}}

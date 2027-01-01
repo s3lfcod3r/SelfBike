@@ -214,6 +214,7 @@ function renderHome() {
       <div style="font-size:16px;font-weight:600;margin-top:4px">${esc(light)}</div>
       <div class="c">${esc(ok('lightPower') ? `${fmtNum(val('lightPower'), 1)} W` : '')}</div></button>`;
   renderPending();
+  window.dispatchEvent(new Event('sb-neu'));
 }
 
 // Fahrstatistik – Inhalt der Unterseite „Statistik“ unter „Dein Rad“ (allgemeine Daten, keine Fahrmodi)
@@ -506,6 +507,7 @@ function openPage(name, arg) {
   stack.push({ name, arg });
   drawPage();
   $('sheet').classList.add('open');
+  window.dispatchEvent(new CustomEvent('sb-seite', { detail: arg ?? name }));
   triggerLazy(name); // DIAG-Detailwerte dieser Seite nachladen (falls noch nicht im Cache)
 }
 function drawPage() {
@@ -2135,6 +2137,61 @@ function initWinterTip() {
 }
 initWinterTip();
 // Rechtshinweis kommt erst beim „Verbinden" (nicht beim Laden der Seite).
+
+// ---------- Werte für das Studio-Design (nur lesen, Grundlage sind dieselben Funktionen wie oben) ----------
+const TEIL_LAZY = ['absName', 'absMode', 'absModes', 'absDisc', 'absSoftware', 'gearCount', 'gearNow', 'gearCadence', 'headProduct', 'headSoftware', 'speedManip', 'motorPowerLimit', 'motorTorqueLimit'];
+PAGE_LAZY.teil = TEIL_LAZY;
+const WICHTIG = ['CRITICAL_ERROR', 'ERROR'];
+const teilFehler = (namen) => faults.filter((f) => namen.includes(f.component) && f.status === 'ok').flatMap((f) => f.faults);
+const teilWarnt = (namen) => teilFehler(namen).some((e) => WICHTIG.includes(lookupIssue(e.code ?? 0, lang())?.s || describeFault(e.code).sev));
+const TEIL_QUELLE = { Motor: ['Motor'], Akku: ['Akku', 'Zweitakku'], ABS: ['ABS'], Bedienteil: ['Bedieneinheit', 'Display'], Licht: [], Schaltung: [] };
+const TEIL_NAME = { Motor: 'comp.motor', Akku: 'tile.battery', ABS: 'fault.ABS', Bedienteil: 'comp.controller', Licht: 'light.title', Schaltung: 'comp.shift' };
+PAGES.teil = (id) => {
+  const sw = (key) => ok(key) && ['Software', txt(key), ''];
+  const zeilen = {
+    Motor: () => [[t('bat.model'), txt('motorName'), txt('motorModel', '')],
+      ok('maxAssistSpeed') && [t('check.speed', { v: '' }).trim(), txt('maxAssistSpeed'), ''],
+      ok('motorPowerLimit') && [dpLabel('motorPowerLimit'), txt('motorPowerLimit'), ''],
+      ok('motorTorqueLimit') && [dpLabel('motorTorqueLimit'), txt('motorTorqueLimit'), ''],
+      ok('powerOnHours') && [t('ride.hours'), txt('powerOnHours'), ''],
+      ok('tuning') && [dpLabel('tuning'), txt('tuning'), '', val('tuning').flag || val('tuning').counter ? 'bad' : 'good'],
+      sw('motorFirmware')],
+    ABS: () => [[t('bat.model'), txt('absName'), ''], ok('absMode') && [dpLabel('absMode'), txt('absMode'), ''],
+      ok('absModes') && [dpLabel('absModes'), txt('absModes'), ''], ok('absDisc') && [dpLabel('absDisc'), txt('absDisc'), ''], sw('absSoftware')],
+    Bedienteil: () => [[t('comp.controller'), withProductName(txt('controllerProduct')), `Software ${txt('controllerSoftware')}`],
+      ok('headProduct') && [t('comp.display'), withProductName(txt('headProduct')), `Software ${txt('headSoftware')}`],
+      ok('displayLanguage') && [t('disp.lang') !== 'disp.lang' ? t('disp.lang') : dpLabel('displayLanguage'), txt('displayLanguage'), '']],
+    Schaltung: () => [[t('comp.shift'), t('comp.shiftVal'), ''], [t('more.gears'), txt('gearCount'), ''],
+      ok('gearNow') && [dpLabel('gearNow'), txt('gearNow'), ''], ok('gearCadence') && [dpLabel('gearCadence'), txt('gearCadence'), '']],
+  }[id]().filter(Boolean);
+  const n = teilFehler(TEIL_QUELLE[id]).length;
+  return {
+    title: t(TEIL_NAME[id]),
+    html: `${infoGroup(zeilen)}${n ? `<div class="group" style="margin-top:14px">${navRow('faults', t('ui.faults'), String(n), '#e5534b')}</div>` : ''}`,
+    bind: () => { const b = $('sheetBody').querySelector('[data-open="faults"]'); if (b) b.onclick = () => openPage('faults'); },
+  };
+};
+window.sbDaten = () => {
+  if (!rows.length) return null;
+  const soc = val('batterySoc');
+  const r = rangeEstimate(val, historyFor(val('motorBikeId')));
+  const [zustand, art] = health(val('batterySoh'));
+  const da = { Akku: soc != null, Motor: ok('motorName') || ok('motorModel'), Licht: ok('lightMode') || ok('lightState'), ABS: ok('absName') || ok('absSoftware'), Bedienteil: ok('controllerProduct'), Schaltung: hasEshift() };
+  const ziel = { Akku: ['battery'], Licht: ['light'] };
+  return {
+    name: [txt('oemBrand', ''), txt('oemModel', '')].join(' ').trim() || t('ui.home'),
+    soc, akku: t('tile.battery'), zustand: zustand ? t('tile.health', { health: zustand }) : '', art,
+    neben: r.now != null ? [`${fmtNum(r.now, 0)} km`, t('rg.title').replace(/\s*\(.*\)$/, '')] : (ok('batteryRiderWh') ? [txt('batteryRiderWh'), t('bat.remaining')] : null),
+    fehler: t('ui.faults'), namen: Object.fromEntries(Object.entries(TEIL_NAME).map(([id, k]) => [id, t(k)])),
+    teile: Object.keys(da).filter((id) => da[id]).map((id) => ({ id, name: t(TEIL_NAME[id]), warnt: teilWarnt(TEIL_QUELLE[id]),
+      auf: () => openPage(...(ziel[id] ?? ['teil', id])) })),
+    akkuAuf: () => openPage('battery'), fehlerAuf: () => openPage('faults'),
+  };
+};
+// Reichweite, ABS, Schaltung und Display liest die App sonst erst beim Öffnen der Unterseite. Die neuen Designs zeigen sie vorne.
+window.sbNachladen = async () => { while (busy) await sleep(300); await ensureLazy([...PAGE_LAZY.range, ...TEIL_LAZY]); };
+window.dispatchEvent(new Event('sb-neu'));
+{ const q=new URLSearchParams(location.search); if(q.has('auto')){ window.__sbAuto=true; history.replaceState(null,'',location.pathname); showDisclaimer(doConnect); } }
 // Von der Startseite kommend: Demo direkt starten (?demo)
 if (new URLSearchParams(location.search).has('demo')) $('demoStart').click();
 // Prüfen, ob auf dem Server schon eine neuere Version liegt (gegen gecachte alte Tabs)

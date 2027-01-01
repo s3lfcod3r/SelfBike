@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Oy6g4OXIaQDph08Ijtpw/Me0412xgrYN66qoRS542h4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://bike-list.s3lfcod3r.workers.dev https://self-goal.s3lfcod3r.workers.dev; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="design/frueh.js"></script>
 <title>Mein E-Bike · BES3</title>
 <link rel="icon" type="image/png" sizes="64x64" href="brand/favicon-64.png">
 <link rel="apple-touch-icon" href="brand/favicon-192.png">
@@ -208,8 +209,9 @@
   .kvv { color: var(--self-text-2); text-align: right; font-size: 15px; }
   .disc-body h3 { font-size: 16px; margin: 16px 0 4px; } .disc-body p { color: var(--self-text-2); margin: 0; font-size: 15px; }
 </style>
+<link rel="stylesheet" href="design/design.css">
 </head>
-<body>
+<body data-seite="smart">
 
 <div class="wrap">
   <!-- Kopfleiste: links Logo + Name, rechts Status und Sprache -->
@@ -365,5 +367,6 @@
 <script type="module" src="app.js"></script>
 <script type="module" src="lib/app-update.js"></script>
 <script src="sw-register.js"></script>
+<script type="module" src="design/design.js"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 **Read out your Bosch e-bike in the browser — the Smart System (BES3) and the older BES2 (Gen 2–4) — and change a few settings safely. WebUSB, no install, no account.**<br>
 *Dein Bosch-E-Bike im Browser auslesen — Smart System (BES3) und das ältere BES2 (Gen 2–4) — und wenige Einstellungen sicher ändern. WebUSB, ohne Installation, ohne Konto.*
 
-![Version](https://img.shields.io/badge/version-1.11.83-33A78C)
+![Version](https://img.shields.io/badge/version-1.12.0-33A78C)
 [![Live](https://img.shields.io/badge/live-bike.selfcoder.de-33A78C?logo=githubpages&logoColor=white)](https://bike.selfcoder.de)
 [![License](https://img.shields.io/badge/license-All%20rights%20reserved-8A9CAA)](LICENSE)
 ![Web](https://img.shields.io/badge/web-HTML%20%2B%20JS-43D3AD)
@@ -66,6 +66,8 @@ Part of the **Self** family (SelfMailer, SelfStorm, SelfPoolTracker …) — sam
 - **Wear diary** for parts and maintenance
 
 **🌍 Platform**
+- **One button to connect** — detects the Smart System (BES3) or BES2 by itself; choosing by hand still works
+- **Two looks** — classic or “Studio” (beta) with a large bike photo; your own photo and the points stay in your browser
 - **Demo mode** without a bike — the whole app incl. changes with read-back, answered from demo data
 - **13 languages** (de, en, cs, da, es, fi, fr, hu, it, nl, pl, pt, sv)
 
@@ -81,7 +83,7 @@ Tuning · changing the speed limit or region · bypassing licences or dealer app
 
 1. Switch the e-bike on, connect a USB **data** cable to the display/remote and the PC.
 2. Close the Bosch software and any other SelfBike tabs.
-3. Open the page, confirm the notice, click **Connect** and select the device.
+3. Open the page, tap **Connect bike**, select the device and confirm the notice.
 
 No bike at hand? Click **"View demo without bike"**.
 
@@ -144,7 +146,7 @@ Security update history → [CHANGELOG.md](CHANGELOG.md) (entries marked 🔒).
 
 | Part | Tech |
 |---|---|
-| Web | Plain HTML · CSS · JavaScript modules (no build) · Self brand tokens · Orbitron (self-hosted) |
+| Web | Plain HTML · CSS · JavaScript modules (no build) · Self brand tokens · Orbitron and Geist (self-hosted) · Phosphor icons |
 | Bike | WebUSB · MCSP transport · Bosch Smart System MessageBus (protobuf-style fields) |
 | Storage | `localStorage` · IndexedDB · JSON backups |
 | Report | Print-ready HTML → PDF via the browser |
@@ -236,6 +238,8 @@ Teil der **Self**-Familie (SelfMailer, SelfStorm, SelfPoolTracker …) — gleic
 - **Verschleiß-Tagebuch** für Teile und Wartung
 
 **🌍 Plattform**
+- **Ein Knopf zum Verbinden** — erkennt selbst, ob Smart System (BES3) oder BES2; Auswahl von Hand geht weiterhin
+- **Zwei Designs** — klassisch oder „Studio“ (Beta) mit großem Radfoto; eigenes Foto und Punkte bleiben in deinem Browser
 - **Demo-Modus** ohne Fahrrad — die ganze App inkl. Änderungen mit Rücklesen, beantwortet aus Demo-Daten
 - **13 Sprachen** (de, en, cs, da, es, fi, fr, hu, it, nl, pl, pt, sv)
 
@@ -251,7 +255,7 @@ Tuning · Änderungen an Tempolimit oder Region · Umgehen von Lizenzen oder Hä
 
 1. E-Bike einschalten, USB-**Daten**kabel an die Bedieneinheit und den PC.
 2. Bosch-Software und andere SelfBike-Tabs schließen.
-3. Seite öffnen, Hinweis bestätigen, **Verbinden** und das Gerät auswählen.
+3. Seite öffnen, **Rad verbinden** antippen, das Gerät auswählen und den Hinweis bestätigen.
 
 Kein Fahrrad zur Hand? **„Demo ohne Fahrrad ansehen“** klicken.
 
@@ -314,7 +318,7 @@ Verlauf der Sicherheitsupdates → [CHANGELOG.md](CHANGELOG.md) (Einträge mit �
 
 | Teil | Technik |
 |---|---|
-| Web | Reines HTML · CSS · JavaScript-Module (kein Build) · Self-Marken-Tokens · Orbitron (selbst gehostet) |
+| Web | Reines HTML · CSS · JavaScript-Module (kein Build) · Self-Marken-Tokens · Orbitron und Geist (selbst gehostet) · Phosphor-Symbole |
 | Fahrrad | WebUSB · MCSP-Transport · Bosch-Smart-System-MessageBus (Protobuf-artige Felder) |
 | Speicher | `localStorage` · IndexedDB · JSON-Backups |
 | Bericht | Druckfertiges HTML → PDF über den Browser |

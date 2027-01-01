@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://bike-key.s3lfcod3r.workers.dev https://bike-decode.s3lfcod3r.workers.dev https://bike-list.s3lfcod3r.workers.dev https://self-goal.s3lfcod3r.workers.dev; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="design/frueh.js"></script>
 <title>SelfBike – Getestete Hardware</title>
 <link rel="icon" type="image/png" sizes="64x64" href="brand/favicon-64.png">
 <link rel="apple-touch-icon" href="brand/favicon-192.png">
@@ -110,8 +111,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 
 @media(max-width:430px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
+<link rel="stylesheet" href="design/design.css">
 </head>
-<body>
+<body data-seite="kompatibilitaet">
 <div class="wrap">
 <div class="app">
   <div class="top">
@@ -154,5 +156,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--self-
 
 <script type="module" src="kompatibilitaet.js"></script>
 <script src="sw-register.js"></script>
+<script type="module" src="design/design.js"></script>
 </body>
 </html>
